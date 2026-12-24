@@ -16,5 +16,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/choi/:path*', '/quan-tri/:path*', '/ho-so', '/bo-suu-tap'],
+  matcher: ['/choi/:path*', '/quan-tri/:path*', '/xem-truoc/:path*', '/ho-so', '/bo-suu-tap'],
 };

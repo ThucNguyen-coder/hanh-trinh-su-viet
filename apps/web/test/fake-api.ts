@@ -11,7 +11,8 @@ export function fakeApi(routes: Record<string, Handler | Reply>) {
     'fetch',
     vi.fn(async (url: string, init?: RequestInit) => {
       const route = `${init?.method ?? 'GET'} ${url.replace('/api/v1', '')}`;
-      const body: unknown = init?.body ? JSON.parse(init.body as string) : undefined;
+      const body: unknown =
+        typeof init?.body === 'string' ? JSON.parse(init.body) : (init?.body ?? undefined);
       calls.push({ route, body });
       const entry = table[route];
       if (!entry) throw new Error(`No fake answer for ${route}`);

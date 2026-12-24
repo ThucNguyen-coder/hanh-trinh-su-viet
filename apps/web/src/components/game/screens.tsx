@@ -1,7 +1,11 @@
 import type { ChapterIntro, ChapterSummary, EndingView } from '@su-viet/shared';
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { Paragraphs, SourceDetails } from './sources';
 import { Button } from '@/components/ui/button';
+
+/** Where the exit buttons lead; the editor preview returns somewhere else. */
+export const ExitLabelContext = createContext('Về danh sách chương');
+export const ExitLabel = () => useContext(ExitLabelContext);
 
 /** Full-page text screens shown around and over the 3D scene. */
 export function GamePage({ children, over }: { children: ReactNode; over?: boolean }) {
@@ -49,7 +53,7 @@ export function IntroScreen(props: {
           Vào cảnh đầu tiên
         </Button>
         <Button variant="ghost" className="text-white hover:bg-white/15" onClick={props.onExit}>
-          Về danh sách chương
+          <ExitLabel />
         </Button>
       </div>
     </GamePage>
@@ -118,7 +122,7 @@ export function SummaryScreen(props: {
       <SourceDetails sources={summary.sources} />
       <div className="flex flex-wrap gap-3">
         <Button variant="primary" onClick={props.onExit}>
-          Về danh sách chương
+          <ExitLabel />
         </Button>
         <Button
           variant="outline"
@@ -148,7 +152,7 @@ export function NoWebGLScreen({ onExit }: { onExit: () => void }) {
       title="Trình duyệt chưa chạy được cảnh 3D"
       actions={
         <Button variant="primary" onClick={onExit}>
-          Về danh sách chương
+          <ExitLabel />
         </Button>
       }
     >

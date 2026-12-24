@@ -1,6 +1,8 @@
 'use client';
 
+import { useContext } from 'react';
 import type { Quality, Settings } from './memory';
+import { ExitLabelContext } from './screens';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogActions } from '@/components/ui/dialog';
 import { Field, Select } from '@/components/ui/field';
@@ -33,6 +35,12 @@ export function GuideDialog(props: { open: boolean; onClose: () => void }) {
   );
 }
 
+/** "Về danh sách chương" continues as "Thoát về danh sách chương". */
+function ExitText() {
+  const label = useContext(ExitLabelContext);
+  return label.charAt(0).toLowerCase() + label.slice(1);
+}
+
 export function PauseDialog(props: {
   open: boolean;
   onResume: () => void;
@@ -53,7 +61,7 @@ export function PauseDialog(props: {
           Cài đặt
         </Button>
         <Button variant="outline" onClick={props.onExit}>
-          Thoát về danh sách chương
+          Thoát <ExitText />
         </Button>
       </div>
     </Dialog>

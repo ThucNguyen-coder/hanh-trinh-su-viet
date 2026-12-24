@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { login, logout, newPlayer, PASSWORD, STAFF } from './helpers';
+import { login, logout, newPlayer, PASSWORD, STAFF, seededChapter } from './helpers';
 
 test('US-01: a guest sees the game, the open chapter and locked chapters @smoke', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Bắt đầu' })).toBeVisible();
+  await expect(seededChapter(page).getByRole('link', { name: 'Bắt đầu' })).toBeVisible();
   await page
     .getByRole('button', { name: /Sắp ra mắt/ })
     .first()

@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
-import { choose, newPlayer, optionOf, readToChoice, seed, startChapter, world } from './helpers';
+import {
+  chapterStatus,
+  choose,
+  newPlayer,
+  optionOf,
+  readToChoice,
+  seed,
+  startChapter,
+  world,
+  seededChapter,
+} from './helpers';
 
 test('US-02, 09, 14, 15, 16, 17, 18: sign up and play the whole chapter @smoke', async ({
   page,
@@ -8,7 +18,7 @@ test('US-02, 09, 14, 15, 16, 17, 18: sign up and play the whole chapter @smoke',
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await newPlayer(page);
-  await expect(page.getByTestId('chapter-status')).toHaveText('Chưa chơi');
+  await expect(chapterStatus(page)).toHaveText('Chưa chơi');
   await startChapter(page);
 
   for (let i = 0; i < seed.scenes.length; i += 1) {
@@ -33,7 +43,7 @@ test('US-02, 09, 14, 15, 16, 17, 18: sign up and play the whole chapter @smoke',
   await expect(page.getByText('Số lần chọn sai: 1. Số lần thử lại: 1.')).toBeVisible();
   await page.screenshot({ path: info.outputPath('summary.png') });
   await page.getByRole('button', { name: 'Về danh sách chương' }).click();
-  await expect(page.getByTestId('chapter-status')).toHaveText('Hoàn thành');
+  await expect(chapterStatus(page)).toHaveText('Hoàn thành');
   expect(errors).toEqual([]);
 });
 
@@ -96,8 +106,8 @@ test('US-10, US-20: exit, closed tab and another device keep the save point', as
   await readToChoice(page, 0);
   await page.getByRole('button', { name: 'Tạm dừng' }).click();
   await page.getByRole('button', { name: 'Thoát về danh sách chương' }).click();
-  await expect(page.getByTestId('chapter-status')).toHaveText('Đang chơi');
-  await page.getByRole('link', { name: 'Tiếp tục' }).click();
+  await expect(chapterStatus(page)).toHaveText('Đang chơi');
+  await seededChapter(page).getByRole('link', { name: 'Tiếp tục' }).click();
   await expect(page.getByRole('heading', { name: seed.scenes[0]!.question })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: seed.scenes[0]!.question })).toBeVisible();
@@ -127,7 +137,7 @@ test('US-12 AC2, US-40: a failing file shows a reload button, loaded files are r
       : route.continue();
   });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Bắt đầu' }).click();
+  await seededChapter(page).getByRole('link', { name: 'Bắt đầu' }).click();
   await expect(page.getByRole('heading', { name: 'Không tải được chương' })).toBeVisible();
   broken = false;
   await page.getByRole('button', { name: 'Thử lại' }).click();
@@ -148,6 +158,6 @@ test('US-48: explains what to do when WebGL is off', async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Bắt đầu' }).click();
+  await seededChapter(page).getByRole('link', { name: 'Bắt đầu' }).click();
   await expect(page.getByText(/Tăng tốc phần cứng/)).toBeVisible();
 });

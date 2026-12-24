@@ -5,6 +5,7 @@ import {
   type ModelFile,
   type SceneFile,
 } from '@su-viet/shared';
+import { reportError } from '@/lib/report-error';
 
 /** What the renderer needs for one scene, already downloaded and checked. */
 export interface SceneBundle {
@@ -53,6 +54,7 @@ export class AssetStore {
         })
         .catch(() => {
           this.files.delete(path);
+          reportError(`Không tải được tệp ${path}`);
           throw new AssetLoadError(path);
         });
       this.files.set(path, file);

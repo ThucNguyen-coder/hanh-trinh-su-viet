@@ -72,7 +72,7 @@ export async function newPlayer(page: Page): Promise<string> {
 
 export async function startChapter(page: Page): Promise<void> {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Bắt đầu' }).click();
+  await seededChapter(page).getByRole('link', { name: 'Bắt đầu' }).click();
   await page.getByRole('button', { name: 'Vào cảnh đầu tiên' }).click();
   await page.getByRole('button', { name: 'Đã hiểu' }).click();
 }
@@ -106,3 +106,8 @@ export async function logout(page: Page): Promise<void> {
 
 /** Error boxes of the app; Next.js keeps an own empty role="alert" on every page. */
 export const alerts = (page: Page) => page.locator('[role="alert"]:not(#__next-route-announcer__)');
+
+/** Card of the seeded chapter; tests running next to this one may publish others. */
+export const seededChapter = (page: Page) =>
+  page.getByRole('listitem').filter({ hasText: seed.chapter.title });
+export const chapterStatus = (page: Page) => seededChapter(page).getByTestId('chapter-status');

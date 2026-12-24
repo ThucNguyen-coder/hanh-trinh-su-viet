@@ -8,10 +8,13 @@ export const metadata: Metadata = { title: 'Đăng nhập' };
 export default async function LoginPage(props: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { next } = await props.searchParams;
+  const { next, 'da-xoa': deleted } = await props.searchParams;
   return (
     <AccountPage title="Đăng nhập">
-      <LoginPanel next={safeNext(typeof next === 'string' ? next : null)} />
+      <LoginPanel
+        next={safeNext(typeof next === 'string' ? next : null)}
+        deleted={deleted !== undefined}
+      />
     </AccountPage>
   );
 }

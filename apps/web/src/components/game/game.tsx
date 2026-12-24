@@ -8,7 +8,7 @@ import {
   type PlayState,
   type SceneView,
 } from '@su-viet/shared';
-import { BookOpen, Pause } from 'lucide-react';
+import { BookOpen, Flag, Pause } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { AssetStore } from './asset-store';
 import type { PlayBackend } from './backend';
@@ -24,11 +24,13 @@ import {
   type Settings,
 } from './memory';
 import { GuideDialog, PauseDialog, SettingsDialog } from './menus';
+import { ReportDialog } from './report-dialog';
 import { ReliableSender, type Trouble } from './reliable';
 import { flushRetries } from './retry-outbox';
 import { SceneCanvas, type SceneCanvasProps } from './scene-canvas';
 import {
   EndingScreen,
+  ExitLabel,
   IntroScreen,
   LoadingScreen,
   MessageScreen,
@@ -72,8 +74,6 @@ export interface GameProps {
   onExit: () => void;
   /** Shown when the guest trial is over. */
   trialEnd?: React.ReactNode;
-  /** Extra button in the scene and on the ending screen (report a mistake). */
-  report?: (place: { sceneId?: number; endingId?: number }) => React.ReactNode;
   /** Replaced in unit tests, where there is no WebGL. */
   Canvas?: ComponentType<SceneCanvasProps>;
   checkWebGL?: () => boolean;
@@ -88,7 +88,9 @@ export function Game(props: GameProps) {
   const [trouble, setTrouble] = useState<{ kind: Trouble; what: string }>();
   const [failedAnswer, setFailedAnswer] = useState<FailedAnswer>();
   const [notice, setNotice] = useState<string>();
-  const [menu, setMenu] = useState<'pause' | 'guide' | 'settings' | 'sources' | 'leave'>();
+  const [menu, setMenu] = useState<
+    'pause' | 'guide' | 'settings' | 'sources' | 'leave' | 'report'
+  >();
   const [restarting, setRestarting] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const [settings, setSettings] = useState<Settings>(loadSettings);
@@ -343,12 +345,20 @@ export function Game(props: GameProps) {
               setSlow((s) => (s === 'unasked' && settings.quality !== 'low' ? 'asking' : s))
             }
           />
-          <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between gap-4 p-4">
+          {/* The ending covers the scene, so the controls behind it must not take focus. */}
+          <div
+            hidden={phase.name === 'ending'}
+            className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between gap-4 p-4 [&[hidden]]:hidden"
+          >
             <div className="pointer-events-auto flex flex-wrap items-center gap-2 self-stretch">
               <h1 className="mr-auto rounded-md bg-ink/85 px-3 py-2 font-bold text-white">
                 {scene.title}
               </h1>
-              {props.report?.({ sceneId: scene.sceneId })}
+              {backend.report && (
+                <Button size="small" onClick={() => setMenu('report')}>
+                  <Flag aria-hidden className="size-4" /> Báo lỗi
+                </Button>
+              )}
               <Button size="small" onClick={() => setMenu('sources')}>
                 <BookOpen aria-hidden className="size-4" /> Nguồn
               </Button>
@@ -383,7 +393,17 @@ export function Game(props: GameProps) {
                 void backend.retry(scene.choicePoint.choicePointId, phase.requestKey);
                 setPhase({ name: 'choice', scene });
               }}
-              extra={props.report?.({ endingId: phase.ending.endingId })}
+              extra={
+                backend.report && (
+                  <Button
+                    variant="outline"
+                    className="border-white text-white hover:bg-white hover:text-river"
+                    onClick={() => setMenu('report')}
+                  >
+                    Báo lỗi
+                  </Button>
+                )
+              }
             />
           )}
         </>
@@ -416,6 +436,20 @@ export function Game(props: GameProps) {
         )}
       </div>
 
+      {backend.report && scene && (
+        <ReportDialog
+          open={menu === 'report'}
+          onSend={(report) =>
+            backend.report!({
+              ...report,
+              ...(phase.name === 'ending'
+                ? { endingId: phase.ending.endingId }
+                : { sceneId: scene.sceneId }),
+            })
+          }
+          onClose={() => setMenu(undefined)}
+        />
+      )}
       <PauseDialog
         open={menu === 'pause'}
         onResume={() => setMenu(undefined)}
@@ -441,7 +475,11 @@ export function Game(props: GameProps) {
       <Dialog
         open={menu === 'leave'}
         title="Rời khỏi game?"
-        description="Lần sau bấm Tiếp tục, bạn sẽ vào lại điểm lưu gần nhất."
+        description={
+          backend.mode === 'play'
+            ? 'Lần sau bấm Tiếp tục, bạn sẽ vào lại điểm lưu gần nhất.'
+            : 'Lượt chơi này không được lưu. Lần sau bạn sẽ bắt đầu lại từ đầu.'
+        }
         onClose={() => setMenu(undefined)}
       >
         <DialogActions>
@@ -527,7 +565,7 @@ function ProblemScreen(props: {
 }) {
   const exit = (
     <Button variant="primary" onClick={props.onExit}>
-      Về danh sách chương
+      <ExitLabel />
     </Button>
   );
   const { code, message } = props.error;
@@ -542,6 +580,13 @@ function ProblemScreen(props: {
             ? message
             : 'Chương này không tồn tại hoặc đang tạm đóng. Nếu bạn đã chơi, tiến trình vẫn còn nguyên.'}
         </p>
+      </MessageScreen>
+    );
+  }
+  if (code === 'PREVIEW_IMPOSSIBLE') {
+    return (
+      <MessageScreen title="Chưa xem trước được" actions={exit}>
+        <p>{message}</p>
       </MessageScreen>
     );
   }
@@ -572,7 +617,7 @@ function ProblemScreen(props: {
             {changed ? 'Tải tiến trình mới nhất' : 'Thử lại'}
           </Button>
           <Button variant="ghost" className="text-white hover:bg-white/15" onClick={props.onExit}>
-            Về danh sách chương
+            <ExitLabel />
           </Button>
         </>
       }

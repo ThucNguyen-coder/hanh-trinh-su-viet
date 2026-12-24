@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ChapterList } from '@/components/site/chapter-list';
+import { TrialButton } from '@/components/site/trial-button';
 import { Tide } from '@/components/site/tide';
 
 export default function HomePage() {
@@ -15,10 +16,11 @@ export default function HomePage() {
             đúng, câu chuyện đi tiếp. Chọn sai, bạn xem hệ quả, đọc điều đã thật sự xảy ra kèm nguồn
             tư liệu, rồi thử lại.
           </p>
-          <div>
+          <div className="flex flex-wrap gap-3">
             <Button asChild variant="primary">
               <a href="#chuong">Chọn chương để chơi</a>
             </Button>
+            <TrialButton />
           </div>
         </div>
         <Tide className="absolute inset-x-0 bottom-0 h-56 w-full" />

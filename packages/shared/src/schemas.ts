@@ -194,13 +194,13 @@ export type FeedbackType = (typeof FEEDBACK_TYPES)[number];
 export const FEEDBACK_STATUSES = ['new', 'processing', 'done'] as const;
 export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 
-export const feedbackSchema = z
-  .object({
-    type: z.enum(FEEDBACK_TYPES, 'Cần chọn loại phản hồi'),
-    message: requiredText('mô tả', 2000),
-    sceneId: id.optional(),
-    endingId: id.optional(),
-  })
+/** What the player fills in; the game adds the place. */
+export const feedbackFormSchema = z.object({
+  type: z.enum(FEEDBACK_TYPES, 'Cần chọn loại phản hồi'),
+  message: requiredText('mô tả', 2000),
+});
+export const feedbackSchema = feedbackFormSchema
+  .extend({ sceneId: id.optional(), endingId: id.optional() })
   .refine((v) => (v.sceneId === undefined) !== (v.endingId === undefined), 'Cần một vị trí');
 export const feedbackStatusSchema = z.object({ status: z.enum(FEEDBACK_STATUSES) });
 
