@@ -46,3 +46,14 @@ Bảng dữ liệu, API, đường dẫn màn hình và lộ trình trong SRS l�
 - Có hỗ trợ điện thoại không.
 - Các ngưỡng đề xuất: 30 FPS, sai 5 lần khóa 15 phút, mật khẩu từ 8 ký tự.
 - Socket.IO có bắt buộc theo môn học không.
+
+## Quy ước kỹ thuật
+- `apps/web` (Next.js), `apps/api` (NestJS, `/api/v1`), `packages/shared` (schema Zod, kiểu, cấu hình). Sửa `shared` xong phải build lại: `npm run build -w @su-viet/shared`.
+- Code, tên biến, commit bằng tiếng Anh; chữ người dùng đọc và tài liệu bằng tiếng Việt.
+- ESM: import tương đối trong `api` và `shared` kết thúc bằng `.js`. TypeScript strict, không dùng `any`.
+- Kiểm tra đầu vào ở API bằng schema của `packages/shared`; giao diện dùng lại đúng schema đó.
+- Các giá trị đề xuất chưa chốt chỉ nằm ở `packages/shared/src/config.ts`.
+- Thủ tục CSDL: thêm `apps/api/db/migrations/NNNN_ten.up.sql` và `.down.sql`.
+- Lệnh kiểm tra: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:db -w @su-viet/api`, `npm run test:e2e -w @su-viet/web`. Hai lệnh cuối dùng chung CSDL `su_viet_test`, không chạy cùng lúc.
+- Tên bài test ghi mã story và mã AC, ví dụ `US-14 ... AC2`.
+- Tiến độ từng story ghi ở `docs/TIEN-DO.md`.
