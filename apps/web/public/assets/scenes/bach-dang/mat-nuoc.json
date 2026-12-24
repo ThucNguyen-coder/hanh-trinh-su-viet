@@ -1,0 +1,406 @@
+{
+  "skyImage": "/assets/skies/dem-trang",
+  "skyTurn": 198,
+  "sunDirection": [-0.29, -0.342, -0.894],
+  "sky": "#101a2c",
+  "skyTint": "#2b3650",
+  "ambient": 0.45,
+  "sun": 2.2,
+  "sunColor": "#9db9ec",
+  "faceLight": 0.9,
+  "exposure": 1.7,
+  "fog": {
+    "color": "#25304a",
+    "start": 18,
+    "end": 190
+  },
+  "mood": "sad",
+  "noise": "night",
+  "ground": {
+    "color": "#4a4436",
+    "size": 150,
+    "z": -45,
+    "surface": "dryMud",
+    "tile": 4,
+    "relief": 1.2,
+    "shore": 14
+  },
+  "water": {
+    "color": "#0d2433",
+    "level": -0.7,
+    "from": 12,
+    "waves": 0.5
+  },
+  "player": {
+    "model": "/assets/models/nhan-vat/nghia-binh.glb",
+    "start": [0, 0, 0],
+    "facing": 20,
+    "area": {
+      "minX": -7,
+      "maxX": 7,
+      "minZ": -8,
+      "maxZ": 11
+    }
+  },
+  "objects": [
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [-12, 0, 3],
+      "rotation": [0, 70, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [13, 0, 1],
+      "rotation": [0, -60, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [-14, 0, -12],
+      "rotation": [0, 40, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [15, 0, -13],
+      "rotation": [0, -35, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [5, 0, -15],
+      "rotation": [0, 180, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/hang-rao.glb",
+      "position": [-8.2, 0, -10.5]
+    },
+    {
+      "model": "/assets/models/canh-vat/hang-rao.glb",
+      "position": [8.2, 0, -10.5]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [-3.6, 0, -10]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [3.6, 0, -10]
+    },
+    {
+      "model": "/assets/models/canh-vat/lo-lua.json",
+      "position": [2.4, 0, 3],
+      "label": "đống lửa trại"
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [-5, 0, 6]
+    },
+    {
+      "model": "/assets/models/canh-vat/xe-bo.glb",
+      "position": [-4.6, 0, 3.6],
+      "rotation": [0, 130, 0],
+      "label": "xe chở đồ của người chạy loạn"
+    },
+    {
+      "model": "/assets/models/canh-vat/thung-hang.glb",
+      "position": [5.4, 0, 5],
+      "rotation": [0, 40, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/chum-vai.glb",
+      "position": [-7.6, 0, -1],
+      "rotation": [0, 30, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/cau-ben.glb",
+      "position": [6, -0.6, 18]
+    },
+    {
+      "model": "/assets/models/canh-vat/thuyen-nhe.glb",
+      "position": [9.6, -0.35, 18],
+      "rotation": [0, 8, 0],
+      "floats": true
+    },
+    {
+      "model": "/assets/models/canh-vat/thuyen-nhe.glb",
+      "position": [2.6, -0.35, 21],
+      "rotation": [0, -14, 0],
+      "floats": true
+    },
+    {
+      "model": "/assets/models/doan-quan/may-walk.glb",
+      "position": [-3, 0, 9],
+      "rotation": [0, 200, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/lao-chai-walk.glb",
+      "position": [-4.4, 0, 10.6],
+      "rotation": [0, 190, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/may-walk.glb",
+      "position": [-1.4, 0, 11],
+      "rotation": [0, 175, 0],
+      "scale": 0.92
+    },
+    {
+      "model": "/assets/models/doan-quan/lao-chai-walk.glb",
+      "position": [8.4, 0, 8.5],
+      "rotation": [0, 230, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/bui-tre.glb",
+      "position": [0, 0, -22],
+      "scatter": {
+        "count": 16,
+        "area": {
+          "minX": -34,
+          "maxX": 34,
+          "minZ": -8,
+          "maxZ": 3
+        },
+        "seed": 3,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cay-lon.glb",
+      "position": [0, 0, -30],
+      "scatter": {
+        "count": 16,
+        "area": {
+          "minX": -45,
+          "maxX": 45,
+          "minZ": -14,
+          "maxZ": 0
+        },
+        "seed": 2,
+        "size": [0.8, 1.3]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cay-nho.glb",
+      "position": [0, 0, -30],
+      "scatter": {
+        "count": 16,
+        "area": {
+          "minX": -45,
+          "maxX": 45,
+          "minZ": -10,
+          "maxZ": 4
+        },
+        "seed": 7,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cau.glb",
+      "position": [0, 0, -30],
+      "scatter": {
+        "count": 9,
+        "area": {
+          "minX": -45,
+          "maxX": 45,
+          "minZ": -8,
+          "maxZ": 5
+        },
+        "seed": 11,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/bui-cay.glb",
+      "position": [0, 0, -30],
+      "scatter": {
+        "count": 40,
+        "area": {
+          "minX": -45,
+          "maxX": 45,
+          "minZ": -6,
+          "maxZ": 6
+        },
+        "seed": 15,
+        "size": [0.6, 1.3]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/lau-say.glb",
+      "position": [0, 0, 14],
+      "scatter": {
+        "count": 26,
+        "area": {
+          "minX": -34,
+          "maxX": -8,
+          "minZ": -2,
+          "maxZ": 2.5
+        },
+        "seed": 4,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/lau-say.glb",
+      "position": [0, 0, 14],
+      "scatter": {
+        "count": 22,
+        "area": {
+          "minX": 12,
+          "maxX": 34,
+          "minZ": -2,
+          "maxZ": 2.5
+        },
+        "seed": 6,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [-88, -3, 170],
+      "rotation": [0, 60, 0],
+      "scale": 1.25
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [-11, -4, 230],
+      "rotation": [0, 140, 0],
+      "scale": 1.4
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [55, -3, 180],
+      "rotation": [0, 225, 0],
+      "scale": 1.1
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [120, -4, 165],
+      "rotation": [0, 300, 0],
+      "scale": 1.3
+    }
+  ],
+  "actors": [
+    {
+      "id": "tuong",
+      "model": "/assets/models/nhan-vat/tuong.glb",
+      "speaker": "Tường",
+      "position": [1.5, 0, 1.6],
+      "facing": -137
+    },
+    {
+      "id": "nghe",
+      "model": "/assets/models/nhan-vat/duong-dinh-nghe.glb",
+      "speaker": "Dương Đình Nghệ",
+      "position": [0.6, 0, -13],
+      "facing": -3
+    },
+    {
+      "id": "di-1",
+      "model": "/assets/models/nhan-vat/may.glb",
+      "position": [-2.4, 0, 12.5],
+      "facing": 180
+    },
+    {
+      "id": "di-2",
+      "model": "/assets/models/nhan-vat/lao-chai.glb",
+      "position": [-3.6, 0, 13.4],
+      "facing": 180
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "from": [-6.5, 2.2, -4.5],
+      "look": [0.5, 1.2, 8],
+      "drift": [1.6, 0.2, 0.6],
+      "fov": 42
+    },
+    {
+      "line": 4,
+      "from": [1.9, 1.4, -5.2],
+      "look": [0.4, 1.5, -11.5],
+      "drift": [-0.3, 0, 0.5],
+      "fov": 42
+    },
+    {
+      "line": 7,
+      "from": [0.75, 1.32, 1.1],
+      "look": [0.1, 1.15, -0.7],
+      "drift": [0, 0, -0.15],
+      "fov": 30
+    },
+    {
+      "from": [-5, 3.2, -5.5],
+      "look": [1.5, 0.9, 5],
+      "drift": [0.8, -0.2, 0.4],
+      "fov": 42
+    },
+    {
+      "line": "choice",
+      "from": [4.4, 1.5, -3.6],
+      "look": [-0.6, 1.1, 1.5],
+      "drift": [-0.4, 0, 0.3],
+      "fov": 42
+    }
+  ],
+  "cues": [
+    {
+      "line": 0,
+      "actor": "di-1",
+      "walkTo": {
+        "position": [-2.2, 0, 4.2],
+        "seconds": 9
+      }
+    },
+    {
+      "line": 0,
+      "actor": "di-2",
+      "walkTo": {
+        "position": [-3.7, 0, 3],
+        "seconds": 11
+      }
+    },
+    {
+      "line": 4,
+      "actor": "nghe",
+      "walkTo": {
+        "position": [0.2, 0, -2.1],
+        "seconds": 6.5
+      }
+    },
+    {
+      "line": 4,
+      "actor": "player",
+      "facing": 178
+    },
+    {
+      "line": 4,
+      "actor": "tuong",
+      "facing": 200
+    },
+    {
+      "line": 7,
+      "actor": "player",
+      "clip": "bow"
+    },
+    {
+      "line": 8,
+      "actor": "player",
+      "clip": "idle"
+    }
+  ],
+  "effects": [
+    {
+      "type": "mist",
+      "color": "#5d7296",
+      "strength": 0.7
+    },
+    {
+      "type": "fireflies",
+      "strength": 0.8
+    }
+  ],
+  "portraits": {
+    "Tường": "/assets/chan-dung/tuong.webp",
+    "Bạn": "/assets/chan-dung/nghia-binh.webp",
+    "Dương Đình Nghệ": "/assets/chan-dung/duong-dinh-nghe.webp"
+  },
+  "cover": "/assets/tranh/doan-thuyen.webp"
+}

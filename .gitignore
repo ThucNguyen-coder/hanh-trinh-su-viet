@@ -23,3 +23,6 @@ uploads/
 test-results/
 playwright-report/
 next-env.d.ts
+
+# Blender scripts
+__pycache__/

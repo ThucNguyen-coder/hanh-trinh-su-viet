@@ -1,0 +1,182 @@
+{
+  "planks": {
+    "textures": "planks",
+    "normal": 1.0
+  },
+  "darkPlanks": {
+    "textures": "darkPlanks",
+    "normal": 1.0
+  },
+  "thatch": {
+    "textures": "thatch",
+    "normal": 1.0
+  },
+  "roofTile": {
+    "textures": "roofTile",
+    "normal": 1.0
+  },
+  "stoneWall": {
+    "textures": "stoneWall",
+    "normal": 1.0
+  },
+  "bark": {
+    "textures": "bark",
+    "normal": 1.0,
+    "tint": "#ffffff"
+  },
+  "bamboo": {
+    "textures": "bamboo",
+    "normal": 1.0
+  },
+  "stoneFloor": {
+    "textures": "stoneFloor",
+    "normal": 1.0
+  },
+  "mud": {
+    "textures": "mud",
+    "normal": 1.0
+  },
+  "grass": {
+    "textures": "grass",
+    "normal": 1.0
+  },
+  "dryMud": {
+    "textures": "dryMud",
+    "normal": 1.0
+  },
+  "sand": {
+    "textures": "sand",
+    "normal": 1.0
+  },
+  "karst": {
+    "textures": "karst",
+    "normal": 1.0,
+    "tint": "#ffffff"
+  },
+  "gold": {
+    "textures": "gold",
+    "normal": 1.0
+  },
+  "drumFace": {
+    "textures": "drumFace",
+    "normal": 1.0
+  },
+  "iron": {
+    "textures": "iron",
+    "normal": 1.0,
+    "roughness": 1.0
+  },
+  "clothRed": {
+    "textures": "clothRed",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "clothGold": {
+    "textures": "clothGold",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "canvas": {
+    "textures": "canvas",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "lacquer": {
+    "textures": "lacquer",
+    "normal": 1.0,
+    "roughness": 0.55
+  },
+  "sail": {
+    "textures": "sail",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "bronze": {
+    "textures": "gold",
+    "tint": "#b98a5a",
+    "normal": 1.0
+  },
+  "clothBlue": {
+    "textures": "canvas",
+    "tint": "#3a5fa8",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "clothPurple": {
+    "textures": "canvas",
+    "tint": "#6b4585",
+    "normal": 1.0,
+    "twoSided": true
+  },
+  "lacquerDark": {
+    "textures": "lacquer",
+    "tint": "#6a4a44",
+    "normal": 1.0
+  },
+  "roofRidge": {
+    "textures": "stoneFloor",
+    "tint": "#8d8078",
+    "normal": 0.6
+  },
+  "stone": {
+    "textures": "stoneFloor",
+    "tint": "#d8d0c2",
+    "normal": 0.7
+  },
+  "rock": {
+    "textures": "karst",
+    "tint": "#9b978c",
+    "normal": 1.0
+  },
+  "clay": {
+    "textures": "dryMud",
+    "tint": "#b5764f",
+    "normal": 0.3,
+    "roughness": 0.7
+  },
+  "rope": {
+    "color": "#a88c5f",
+    "roughness": 0.95
+  },
+  "paintWhite": {
+    "color": "#ece4d2",
+    "roughness": 0.6
+  },
+  "paintBlack": {
+    "color": "#14110f",
+    "roughness": 0.5
+  },
+  "leafSolid": {
+    "color": "#5f7f35",
+    "roughness": 0.7
+  },
+  "bambooStem": {
+    "color": "#8a9a4c",
+    "roughness": 0.5
+  },
+  "lanternPaper": {
+    "color": "#e0602c",
+    "roughness": 0.8,
+    "emissive": "#ff7a2c"
+  },
+  "leaf": {
+    "textures": "leaf",
+    "alphaTest": true,
+    "roughness": 0.8
+  },
+  "leafNarrow": {
+    "textures": "leafNarrow",
+    "alphaTest": true,
+    "roughness": 0.8
+  },
+  "frond": {
+    "textures": "frond",
+    "alphaTest": true,
+    "roughness": 0.8
+  },
+  "reed": {
+    "textures": "reed",
+    "alphaTest": true,
+    "roughness": 0.8
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "glb": "/assets/models/canh-vat/lo-lua.glb",
+  "fires": [
+    {
+      "position": [0, 0.92, 0],
+      "size": 0.75,
+      "light": 1.1
+    }
+  ]
+}

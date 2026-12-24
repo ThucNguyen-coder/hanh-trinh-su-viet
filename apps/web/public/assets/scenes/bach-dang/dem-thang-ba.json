@@ -1,0 +1,264 @@
+{
+  "skyImage": "/assets/skies/am-u",
+  "skyTurn": 42,
+  "sunDirection": [-0.242, -0.707, 0.664],
+  "sky": "#0b1018",
+  "skyTint": "#141c2b",
+  "ambient": 0.75,
+  "sun": 2.4,
+  "sunColor": "#8fa9da",
+  "faceLight": 1.7,
+  "exposure": 2,
+  "fog": {
+    "color": "#0d1420",
+    "start": 8,
+    "end": 75
+  },
+  "mood": "tense",
+  "noise": "rain",
+  "ground": {
+    "color": "#2c2a26",
+    "size": 110,
+    "z": 0,
+    "surface": "stoneFloor",
+    "tile": 3
+  },
+  "player": {
+    "model": "/assets/models/nhan-vat/nghia-binh.glb",
+    "start": [0, 0, 0],
+    "facing": 0,
+    "area": {
+      "minX": -5,
+      "maxX": 5,
+      "minZ": -5,
+      "maxZ": 6.5
+    }
+  },
+  "objects": [
+    {
+      "model": "/assets/models/canh-vat/cong-thanh.glb",
+      "position": [0, 0, 12]
+    },
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [-13, 0, 12]
+    },
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [-25, 0, 12]
+    },
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [13, 0, 12]
+    },
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [25, 0, 12]
+    },
+    {
+      "model": "/assets/models/canh-vat/dien-ngoai.glb",
+      "position": [0, 0, -24]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [-3, 0, 8.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [3, 0, 8.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/lo-lua.json",
+      "position": [-2.6, 0, -2.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [-5, 0, -14]
+    },
+    {
+      "model": "/assets/models/canh-vat/duoc.json",
+      "position": [5, 0, -14]
+    },
+    {
+      "model": "/assets/models/canh-vat/thung-hang.glb",
+      "position": [6, 0, 4],
+      "rotation": [0, 30, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/xe-bo.glb",
+      "position": [-6, 0, 5],
+      "rotation": [0, 200, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/gia-vu-khi.glb",
+      "position": [5.6, 0, -1],
+      "rotation": [0, -90, 0],
+      "label": "giá vũ khí"
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [-17, 0, -4],
+      "rotation": [0, 80, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [17, 0, -5],
+      "rotation": [0, -80, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/cau.glb",
+      "position": [0, 0, -6],
+      "scatter": {
+        "count": 5,
+        "area": {
+          "minX": -12,
+          "maxX": 12,
+          "minZ": -6,
+          "maxZ": 0
+        },
+        "seed": 8,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [-4, 0, -12]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [3.4, 0, -12]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-viet-walk.glb",
+      "position": [-2.4, 0, -13.5],
+      "rotation": [0, 10, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-viet-walk.glb",
+      "position": [2.8, 0, -13],
+      "rotation": [0, -8, 0]
+    }
+  ],
+  "actors": [
+    {
+      "id": "tuong",
+      "model": "/assets/models/nhan-vat/tuong.glb",
+      "speaker": "Tường",
+      "position": [1.25, 0, 1.1],
+      "facing": -131
+    },
+    {
+      "id": "tien",
+      "model": "/assets/models/nhan-vat/kieu-cong-tien.glb",
+      "speaker": "Kiều Công Tiễn",
+      "position": [0, 0, -11],
+      "facing": 0
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "from": [-6.5, 3.6, -7],
+      "look": [1, 1.6, 6],
+      "drift": [1.4, -0.3, 0.6],
+      "fov": 42
+    },
+    {
+      "line": 2,
+      "from": [1.4, 1.7, 3.6],
+      "look": [-0.4, 1.8, -14],
+      "drift": [-0.4, 0, -0.5],
+      "fov": 42
+    },
+    {
+      "line": 4,
+      "from": [1.2, 1.2, -6.2],
+      "look": [-0.2, 1.9, -12],
+      "drift": [-0.3, 0, -0.4],
+      "fov": 42
+    },
+    {
+      "line": 7,
+      "from": [1.05, 1.42, 1.35],
+      "look": [-0.05, 1.1, -0.1],
+      "drift": [-0.05, 0, -0.12],
+      "fov": 38
+    },
+    {
+      "from": [-3.4, 1.7, -3.4],
+      "look": [0.6, 1.4, 5],
+      "drift": [0.5, 0, 0.4],
+      "fov": 42
+    },
+    {
+      "line": "choice",
+      "from": [-1.8, 1.6, -3.2],
+      "look": [0.9, 1.7, 8],
+      "drift": [0.3, 0, 0.6],
+      "fov": 42
+    }
+  ],
+  "cues": [
+    {
+      "line": 2,
+      "actor": "player",
+      "facing": 180
+    },
+    {
+      "line": 2,
+      "actor": "tuong",
+      "facing": 190
+    },
+    {
+      "line": 4,
+      "actor": "tien",
+      "walkTo": {
+        "position": [0, 0, -8.6],
+        "seconds": 3
+      }
+    },
+    {
+      "line": 5,
+      "actor": "tien",
+      "clip": "command"
+    },
+    {
+      "line": 6,
+      "actor": "tuong",
+      "facing": 228
+    },
+    {
+      "line": 6,
+      "actor": "player",
+      "facing": 48
+    },
+    {
+      "line": 9,
+      "actor": "tuong",
+      "clip": "fight",
+      "facing": 200
+    },
+    {
+      "line": "choice",
+      "actor": "tuong",
+      "clip": "fight",
+      "facing": 185
+    }
+  ],
+  "effects": [
+    {
+      "type": "rain",
+      "strength": 1.3
+    },
+    {
+      "type": "mist",
+      "color": "#3a4a63",
+      "strength": 0.8
+    }
+  ],
+  "portraits": {
+    "Tường": "/assets/chan-dung/tuong.webp",
+    "Bạn": "/assets/chan-dung/nghia-binh.webp",
+    "Kiều Công Tiễn": "/assets/chan-dung/kieu-cong-tien.webp"
+  }
+}

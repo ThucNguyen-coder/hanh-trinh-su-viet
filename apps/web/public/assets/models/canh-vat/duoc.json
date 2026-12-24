@@ -1,0 +1,10 @@
+{
+  "glb": "/assets/models/canh-vat/duoc.glb",
+  "fires": [
+    {
+      "position": [0, 1.92, 0],
+      "size": 0.5,
+      "light": 0.8
+    }
+  ]
+}
