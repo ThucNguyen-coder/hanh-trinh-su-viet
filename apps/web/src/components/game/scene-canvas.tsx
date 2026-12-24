@@ -1,6 +1,6 @@
 'use client';
 
-import type { AssetRef } from '@su-viet/shared';
+import type { AssetRef, Moment } from '@su-viet/shared';
 import { GAME_CONFIG } from '@su-viet/shared';
 import { useEffect, useRef, useState } from 'react';
 import type { AssetStore } from './asset-store';
@@ -21,6 +21,8 @@ export interface SceneCanvasProps {
   store: AssetStore;
   paused: boolean;
   quality: Quality;
+  /** What is being said now; people and camera follow it. */
+  moment: { at: Moment; speaker: string | null } | undefined;
   onReady: () => void;
   /** The frame rate stayed under the minimum for several seconds. */
   onSlow: () => void;
@@ -28,7 +30,7 @@ export interface SceneCanvasProps {
 
 /** The 3D view of one scene: progress while loading, reload button on failure. */
 export function SceneCanvas(props: SceneCanvasProps) {
-  const { asset, store, paused, quality } = props;
+  const { asset, store, paused, quality, moment } = props;
   const canvas = useRef<HTMLCanvasElement>(null);
   const world = useRef<World | undefined>(undefined);
   const latest = useRef(props);
@@ -58,6 +60,8 @@ export function SceneCanvas(props: SceneCanvasProps) {
           onNear: (label) => current && setNear(label),
         });
         if (!current) return created.dispose();
+        const { moment: now } = latest.current;
+        if (now) created.setMoment(now.at, now.speaker);
         created.setPaused(latest.current.paused);
         world.current = created;
         window.__svhWorld = created;
@@ -79,6 +83,11 @@ export function SceneCanvas(props: SceneCanvasProps) {
 
   useEffect(() => world.current?.setPaused(paused), [paused]);
   useEffect(() => world.current?.setQuality(quality), [quality]);
+  const at = moment?.at;
+  const speaker = moment?.speaker ?? null;
+  useEffect(() => {
+    if (at !== undefined) world.current?.setMoment(at, speaker);
+  }, [at, speaker]);
 
   useEffect(() => {
     if (state !== 'ready' || paused) return;

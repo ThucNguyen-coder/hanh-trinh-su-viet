@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType }
 import { AssetStore } from './asset-store';
 import type { PlayBackend } from './backend';
 import { ChoicePanel } from './choice';
-import { Dialogue } from './dialogue';
+import { Dialogue, SceneTitle } from './dialogue';
 import {
   hasSeen,
   hasSeenGuide,
@@ -93,6 +93,7 @@ export function Game(props: GameProps) {
   >();
   const [restarting, setRestarting] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const [lineIndex, setLineIndex] = useState(0);
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [settingsSaved, setSettingsSaved] = useState(true);
   const [slow, setSlow] = useState<'unasked' | 'asking' | 'refused'>('unasked');
@@ -109,6 +110,7 @@ export function Game(props: GameProps) {
 
   const enterScene = useCallback((scene: SceneView, atChoicePoint = false) => {
     setSceneReady(false);
+    setLineIndex(0);
     setPhase(atChoicePoint ? { name: 'choice', scene } : { name: 'dialogue', scene });
   }, []);
 
@@ -149,7 +151,13 @@ export function Game(props: GameProps) {
       await store.load(loaded.preload, (part) => !isOld() && setProgress(part));
       if (isOld()) return;
       if (status === 'playing') return await enter(await backend.continue());
-      if (loaded.intro) return setPhase({ name: 'intro' });
+      if (loaded.intro) {
+        const opening = loaded.preload[0] && (await store.scene(loaded.preload[0]));
+        const picture = opening?.cover && (await store.pictureUrl(opening.cover));
+        if (isOld()) return;
+        setCover(picture);
+        return setPhase({ name: 'intro' });
+      }
       await enter(await backend.start());
     } catch (reason) {
       if (!isOld()) setPhase({ name: 'problem', error: toApiError(reason) });
@@ -162,6 +170,8 @@ export function Game(props: GameProps) {
       generation.current += 1;
     };
   }, [open]);
+
+  useEffect(() => () => store.release(), [store]);
 
   // When the network returns, continue at once instead of waiting for the next attempt.
   useEffect(() => {
@@ -252,16 +262,29 @@ export function Game(props: GameProps) {
     setSettingsSaved(saveSettings(next));
   };
 
+  /** The scene file tells more than the 3D view needs: portraits, sound, cover. */
+  const [portraits, setPortraits] = useState<Record<string, string>>({});
+  const [cover, setCover] = useState<string>();
   const [sound] = useState(() => new AmbientSound());
   useEffect(() => sound.setVolume(settings.muted ? 0 : settings.volume / 100), [sound, settings]);
   const assetPath = inScene ? phase.scene.asset.path : undefined;
   useEffect(() => {
     if (!inScene || !sceneReady) return;
     let current = true;
-    void store.bundle(phase.scene.asset).then(
-      ({ scene }) => current && sound.play(scene.ambientSound),
-      () => undefined,
-    );
+    const prepare = async () => {
+      const loaded = await store.scene(phase.scene.asset);
+      if (!current) return;
+      sound.play(loaded);
+      const urls = await Promise.all(
+        Object.entries(loaded.portraits).map(async ([name, path]) => [
+          name,
+          await store.pictureUrl(path),
+        ]),
+      );
+      if (current) setPortraits(Object.fromEntries(urls) as Record<string, string>);
+    };
+    // Without sound or portraits the scene can still be played.
+    prepare().catch(() => undefined);
     return () => {
       current = false;
       sound.stop();
@@ -294,6 +317,12 @@ export function Game(props: GameProps) {
 
   const scene = inScene ? phase.scene : undefined;
   const isDialogue = phase.name === 'dialogue';
+  const moment = useMemo(() => {
+    if (!scene) return undefined;
+    return isDialogue
+      ? { at: lineIndex, speaker: scene.lines[lineIndex]?.speaker ?? null }
+      : { at: 'choice' as const, speaker: null };
+  }, [scene, isDialogue, lineIndex]);
   const onDialogueDone = useCallback(() => {
     if (scene) reachChoice(scene);
   }, [scene, reachChoice]);
@@ -311,6 +340,7 @@ export function Game(props: GameProps) {
       {phase.name === 'intro' && chapter && (
         <IntroScreen
           chapter={chapter}
+          cover={cover}
           busy={starting}
           onStart={() => void start()}
           onExit={onExit}
@@ -340,11 +370,15 @@ export function Game(props: GameProps) {
             store={store}
             paused={paused}
             quality={settings.quality}
+            moment={moment}
             onReady={onReady}
             onSlow={() =>
               setSlow((s) => (s === 'unasked' && settings.quality !== 'low' ? 'asking' : s))
             }
           />
+          {sceneReady && isDialogue && lineIndex === 0 && !paused && (
+            <SceneTitle key={scene.sceneId} title={scene.title} />
+          )}
           {/* The ending covers the scene, so the controls behind it must not take focus. */}
           <div
             hidden={phase.name === 'ending'}
@@ -373,7 +407,9 @@ export function Game(props: GameProps) {
                   lines={scene.lines}
                   paused={paused}
                   canSkip={hasSeen(backend.userId, scene.lines)}
+                  portraits={portraits}
                   onDone={onDialogueDone}
+                  onLine={setLineIndex}
                 />
               )}
               {sceneReady && phase.name === 'choice' && !failedAnswer && (

@@ -8,10 +8,27 @@ export const ExitLabelContext = createContext('Về danh sách chương');
 export const ExitLabel = () => useContext(ExitLabelContext);
 
 /** Full-page text screens shown around and over the 3D scene. */
-export function GamePage({ children, over }: { children: ReactNode; over?: boolean }) {
+export function GamePage({
+  children,
+  over,
+  cover,
+}: {
+  children: ReactNode;
+  over?: boolean;
+  /** A picture behind the text. */
+  cover?: string | undefined;
+}) {
   return (
     <main
-      className={`absolute inset-0 z-20 overflow-y-auto text-white ${over ? 'bg-ink/90' : 'bg-river'}`}
+      className={`absolute inset-0 z-20 overflow-y-auto bg-cover bg-center text-white ${over ? 'bg-ink/80 backdrop-blur-sm' : 'bg-river'}`}
+      // The dark layer keeps the text readable on any picture.
+      style={
+        cover
+          ? {
+              backgroundImage: `linear-gradient(rgb(14 44 46 / 0.78), rgb(14 44 46 / 0.9)), url(${cover})`,
+            }
+          : undefined
+      }
     >
       <div className="mx-auto grid min-h-full max-w-2xl content-center gap-5 px-5 py-10">
         {children}
@@ -39,12 +56,13 @@ export function LoadingScreen({ progress }: { progress: number }) {
 
 export function IntroScreen(props: {
   chapter: ChapterIntro;
+  cover?: string | undefined;
   busy: boolean;
   onStart: () => void;
   onExit: () => void;
 }) {
   return (
-    <GamePage>
+    <GamePage cover={props.cover}>
       <h1 className="text-4xl font-extrabold">{props.chapter.title}</h1>
       <Paragraphs text={props.chapter.intro ?? ''} />
       {props.chapter.sources.length > 0 && <SourceDetails sources={props.chapter.sources} />}
