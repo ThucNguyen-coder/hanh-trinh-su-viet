@@ -63,10 +63,4 @@ export class MssqlMigrationExecutor implements MigrationExecutor {
       throw error;
     }
   }
-
-  async runBatches(batches: string[]): Promise<void> {
-    for (const batch of batches) {
-      await this.pool.request().batch(batch);
-    }
-  }
 }

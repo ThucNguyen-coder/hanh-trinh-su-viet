@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.spec.ts', 'test/**/*.test.ts'],
     // Integration tests need a real SQL Server: run them with `npm run test:db`.
-    exclude: ['test/**/*.integration.test.ts', '**/node_modules/**'],
+    exclude: ['test/integration/**', '**/node_modules/**'],
     environment: 'node',
   },
   plugins: [swc.vite({ module: { type: 'es6' } })],

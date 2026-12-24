@@ -9,4 +9,4 @@ import { fileURLToPath } from 'node:url';
 const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export const MIGRATIONS_DIR = resolve(apiRoot, 'db', 'migrations');
-export const PROCEDURES_DIR = resolve(apiRoot, 'db', 'procedures');
+export const SEED_DIR = resolve(apiRoot, 'db', 'seed');

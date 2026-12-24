@@ -20,9 +20,9 @@ IF USER_ID(N'$(DB_USER)') IS NULL
   CREATE USER [$(DB_USER)] FOR LOGIN [$(DB_USER)];
 GO
 
--- The app login runs migrations in development, so it owns the schema here.
--- On the Khoa server, give the runtime login only EXECUTE and use a separate
--- owner login for migrations.
+-- Local development: one login runs both the migrations and the API.
+-- On a shared server run this script for the OWNER login, run the migrations with it
+-- (DB_MIGRATION_USER), then run create-runtime-user.sql for the API login.
 IF IS_ROLEMEMBER(N'db_owner', N'$(DB_USER)') = 0
   ALTER ROLE db_owner ADD MEMBER [$(DB_USER)];
 GO

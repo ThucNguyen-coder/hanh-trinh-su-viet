@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs';
 import sql from 'mssql';
 import { loadEnv } from '../../config/env.js';
 import { toMssqlConfig } from '../mssql-config.js';
-import { loadMigrationFiles, loadProcedureFiles } from './migration-files.js';
+import { loadMigrationFiles } from './migration-files.js';
 import { Migrator } from './migrator.js';
 import { MssqlMigrationExecutor } from './mssql-executor.js';
-import { MIGRATIONS_DIR, PROCEDURES_DIR } from './paths.js';
+import { MIGRATIONS_DIR } from './paths.js';
 
 const USAGE = 'Usage: db <up | down [steps] | status>';
 
@@ -21,12 +21,11 @@ async function main(): Promise<void> {
   if (existsSync(envFile)) process.loadEnvFile(envFile);
   const env = loadEnv();
 
-  const pool = await new sql.ConnectionPool(toMssqlConfig(env)).connect();
+  const pool = await new sql.ConnectionPool(toMssqlConfig(env, 'migration')).connect();
   try {
     const migrator = new Migrator(
       new MssqlMigrationExecutor(pool),
       loadMigrationFiles(MIGRATIONS_DIR),
-      loadProcedureFiles(PROCEDURES_DIR),
       (message) => console.log(message),
     );
 

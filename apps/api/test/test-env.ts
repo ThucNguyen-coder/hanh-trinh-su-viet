@@ -7,6 +7,8 @@ export function fakeEnv(overrides: NodeJS.ProcessEnv = {}): Env {
     DB_NAME: 'su_viet_fake',
     DB_USER: 'fake_user',
     DB_PASSWORD: 'fake_password',
+    JWT_SECRET: 'fake-secret-for-tests-only-0123456789',
+    LOG_DIR: 'node_modules/.cache/test-logs',
     ...overrides,
   });
 }

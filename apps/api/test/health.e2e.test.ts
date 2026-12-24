@@ -12,10 +12,10 @@ import { fakeEnv } from './test-env.js';
 class FakeDatabase {
   failing = false;
   calls: string[] = [];
-  async callProcedure(name: string) {
+  async call(name: string) {
     this.calls.push(name);
     if (this.failing) throw new Error('connect ECONNREFUSED 127.0.0.1:1433');
-    return [{ ok: true, db_time_utc: new Date(), schema_version: 1 }];
+    return [{ SchemaVersion: 1 }];
   }
 }
 
@@ -43,10 +43,10 @@ describe('GET /api/v1/health (e2e)', () => {
     await app.close();
   });
 
-  it('reports ok and the schema version via usp_health_check', async () => {
+  it('reports ok and the schema version via usp_Health_Check', async () => {
     const res = await request(app.getHttpServer()).get('/api/v1/health').expect(200);
     expect(res.body).toMatchObject({ status: 'ok', database: { status: 'up', schemaVersion: 1 } });
-    expect(db.calls).toEqual(['usp_health_check']);
+    expect(db.calls).toEqual(['usp_Health_Check']);
   });
 
   it('returns 503 without leaking connection details when the database is down', async () => {

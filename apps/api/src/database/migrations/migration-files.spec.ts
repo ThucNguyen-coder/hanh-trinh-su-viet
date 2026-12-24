@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { checksumOf, loadMigrationFiles, loadProcedureFiles } from './migration-files.js';
-import { MIGRATIONS_DIR, PROCEDURES_DIR } from './paths.js';
+import { checksumOf, loadMigrationFiles } from './migration-files.js';
+import { MIGRATIONS_DIR } from './paths.js';
 
 describe('loadMigrationFiles', () => {
   let dir: string;
@@ -53,13 +53,5 @@ describe('repository SQL scripts', () => {
     const files = loadMigrationFiles(MIGRATIONS_DIR);
     expect(files.length).toBeGreaterThan(0);
     files.forEach((file, index) => expect(file.version).toBe(index + 1));
-  });
-
-  it('every procedure uses CREATE OR ALTER so it can be re-applied', () => {
-    for (const procedure of loadProcedureFiles(PROCEDURES_DIR)) {
-      expect(procedure.sql).toMatch(
-        new RegExp(`CREATE\\s+OR\\s+ALTER\\s+PROCEDURE\\s+dbo\\.${procedure.name}\\b`, 'i'),
-      );
-    }
   });
 });

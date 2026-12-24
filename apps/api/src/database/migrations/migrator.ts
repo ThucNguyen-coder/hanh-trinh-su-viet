@@ -1,4 +1,4 @@
-import type { MigrationFile, ProcedureFile } from './migration-files.js';
+import type { MigrationFile } from './migration-files.js';
 import { splitSqlBatches } from './sql-batches.js';
 
 export interface AppliedMigration {
@@ -20,7 +20,6 @@ export interface MigrationExecutor {
     record:
       { action: 'insert'; migration: AppliedMigration } | { action: 'delete'; version: number },
   ): Promise<void>;
-  runBatches(batches: string[]): Promise<void>;
 }
 
 export interface MigrationStatus {
@@ -33,11 +32,10 @@ export class Migrator {
   constructor(
     private readonly executor: MigrationExecutor,
     private readonly migrations: MigrationFile[],
-    private readonly procedures: ProcedureFile[],
     private readonly log: (message: string) => void = () => undefined,
   ) {}
 
-  /** Apply all pending migrations in order, then (re)create every procedure. */
+  /** Apply all pending migrations in order. */
   async up(): Promise<number> {
     await this.executor.ensureHistoryTable();
     const applied = await this.verifiedApplied();
@@ -56,11 +54,6 @@ export class Migrator {
         },
       });
       count += 1;
-    }
-
-    for (const procedure of this.procedures) {
-      this.log(`Creating or altering ${procedure.name}`);
-      await this.executor.runBatches(splitSqlBatches(procedure.sql));
     }
     return count;
   }

@@ -11,13 +11,7 @@ export interface MigrationFile {
   checksum: string;
 }
 
-export interface ProcedureFile {
-  name: string;
-  sql: string;
-}
-
 const MIGRATION_PATTERN = /^(\d{4})_([a-z0-9_]+)\.(up|down)\.sql$/;
-const PROCEDURE_PATTERN = /^(usp_[a-z0-9_]+)\.sql$/;
 
 export function checksumOf(sql: string): string {
   // Normalize line endings so a CRLF checkout does not look like an edit.
@@ -63,19 +57,5 @@ export function loadMigrationFiles(dir: string): MigrationFile[] {
         down: entry.down,
         checksum: checksumOf(entry.up),
       };
-    });
-}
-
-/** Read `usp_*.sql` stored procedure scripts (each uses CREATE OR ALTER). */
-export function loadProcedureFiles(dir: string): ProcedureFile[] {
-  return readdirSync(dir)
-    .filter((file) => file.endsWith('.sql'))
-    .sort()
-    .map((file) => {
-      const match = PROCEDURE_PATTERN.exec(file);
-      if (!match) {
-        throw new Error(`Invalid procedure file name "${file}": expected usp_name.sql`);
-      }
-      return { name: match[1] as string, sql: readFileSync(join(dir, file), 'utf8') };
     });
 }

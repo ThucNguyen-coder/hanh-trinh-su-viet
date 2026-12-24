@@ -2,7 +2,7 @@
   "name": "su-viet",
   "private": true,
   "version": "0.1.0",
-  "description": "Hành Trình Sử Việt: nền tảng web game học lịch sử Việt Nam",
+  "description": "Sử Việt Hành: nền tảng web game học lịch sử Việt Nam",
   "workspaces": [
     "packages/*",
     "apps/*"

@@ -1,15 +1,16 @@
 import swc from 'unplugin-swc';
 import { defineConfig } from 'vitest/config';
 
+/** Needs a real SQL Server configured in apps/api/.env.test: `npm run test:db`. */
 export default defineConfig({
   test: {
-    include: ['test/**/*.integration.test.ts'],
+    include: ['test/integration/**/*.test.ts'],
+    globalSetup: ['test/integration/global-setup.ts'],
     environment: 'node',
-    // Tests in a file share one database and depend on order.
-    sequence: { concurrent: false },
+    // Every file uses the same database.
     fileParallelism: false,
-    testTimeout: 30_000,
-    hookTimeout: 60_000,
+    testTimeout: 20_000,
+    hookTimeout: 40_000,
   },
   plugins: [swc.vite({ module: { type: 'es6' } })],
 });
