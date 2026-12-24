@@ -17,6 +17,7 @@ import {
   dialoguesSchema,
   endingSchema,
   orderSchema,
+  rejectSchema,
   sceneSchema,
   sourceSchema,
   startSceneSchema,
@@ -158,6 +159,24 @@ export class ContentController {
     return this.content.saveEnding({ endingId: id }, body);
   }
 
+  @Delete('chapters/:id')
+  @HttpCode(204)
+  deleteChapter(@Param('id', ParseIntPipe) id: number) {
+    return this.content.deleteChapter(id);
+  }
+
+  @Delete('scenes/:id/choice-point')
+  @HttpCode(204)
+  deleteChoicePoint(@Param('id', ParseIntPipe) id: number) {
+    return this.content.deleteChoicePoint(id);
+  }
+
+  @Delete('endings/:id')
+  @HttpCode(204)
+  deleteEnding(@Param('id', ParseIntPipe) id: number) {
+    return this.content.deleteEnding(id);
+  }
+
   @Get('sources')
   listSources() {
     return this.content.listSources();
@@ -190,23 +209,39 @@ export class ContentController {
     return this.content.listNeedsCheck(chapterId ?? null);
   }
 
-  @Get('assets')
-  listAssets() {
-    return this.content.listAssets();
-  }
-
   @Get('chapters/:id/check')
   checkChapter(@Param('id', ParseIntPipe) id: number) {
     return this.content.checkChapter(id);
   }
 
+  /** Since the review flow exists, editors submit and only admins publish (US-29). */
+  @Post('chapters/:id/submit')
+  @HttpCode(204)
+  submit(@CurrentUser() user: SessionUser, @Param('id', ParseIntPipe) id: number) {
+    return this.content.submit(id, user.userId);
+  }
+
+  @Post('chapters/:id/reject')
+  @Roles('admin')
+  @HttpCode(204)
+  @ApiZodBody(rejectSchema)
+  reject(
+    @CurrentUser() user: SessionUser,
+    @Param('id', ParseIntPipe) id: number,
+    @ZodBody(rejectSchema) body: { reason: string },
+  ) {
+    return this.content.reject(id, user.userId, body.reason);
+  }
+
   @Post('chapters/:id/publish')
+  @Roles('admin')
   @HttpCode(204)
   publish(@CurrentUser() user: SessionUser, @Param('id', ParseIntPipe) id: number) {
     return this.content.publish(id, user.userId);
   }
 
   @Post('chapters/:id/unpublish')
+  @Roles('admin')
   @HttpCode(204)
   unpublish(@CurrentUser() user: SessionUser, @Param('id', ParseIntPipe) id: number) {
     return this.content.unpublish(id, user.userId);

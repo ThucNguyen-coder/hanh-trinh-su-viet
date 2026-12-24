@@ -1,4 +1,4 @@
-import type { Role, Visibility } from './schemas.js';
+import type { FeedbackStatus, FeedbackType, Role, Visibility } from './schemas.js';
 
 /** Every error answer of the API has this shape. */
 export interface ApiErrorBody {
@@ -208,4 +208,79 @@ export interface AdminUser extends SessionUser {
   isLocked: boolean;
   isEmailVerified: boolean;
   createdAt: string;
+}
+
+// ---------------------------------------------------------------- extras
+/** The first scene of the first open chapter, for guests (US-05). */
+export interface Trial {
+  chapter: ChapterIntro;
+  scene: SceneView;
+}
+/** Like AnswerResult, but a guest goes no further than one scene. */
+export type TrialResult = { correct: true } | { correct: false; ending: EndingView };
+
+export interface EndingCollection {
+  chapterId: number;
+  title: string;
+  /** null = not met yet; nothing about it is sent */
+  endings: ({ endingId: number; title: string } | null)[];
+}
+
+export interface AdminFeedback {
+  feedbackId: number;
+  type: FeedbackType;
+  message: string;
+  status: FeedbackStatus;
+  chapterId: number;
+  sceneId: number | null;
+  endingId: number | null;
+  placeLabel: string;
+  /** false when the scene or ending was deleted since */
+  placeExists: boolean;
+  userName: string | null;
+  createdAt: string;
+}
+
+export interface ChapterStats {
+  chapterId: number;
+  title: string;
+  players: number;
+  completed: number;
+  choicePoints: {
+    choicePointId: number;
+    sceneTitle: string;
+    question: string;
+    answers: number;
+    wrong: number;
+  }[];
+}
+
+export interface UserProgressView {
+  user: AdminUser;
+  chapters: {
+    chapterId: number;
+    title: string;
+    status: ProgressStatus;
+    runNo: number;
+    /** null when the saved scene was deleted */
+    sceneTitle: string | null;
+    atChoicePoint: boolean;
+    updatedAt: string;
+  }[];
+  recentChoices: {
+    createdAt: string;
+    chapterTitle: string | null;
+    question: string | null;
+    option: string | null;
+    isCorrect: boolean;
+  }[];
+}
+
+export interface ErrorLogEntry {
+  time: string;
+  source: 'api' | 'web';
+  message: string;
+  method?: string;
+  path?: string;
+  stack?: string;
 }

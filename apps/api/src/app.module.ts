@@ -1,8 +1,10 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
+import { AssetsController, UploadsController } from './admin/assets.controller.js';
 import { ContentController } from './admin/content.controller.js';
 import { ContentService } from './admin/content.service.js';
+import { SupportController } from './admin/support.controller.js';
 import { UsersController } from './admin/users.controller.js';
 import { AuthController } from './auth/auth.controller.js';
 import { AuthService } from './auth/auth.service.js';
@@ -12,6 +14,7 @@ import { ErrorLogService } from './common/error-log.service.js';
 import type { Env } from './config/env.js';
 import { ENV } from './config/env.token.js';
 import { DatabaseService } from './database/database.service.js';
+import { FeedbackController } from './feedback/feedback.controller.js';
 import { HealthController } from './health/health.controller.js';
 import { MailService } from './mail/mail.service.js';
 import { PlayController } from './play/play.controller.js';
@@ -36,6 +39,10 @@ export class AppModule {
         PlayController,
         ContentController,
         UsersController,
+        AssetsController,
+        UploadsController,
+        SupportController,
+        FeedbackController,
       ],
       providers: [
         { provide: ENV, useValue: env },

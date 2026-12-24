@@ -1,9 +1,13 @@
-import { Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
+import { Controller, Delete, Get, HttpCode, Inject, Patch, Post, Req, Res } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import {
+  accountDeleteSchema,
   emailOnlySchema,
   loginSchema,
+  passwordChangeSchema,
+  profileSchema,
   registerSchema,
+  resetPasswordSchema,
   tokenSchema,
   type SessionUser,
 } from '@su-viet/shared';
@@ -47,6 +51,32 @@ export class AuthController {
   }
 
   @Public()
+  @Post('auth/forgot-password')
+  @HttpCode(204)
+  @ApiZodBody(emailOnlySchema)
+  forgotPassword(@ZodBody(emailOnlySchema) body: { email: string }): Promise<void> {
+    return this.auth.forgotPassword(body.email);
+  }
+
+  @Public()
+  @Post('auth/check-reset-token')
+  @HttpCode(204)
+  @ApiZodBody(tokenSchema)
+  checkResetToken(@ZodBody(tokenSchema) body: { token: string }): Promise<void> {
+    return this.auth.checkResetToken(body.token);
+  }
+
+  @Public()
+  @Post('auth/reset-password')
+  @HttpCode(204)
+  @ApiZodBody(resetPasswordSchema)
+  resetPassword(
+    @ZodBody(resetPasswordSchema) body: z.output<typeof resetPasswordSchema>,
+  ): Promise<void> {
+    return this.auth.resetPassword(body.token, body.password);
+  }
+
+  @Public()
   @Post('auth/login')
   @HttpCode(200)
   @ApiZodBody(loginSchema)
@@ -72,6 +102,39 @@ export class AuthController {
   @Get('me')
   me(@CurrentUser() user: SessionUser): SessionUser {
     return user;
+  }
+
+  @Patch('me')
+  @ApiZodBody(profileSchema)
+  async updateProfile(
+    @CurrentUser() user: SessionUser,
+    @ZodBody(profileSchema) body: z.output<typeof profileSchema>,
+  ): Promise<SessionUser> {
+    await this.auth.updateProfile(user.userId, body.displayName);
+    return { ...user, displayName: body.displayName };
+  }
+
+  @Post('me/password')
+  @HttpCode(204)
+  @ApiZodBody(passwordChangeSchema)
+  changePassword(
+    @Req() request: AuthedRequest,
+    @ZodBody(passwordChangeSchema) body: z.output<typeof passwordChangeSchema>,
+  ): Promise<void> {
+    const { user, sessionId } = request;
+    return this.auth.changePassword(user.userId, sessionId, body.currentPassword, body.password);
+  }
+
+  @Delete('me')
+  @HttpCode(204)
+  @ApiZodBody(accountDeleteSchema)
+  async deleteAccount(
+    @CurrentUser() user: SessionUser,
+    @ZodBody(accountDeleteSchema) body: { password: string },
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<void> {
+    await this.auth.deleteAccount(user, body.password);
+    response.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
 
   private cookieOptions(): CookieOptions {

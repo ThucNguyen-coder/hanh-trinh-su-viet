@@ -72,7 +72,20 @@ export const tokenSchema = z.object({ token: z.string().regex(/^[0-9a-f]{64}$/) 
 export const emailOnlySchema = z.object({ email: emailSchema });
 export const resetPasswordSchema = tokenSchema.extend({ password: passwordSchema });
 
+export const profileSchema = z.object({ displayName: displayNameSchema });
+export const passwordChangeSchema = z.object({
+  currentPassword: z
+    .string({ error: 'Cần nhập mật khẩu hiện tại' })
+    .min(1, 'Cần nhập mật khẩu hiện tại')
+    .max(200),
+  password: passwordSchema,
+});
+export const accountDeleteSchema = z.object({
+  password: z.string({ error: 'Cần nhập mật khẩu' }).min(1, 'Cần nhập mật khẩu').max(200),
+});
+
 export const answerSchema = z.object({ optionId: id, requestKey: z.uuid() });
+export const trialAnswerSchema = z.object({ optionId: id });
 export const retrySchema = z.object({ requestKey: z.uuid() });
 
 // ---------------------------------------------------------------- authoring
@@ -171,3 +184,31 @@ export const userUpdateSchema = z
   .object({ isLocked: z.boolean(), role: z.enum(ROLES) })
   .partial()
   .refine((v) => v.isLocked !== undefined || v.role !== undefined, 'Không có gì để thay đổi');
+
+export const rejectSchema = z.object({ reason: requiredText('lý do trả lại', 1000) });
+export const assetNameSchema = z.object({ name: requiredText('tên tài nguyên', 200) });
+
+// ---------------------------------------------------------------- feedback and errors
+export const FEEDBACK_TYPES = ['history', 'display', 'other'] as const;
+export type FeedbackType = (typeof FEEDBACK_TYPES)[number];
+export const FEEDBACK_STATUSES = ['new', 'processing', 'done'] as const;
+export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
+
+export const feedbackSchema = z
+  .object({
+    type: z.enum(FEEDBACK_TYPES, 'Cần chọn loại phản hồi'),
+    message: requiredText('mô tả', 2000),
+    sceneId: id.optional(),
+    endingId: id.optional(),
+  })
+  .refine((v) => (v.sceneId === undefined) !== (v.endingId === undefined), 'Cần một vị trí');
+export const feedbackStatusSchema = z.object({ status: z.enum(FEEDBACK_STATUSES) });
+
+/** An error seen in the browser. Paths come without query: it can hold secret tokens. */
+export const clientErrorSchema = z.object({
+  message: z.string().trim().min(1).max(500),
+  path: z
+    .string()
+    .max(300)
+    .regex(/^\/[^?#]*$/),
+});

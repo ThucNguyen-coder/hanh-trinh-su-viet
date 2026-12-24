@@ -57,6 +57,8 @@ export const envSchema = z
     MAIL_FROM: z.string().default('Sử Việt Hành <no-reply@localhost>'),
     MAIL_OUTBOX_DIR: z.string().default('.outbox'),
 
+    /** 3D files uploaded by editors; keep this folder in backups (US-52). */
+    UPLOAD_DIR: z.string().default('uploads'),
     LOG_DIR: z.string().default('logs'),
   })
   .refine((env) => env.NODE_ENV !== 'production' || env.MAIL_HOST, {

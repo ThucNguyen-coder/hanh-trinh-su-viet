@@ -88,7 +88,10 @@ export class ContentService {
     const row = await this.db.callOne<{ Json: string }>('usp_Content_GetChapter', {
       ChapterId: chapterId,
     });
-    return flattenSources(JSON.parse(row.Json)) as AdminChapter;
+    const chapter = flattenSources(JSON.parse(row.Json)) as AdminChapter;
+    // SQL Server writes UTC times into JSON without saying that they are UTC.
+    for (const log of chapter.publishLogs) log.createdAt += 'Z';
+    return chapter;
   }
 
   async createChapter(input: z.output<typeof chapterCreateSchema>) {
@@ -281,5 +284,43 @@ export class ContentService {
 
   async unpublish(chapterId: number, userId: number) {
     await this.db.call('usp_Content_Unpublish', { ChapterId: chapterId, UserId: userId });
+  }
+
+  async submit(chapterId: number, userId: number) {
+    await this.db.call('usp_Content_Submit', { ChapterId: chapterId, UserId: userId });
+  }
+
+  async reject(chapterId: number, userId: number, reason: string) {
+    await this.db.call('usp_Content_Reject', {
+      ChapterId: chapterId,
+      UserId: userId,
+      Reason: reason,
+    });
+  }
+
+  async deleteChapter(chapterId: number) {
+    await this.db.call('usp_Content_DeleteChapter', { ChapterId: chapterId });
+  }
+
+  async deleteEnding(endingId: number) {
+    const usage = await this.db.call<RefRow>('usp_Content_DeleteEnding', { EndingId: endingId });
+    if (usage.length) throw new AppError(409, 'ENDING_IN_USE', { details: usage.map(toRef) });
+  }
+
+  async deleteChoicePoint(sceneId: number) {
+    await this.db.call('usp_Content_DeleteChoicePoint', { SceneId: sceneId });
+  }
+
+  async renameAsset(assetId: number, name: string) {
+    await this.db.call('usp_Content_RenameAsset', { AssetId: assetId, Name: name });
+  }
+
+  /** Returns the path of the file that nothing uses any more. */
+  async deleteAsset(assetId: number): Promise<string> {
+    const [usage, deleted] = (await this.db.callMany('usp_Content_DeleteAsset', {
+      AssetId: assetId,
+    })) as [RefRow[], { Path: string }[]];
+    if (usage.length) throw new AppError(409, 'ASSET_IN_USE', { details: usage.map(toRef) });
+    return deleted[0]!.Path;
   }
 }

@@ -257,7 +257,7 @@ describe('US-68 publish', () => {
       ['unpublish', 'Người thử'],
       ['publish', 'Người thử'],
     ]);
-    expect(Math.abs(Date.now() - Date.parse(`${publishLogs[0]!.createdAt}Z`))).toBeLessThan(60_000);
+    expect(Math.abs(Date.now() - Date.parse(publishLogs[0]!.createdAt))).toBeLessThan(60_000);
   });
 
   it('AC2, US-61 AC2: every missing condition is listed at once', async () => {

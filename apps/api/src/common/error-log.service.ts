@@ -1,6 +1,7 @@
-import { appendFile, mkdir } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import type { ErrorLogEntry } from '@su-viet/shared';
 import type { Env } from '../config/env.js';
 import { ENV } from '../config/env.token.js';
 
@@ -25,5 +26,23 @@ export class ErrorLogService {
     } catch (error) {
       this.logger.warn(`Could not write the error log: ${String(error)}`);
     }
+  }
+
+  /** Newest first. */
+  async recent(limit: number): Promise<ErrorLogEntry[]> {
+    const names = await readdir(this.env.LOG_DIR).catch(() => []);
+    const files = names.filter((n) => /^errors-[\d-]+\.log$/.test(n)).sort();
+    const entries: ErrorLogEntry[] = [];
+    while (files.length && entries.length < limit) {
+      const text = await readFile(join(this.env.LOG_DIR, files.pop()!), 'utf8');
+      for (const line of text.trimEnd().split('\n').reverse()) {
+        try {
+          entries.push(JSON.parse(line) as ErrorLogEntry);
+        } catch {
+          // a line cut off by a crash
+        }
+      }
+    }
+    return entries.slice(0, limit);
   }
 }

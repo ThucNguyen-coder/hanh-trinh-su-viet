@@ -8,7 +8,14 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiQuery, ApiTags } from '@nestjs/swagger';
-import { userUpdateSchema, type AdminUser, type Role, type SessionUser } from '@su-viet/shared';
+import {
+  userUpdateSchema,
+  type AdminUser,
+  type ProgressStatus,
+  type Role,
+  type SessionUser,
+  type UserProgressView,
+} from '@su-viet/shared';
 import type { z } from 'zod';
 import { CurrentUser, Roles } from '../auth/session.js';
 import { ApiZodBody, ZodBody } from '../common/zod.js';
@@ -36,6 +43,23 @@ const toUser = (r: UserRow): AdminUser => ({
   createdAt: r.CreatedAt.toISOString(),
 });
 
+interface ProgressRow {
+  ChapterId: number;
+  Title: string;
+  Status: ProgressStatus;
+  RunNo: number;
+  SceneTitle: string | null;
+  AtChoicePoint: boolean;
+  UpdatedAt: Date;
+}
+interface ChoiceRow {
+  CreatedAt: Date;
+  ChapterTitle: string | null;
+  Question: string | null;
+  OptionContent: string | null;
+  IsCorrect: boolean;
+}
+
 @ApiTags('admin: users')
 @Roles('admin')
 @Controller('admin/users')
@@ -55,6 +79,33 @@ export class UsersController {
       Limit: PAGE_SIZE,
     });
     return { users: rows.map(toUser), total: rows[0]?.Total ?? 0, pageSize: PAGE_SIZE };
+  }
+
+  /** Read-only: support can see where somebody is, not change it (US-54). */
+  @Get(':id/progress')
+  async progress(@Param('id', ParseIntPipe) id: number): Promise<UserProgressView> {
+    const [users, chapters, choices] = (await this.db.callMany('usp_Admin_GetUserProgress', {
+      UserId: id,
+    })) as [UserRow[], ProgressRow[], ChoiceRow[]];
+    return {
+      user: toUser(users[0]!),
+      chapters: chapters.map((r) => ({
+        chapterId: r.ChapterId,
+        title: r.Title,
+        status: r.Status,
+        runNo: r.RunNo,
+        sceneTitle: r.SceneTitle,
+        atChoicePoint: r.AtChoicePoint,
+        updatedAt: r.UpdatedAt.toISOString(),
+      })),
+      recentChoices: choices.map((r) => ({
+        createdAt: r.CreatedAt.toISOString(),
+        chapterTitle: r.ChapterTitle,
+        question: r.Question,
+        option: r.OptionContent,
+        isCorrect: r.IsCorrect,
+      })),
+    };
   }
 
   @Patch(':id')

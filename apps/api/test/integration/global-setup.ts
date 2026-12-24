@@ -10,7 +10,9 @@ import { testEnv } from './env.js';
 /** Rebuilds the test database from the scripts once per run: down to empty, then up. */
 export default async function setup(): Promise<void> {
   const env = testEnv();
-  rmSync(env.MAIL_OUTBOX_DIR, { recursive: true, force: true });
+  for (const dir of [env.MAIL_OUTBOX_DIR, env.UPLOAD_DIR, env.LOG_DIR]) {
+    rmSync(dir, { recursive: true, force: true });
+  }
   const pool = await new sql.ConnectionPool(toMssqlConfig(env, 'migration')).connect();
   try {
     const migrations = loadMigrationFiles(MIGRATIONS_DIR);

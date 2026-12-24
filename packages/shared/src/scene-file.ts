@@ -13,7 +13,10 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 /** Only files of this site: an uploaded scene must not load things from elsewhere. */
 export const assetPathSchema = z
   .string()
-  .regex(/^\/assets\/[A-Za-z0-9/_-]+\.(json|glb)$/, 'Đường dẫn phải bắt đầu bằng /assets/');
+  .regex(
+    /^\/(assets|api\/v1\/uploads)\/[A-Za-z0-9/_-]+\.(json|glb)$/,
+    'Đường dẫn phải bắt đầu bằng /assets/',
+  );
 
 const partSchema = z.object({
   shape: z.enum(['box', 'cylinder', 'cone', 'sphere']),

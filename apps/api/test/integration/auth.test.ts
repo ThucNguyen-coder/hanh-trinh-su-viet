@@ -121,6 +121,7 @@ describe('US-66 verify email', () => {
     await client.post(`${API}/auth/verify-email`).send({ token: first }).expect(400);
 
     await client.post(`${API}/auth/resend-verification`).send({ email }).expect(204);
+    await h.mailIdle();
     const second = h.tokenFor(email);
     expect(second).not.toBe(first);
     await client.post(`${API}/auth/verify-email`).send({ token: second }).expect(204);
@@ -129,6 +130,7 @@ describe('US-66 verify email', () => {
   it('asking again for an unknown email answers the same and sends nothing', async () => {
     const email = h.email();
     await h.client().post(`${API}/auth/resend-verification`).send({ email }).expect(204);
+    await h.mailIdle();
     expect(h.mailsTo(email)).toEqual([]);
   });
 

@@ -23,6 +23,20 @@ export class MailService {
     private readonly errorLog: ErrorLogService,
   ) {}
 
+  private readonly pending = new Set<Promise<boolean>>();
+
+  /** For answers that must not reveal, by taking longer, that an email was sent. */
+  sendLater(mail: Mail): void {
+    const sending = this.send(mail).finally(() => this.pending.delete(sending));
+    this.pending.add(sending);
+  }
+
+  /** Resolves when nothing is being sent any more: used on shutdown and in tests. */
+  async idle(): Promise<void> {
+    await Promise.all(this.pending);
+  }
+  onApplicationShutdown = () => this.idle();
+
   /** Returns false instead of throwing: the account exists and the user can ask again. */
   async send(mail: Mail): Promise<boolean> {
     try {

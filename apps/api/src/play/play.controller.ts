@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, Param, ParseIntPipe, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { answerSchema, retrySchema, type SessionUser } from '@su-viet/shared';
+import { answerSchema, retrySchema, trialAnswerSchema, type SessionUser } from '@su-viet/shared';
 import type { z } from 'zod';
 import { CurrentUser, Public } from '../auth/session.js';
 import { ApiZodBody, ZodBody } from '../common/zod.js';
@@ -16,6 +16,37 @@ export class PlayController {
   @Get('chapters')
   listChapters() {
     return this.play.listChapters();
+  }
+
+  @Public()
+  @Get('sources')
+  listSources() {
+    return this.play.listSources();
+  }
+
+  @Public()
+  @Get('trial')
+  getTrial() {
+    return this.play.getTrial();
+  }
+
+  /** Graded like a real answer, but nothing is saved (US-05). */
+  @Public()
+  @Post('trial/answer')
+  @HttpCode(200)
+  @ApiZodBody(trialAnswerSchema)
+  answerTrial(@ZodBody(trialAnswerSchema) body: { optionId: number }) {
+    return this.play.answerTrial(body.optionId);
+  }
+
+  @Get('me/endings')
+  listEndings(@CurrentUser() user: SessionUser) {
+    return this.play.listEndings(user.userId);
+  }
+
+  @Get('me/endings/:id')
+  getEnding(@CurrentUser() user: SessionUser, @Param('id', ParseIntPipe) id: number) {
+    return this.play.getEnding(user.userId, id);
   }
 
   @Get('me/progress')

@@ -5,10 +5,14 @@ import type {
   ChapterListItem,
   ChapterProgress,
   ChapterSummary,
+  EndingCollection,
   EndingView,
   PlayState,
   ProgressStatus,
   SceneView,
+  SourceView,
+  Trial,
+  TrialResult,
   Visibility,
 } from '@su-viet/shared';
 import { DatabaseService } from '../database/database.service.js';
@@ -69,6 +73,89 @@ export class PlayService {
       sources: JSON.parse(row.SourcesJson),
       preload: JSON.parse(row.PreloadJson),
     };
+  }
+
+  async getTrial(): Promise<Trial> {
+    const row = await this.db.callOne<{
+      ChapterId: number;
+      Title: string;
+      Description: string;
+      Era: string;
+      Intro: string | null;
+      SourcesJson: string;
+      SceneJson: string;
+    }>('usp_Play_GetTrial');
+    const scene = JSON.parse(row.SceneJson) as SceneView;
+    const preload = [scene.asset]; // guests see one scene, so nothing else is downloaded
+    return {
+      chapter: {
+        chapterId: row.ChapterId,
+        title: row.Title,
+        description: row.Description,
+        era: row.Era,
+        intro: row.Intro,
+        sources: JSON.parse(row.SourcesJson),
+        preload,
+      },
+      scene: { ...scene, preload },
+    };
+  }
+
+  async answerTrial(optionId: number): Promise<TrialResult> {
+    const row = await this.db.callOne<{ IsCorrect: boolean; EndingJson: string | null }>(
+      'usp_Play_AnswerTrial',
+      { OptionId: optionId },
+    );
+    return row.IsCorrect
+      ? { correct: true }
+      : { correct: false, ending: JSON.parse(row.EndingJson ?? 'null') as EndingView };
+  }
+
+  async listEndings(userId: number): Promise<EndingCollection[]> {
+    const rows = await this.db.call<{
+      ChapterId: number;
+      ChapterTitle: string;
+      EndingId: number | null;
+      Title: string | null;
+    }>('usp_Play_ListEndings', { UserId: userId });
+    const chapters = new Map<number, EndingCollection>();
+    for (const row of rows) {
+      const chapter = chapters.get(row.ChapterId) ?? {
+        chapterId: row.ChapterId,
+        title: row.ChapterTitle,
+        endings: [],
+      };
+      chapters.set(row.ChapterId, chapter);
+      chapter.endings.push(
+        row.EndingId === null ? null : { endingId: row.EndingId, title: row.Title ?? '' },
+      );
+    }
+    return [...chapters.values()];
+  }
+
+  async getEnding(userId: number, endingId: number): Promise<EndingView> {
+    const row = await this.db.callOne<{ Json: string }>('usp_Play_GetEnding', {
+      UserId: userId,
+      EndingId: endingId,
+    });
+    return JSON.parse(row.Json) as EndingView;
+  }
+
+  async listSources(): Promise<SourceView[]> {
+    const rows = await this.db.call<{
+      SourceId: number;
+      Title: string;
+      Author: string | null;
+      Year: string | null;
+      PageOrUrl: string;
+    }>('usp_Play_ListSources');
+    return rows.map((r) => ({
+      sourceId: r.SourceId,
+      title: r.Title,
+      author: r.Author,
+      year: r.Year,
+      pageOrUrl: r.PageOrUrl,
+    }));
   }
 
   start = (userId: number, chapterId: number) => this.state('usp_Play_Start', userId, chapterId);

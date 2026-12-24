@@ -10,6 +10,8 @@ import request from 'supertest';
 import { AppModule } from '../../src/app.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import { AuthService } from '../../src/auth/auth.service.js';
+import { MailService } from '../../src/mail/mail.service.js';
+import type { Env } from '../../src/config/env.js';
 import { DatabaseService } from '../../src/database/database.service.js';
 import { toMssqlConfig } from '../../src/database/mssql-config.js';
 import { testEnv } from './env.js';
@@ -30,7 +32,7 @@ export class Harness {
     readonly db: DatabaseService,
     /** Direct access, only to look at (or damage) stored rows in tests. */
     readonly pool: sql.ConnectionPool,
-    private readonly outboxDir: string,
+    readonly env: Env,
     private readonly passwordHash: string,
   ) {}
 
@@ -44,7 +46,7 @@ export class Harness {
     await app.listen(0);
     const pool = await new sql.ConnectionPool(toMssqlConfig(env, 'migration')).connect();
     const hash = await app.get(AuthService).hashPassword(PASSWORD);
-    return new Harness(app, app.get(DatabaseService), pool, env.MAIL_OUTBOX_DIR, hash);
+    return new Harness(app, app.get(DatabaseService), pool, env, hash);
   }
 
   async stop(): Promise<void> {
@@ -79,11 +81,14 @@ export class Harness {
     return (await req.query<T>(query)).recordset;
   }
 
+  /** Some emails are sent after the answer, see MailService.sendLater. */
+  mailIdle = () => this.app.get(MailService).idle();
+
   mailsTo(email: string): { subject: string; text: string }[] {
-    if (!existsSync(this.outboxDir)) return [];
-    return readdirSync(this.outboxDir)
+    if (!existsSync(this.env.MAIL_OUTBOX_DIR)) return [];
+    return readdirSync(this.env.MAIL_OUTBOX_DIR)
       .sort()
-      .map((file) => JSON.parse(readFileSync(join(this.outboxDir, file), 'utf8')))
+      .map((file) => JSON.parse(readFileSync(join(this.env.MAIL_OUTBOX_DIR, file), 'utf8')))
       .filter((mail) => mail.to === email);
   }
 

@@ -29,7 +29,7 @@ export class ErrorFilter implements ExceptionFilter {
     }
     if (error instanceof HttpException && error.getStatus() < 500) {
       const status = error.getStatus();
-      const code = status === 404 ? 'NOT_FOUND' : 'VALIDATION';
+      const code = status === 404 ? 'NOT_FOUND' : status === 413 ? 'FILE_TOO_LARGE' : 'VALIDATION';
       response.status(status).json({ code, message: ERROR_MESSAGES[code] });
       return;
     }

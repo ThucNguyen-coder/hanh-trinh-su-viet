@@ -29,13 +29,14 @@ describe('database scripts', () => {
         'Progress',
         'ChoiceLogs',
         'PublishLogs',
+        'Feedbacks',
       ]),
     );
   });
 
   it('health reports the schema version', async () => {
     const res = await h.client().get(`${API}/health`).expect(200);
-    expect(res.body.database.schemaVersion).toBeGreaterThanOrEqual(6);
+    expect(res.body.database.schemaVersion).toBeGreaterThanOrEqual(10);
   });
 
   it('NFR-04: the runtime role may run procedures but cannot touch tables', async () => {
