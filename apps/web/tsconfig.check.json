@@ -1,0 +1,7 @@
+{
+  // For `npm run typecheck`: the types Next generates for the development build and
+  // for the browser-test build describe the same routes and clash when read together.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node", "next"], "incremental": false },
+  "include": ["src", "test", "e2e", "*.ts"]
+}

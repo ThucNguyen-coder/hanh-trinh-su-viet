@@ -35,6 +35,7 @@ export default defineConfig({
       command: 'node e2e/api-server.mjs',
       url: `http://localhost:${API_PORT}/api/v1/health`,
       timeout: 90_000,
+      reuseExistingServer: process.env.E2E_REUSE === '1',
       env: {
         PORT: String(API_PORT),
         CORS_ORIGINS: WEB_URL,
@@ -46,6 +47,7 @@ export default defineConfig({
       command: `npx next build && npx next start -p ${WEB_PORT}`,
       url: WEB_URL,
       timeout: 180_000,
+      reuseExistingServer: process.env.E2E_REUSE === '1',
       env: { API_URL: `http://localhost:${API_PORT}`, NEXT_DIST_DIR: '.next/e2e' },
     },
   ],

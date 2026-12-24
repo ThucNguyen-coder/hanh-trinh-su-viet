@@ -97,3 +97,12 @@ export const world = (page: Page) =>
     const w = window.__svhWorld!;
     return { ...w.state, fps: w.fps };
   });
+
+export async function logout(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Đăng xuất' }).click();
+  await expect(page.getByRole('link', { name: 'Đăng nhập' })).toBeVisible();
+  await page.waitForLoadState();
+}
+
+/** Error boxes of the app; Next.js keeps an own empty role="alert" on every page. */
+export const alerts = (page: Page) => page.locator('[role="alert"]:not(#__next-route-announcer__)');

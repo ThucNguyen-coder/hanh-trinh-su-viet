@@ -173,7 +173,7 @@ describe('US-06 log out', () => {
   });
 });
 
-describe('US-68 verify email', () => {
+describe('US-66 verify email', () => {
   it('confirms the address after a click', async () => {
     const api = fakeApi({ 'POST /auth/verify-email': ok() });
     render(<VerifyEmail token="abc" />);

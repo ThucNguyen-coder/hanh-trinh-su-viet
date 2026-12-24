@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { login, newPlayer, PASSWORD, STAFF } from './helpers';
+import { login, logout, newPlayer, PASSWORD, STAFF } from './helpers';
 
 test('US-01: a guest sees the game, the open chapter and locked chapters @smoke', async ({
   page,
@@ -18,8 +18,7 @@ test('US-03 AC6, AC7: login leads to the wanted chapter; unknown chapters are ex
   page,
 }) => {
   const email = await newPlayer(page);
-  await page.getByRole('button', { name: 'Đăng xuất' }).click();
-  await page.waitForURL('/');
+  await logout(page);
   await page.goto('/choi/1');
   await expect(page).toHaveURL(/dang-nhap\?next=%2Fchoi%2F1$/);
   await page.getByLabel('Email').fill(email);
@@ -36,8 +35,7 @@ test('US-06: after logging out, Back and private addresses show nothing', async 
   await login(page, STAFF.admin);
   await page.goto('/quan-tri/nguoi-dung');
   await expect(page.getByRole('heading', { name: 'Người dùng' })).toBeVisible();
-  await page.getByRole('button', { name: 'Đăng xuất' }).click();
-  await page.waitForURL('/');
+  await logout(page);
   await page.goBack();
   await expect(page).toHaveURL(/dang-nhap|\/$/);
   await expect(page.getByRole('heading', { name: 'Người dùng' })).toBeHidden();
@@ -52,8 +50,7 @@ test('US-03 AC4, AC5: editors enter the admin area, players do not', async ({ pa
   await page.goto('/quan-tri/chuong');
   await expect(page.getByText('Bạn không có quyền mở trang này')).toBeVisible();
   await page.goto('/');
-  await page.getByRole('button', { name: 'Đăng xuất' }).click();
-  await page.waitForURL('/');
+  await logout(page);
   await login(page, STAFF.editor);
   await page.getByRole('link', { name: 'Quản trị' }).click();
   await expect(page.getByRole('heading', { name: 'Chương', exact: true })).toBeVisible();
