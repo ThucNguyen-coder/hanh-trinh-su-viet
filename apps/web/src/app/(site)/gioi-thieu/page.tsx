@@ -45,6 +45,18 @@ export default function Page() {
         </p>
       </section>
       <section className="grid gap-3">
+        <h2 className="text-xl font-bold">Hình ảnh và âm thanh</h2>
+        <p>
+          Nhân vật, thuyền, nhà cửa được nhóm dựng bằng Blender. Thân người lấy từ MakeHuman, một
+          phần ảnh bề mặt và bầu trời lấy từ Poly Haven, đều theo giấy phép CC0. Tiếng gió, nước,
+          trống và nhạc do trình duyệt tự tạo ra khi chơi, không dùng bản ghi âm nào.
+        </p>
+        <p>
+          Trang phục, giáp trụ, thuyền bè và kiến trúc chỉ để minh họa. Tư liệu về thế kỷ 10 còn lại
+          rất ít, nên đây không phải là hình phục dựng.
+        </p>
+      </section>
+      <section className="grid gap-3">
         <h2 className="text-xl font-bold">Nguồn tư liệu của các chương</h2>
         <PublicSources />
       </section>

@@ -37,20 +37,42 @@
   }
 }
 
-/* The tide goes out once when the home page opens. */
-@keyframes tide-out {
+/* Game: a new line fades in, the speaker steps up, the scene title comes and goes. */
+@keyframes fade-in {
   from {
-    transform: translateY(-46px);
-  }
-  to {
-    transform: translateY(0);
+    opacity: 0;
   }
 }
-.tide {
-  animation: tide-out 3.2s cubic-bezier(0.4, 0, 0.3, 1) both;
+@keyframes step-up {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes title-card {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 1;
+  }
+}
+.enter-line {
+  animation: fade-in 0.35s ease-out;
+}
+.enter-portrait {
+  animation: step-up 0.35s ease-out;
+  mask-image: linear-gradient(to bottom, black 78%, transparent);
+}
+.scene-title {
+  animation: title-card 4.2s ease-in-out both;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.75);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tide {
+  .enter-line,
+  .enter-portrait {
     animation: none;
   }
 }
