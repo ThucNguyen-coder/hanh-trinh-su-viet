@@ -38,6 +38,7 @@ Bảng dữ liệu, API, đường dẫn màn hình và lộ trình trong SRS l�
 - Giao tiếp bằng tiếng Việt.
 
 ## Phân công
+Từ 24/12/2026, Thức làm tất cả các phần vì hai bạn còn lại đang bận. Phân công gốc:
 - Nguyễn Diệu Hữu: gameplay 3D
 - Nguyễn Huỳnh Duy Thức: backend, CSDL
 - Trần Lê Thiện Trung: giao diện, nội dung, nguồn sử
@@ -55,5 +56,6 @@ Bảng dữ liệu, API, đường dẫn màn hình và lộ trình trong SRS l�
 - Các giá trị đề xuất chưa chốt chỉ nằm ở `packages/shared/src/config.ts`.
 - Thủ tục CSDL: thêm `apps/api/db/migrations/NNNN_ten.up.sql` và `.down.sql`.
 - Lệnh kiểm tra: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run test:db -w @su-viet/api`, `npm run test:e2e -w @su-viet/web`. Hai lệnh cuối dùng chung CSDL `su_viet_test`, không chạy cùng lúc.
+- Cảnh 3D là dữ liệu: mỗi cảnh một tệp trong `apps/web/public/assets/scenes`, định dạng ở `packages/shared/src/scene-file.ts`. Hình dựng bằng `tools/blender`, không sửa tay tệp `.glb`.
 - Tên bài test ghi mã story và mã AC, ví dụ `US-14 ... AC2`.
 - Tiến độ từng story ghi ở `docs/TIEN-DO.md`.

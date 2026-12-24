@@ -58,3 +58,19 @@ Prompt chính (nguyên văn):
 
 AI đã làm: đối chiếu code cũ với SRS; CSDL (10 migration, stored procedure), API, giao diện, game 3D bằng khối hình tạm, trang quản trị; nội dung chương Bạch Đằng 938 kèm nguồn; test cho 54 story.
 Người kiểm tra và chỉnh sửa: (điền sau khi review)
+
+## Làm đẹp hình 3D và kéo dài chương Bạch Đằng (24/12/2026)
+
+Công cụ: Claude Code
+
+Prompt chính (nguyên văn, kèm một ảnh Ngô Quyền làm mẫu phong cách):
+
+> thời điểm hiện tại 2 bạn đó không tiện làm nên bạn hãy cứ xem như có 1 mình mình làm project này thôi.
+> Trải nghiệm qua thì mình thấy chương đang khá ngắn, thực tế là rất ngắn, hoàn toàn không đủ sức nặng để báo cáo môn học đừng nói là đi xa hơn. Nên có khá nhiều vấn đề cần giải quyết.
+> Trước hết là về mặt hình ảnh, mong muốn của mình là 3D nhưng hiện tại trông không như vậy, mình muốn bạn vẽ nhân vật thật đẹp, kiểu kiểu như hình mà mình gửi, ở đây mình chỉ gửi Ngô Quyền, những nhân vật khác bạn cứ dựa trên đó mà làm.
+> Tiếp theo là về mạch câu truyện, đang quá quá ngắn, mình không hề nói là muốn thêm bớt lịch sử nhưng cần tìm cách để một chương dài hơn, có lẽ là nên lùi thời điểm bắt đầu về xa hơn.
+>
+> Tóm lại, mình mong muốn kết quả là một web học lịch sử chuẩn lịch sử, có lối kể chuyện lôi cuốn, hấp dẫn và những hình ảnh thỏa mãn thị giác nhất. Tất cả làm cho người dùng có những trải nghiệm vui vẻ, hứng thú và say mê với lịch sử Việt Nam.
+
+AI đã làm: script Blender sinh nhân vật, thuyền, nhà, cây; viết lại phần dựng cảnh (ánh sáng, nước, lửa, góc máy, chuyển động); cốt truyện 17 cảnh từ năm 930 đến 939; khung thoại có chân dung; nhạc và tiếng động tự sinh; lệnh nạp lại chương `--replace`. Ảnh mẫu chỉ dùng để tham khảo phong cách, không nằm trong dự án.
+Người kiểm tra và chỉnh sửa: (điền sau khi review)
