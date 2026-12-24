@@ -9,7 +9,11 @@ const PAGES = [
   { href: '/quan-tri/chuong', label: 'Chương' },
   { href: '/quan-tri/nguon', label: 'Nguồn tư liệu' },
   { href: '/quan-tri/can-kiem-chung', label: 'Cần kiểm chứng' },
+  { href: '/quan-tri/tai-nguyen', label: 'Tài nguyên 3D' },
+  { href: '/quan-tri/phan-hoi', label: 'Phản hồi' },
+  { href: '/quan-tri/thong-ke', label: 'Thống kê', adminOnly: true },
   { href: '/quan-tri/nguoi-dung', label: 'Người dùng', adminOnly: true },
+  { href: '/quan-tri/nhat-ky', label: 'Nhật ký lỗi', adminOnly: true },
 ];
 
 export function AdminNav() {

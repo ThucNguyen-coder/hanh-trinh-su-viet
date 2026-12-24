@@ -2,7 +2,7 @@ import './navigation';
 import type { AdminChapter } from '@su-viet/shared';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { fail, fakeApi, ok } from './fake-api';
 import { ChapterEditor } from '@/components/admin/chapter-editor';
 import { ChapterTable } from '@/components/admin/chapter-table';
@@ -68,11 +68,18 @@ const asset = {
   name: 'Bến sông',
   sizeBytes: 1,
 };
-const routes = (over: Partial<AdminChapter> = {}) => ({
+const routes = (over: Partial<AdminChapter> = {}, role = 'admin') => ({
+  'GET /me': ok({ userId: 1, displayName: 'Quản trị', email: 'a@example.com', role }),
   'GET /admin/chapters/1': ok(chapter(over)),
   'GET /admin/sources': ok([source]),
   'GET /admin/assets': ok([asset]),
 });
+const showEditor = () =>
+  render(
+    <SessionProvider>
+      <ChapterEditor chapterId={1} />
+    </SessionProvider>,
+  );
 const openScene = async (name = 'Cảnh A') => {
   await userEvent.click(await screen.findByRole('button', { name: `Mở ${name}` }));
 };
@@ -125,7 +132,7 @@ describe('US-62 order and visibility', () => {
 describe('US-24 scenes', () => {
   it('AC1: adds a scene with a 3D asset from the list', async () => {
     const api = fakeApi({ ...routes(), 'POST /admin/chapters/1/scenes': ok({ sceneId: 11 }) });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await userEvent.type(await screen.findByLabelText('Tên cảnh mới'), 'Cảnh C');
     await userEvent.click(screen.getByRole('button', { name: 'Thêm cảnh' }));
     expect(screen.getByLabelText('Tài nguyên 3D')).toBeInvalid();
@@ -137,16 +144,16 @@ describe('US-24 scenes', () => {
   });
 
   it('AC2: a scene in use is not deleted and the affected places are listed', async () => {
-    vi.stubGlobal('confirm', () => true);
     fakeApi({
       ...routes(),
       'DELETE /admin/scenes/10': fail(409, 'SCENE_IN_USE', 'Cảnh đang được dùng', {
         details: [{ contentType: 'option', contentId: 9, label: 'Đi về bến' }],
       }),
     });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene();
     await userEvent.click(screen.getAllByRole('button', { name: 'Xóa cảnh' })[0]!);
+    await userEvent.click(screen.getByRole('button', { name: 'Xóa' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Phương án: Đi về bến');
   });
 });
@@ -154,7 +161,7 @@ describe('US-24 scenes', () => {
 describe('US-60 dialogue', () => {
   it('AC1: edits, reorders, deletes and adds lines, then saves them in order', async () => {
     const api = fakeApi({ ...routes(), 'PUT /admin/scenes/10/dialogues': ok() });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene();
     await userEvent.click(screen.getByRole('button', { name: 'Đưa dòng 2 lên' }));
     await userEvent.click(screen.getByRole('button', { name: 'Xóa dòng 2' }));
@@ -180,7 +187,7 @@ describe('US-60 dialogue', () => {
 
   it('AC2: an empty line is not saved', async () => {
     const api = fakeApi(routes());
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene();
     await userEvent.clear(screen.getByLabelText('Nội dung dòng 1'));
     await userEvent.click(screen.getAllByRole('button', { name: 'Lưu lời thoại' })[0]!);
@@ -194,7 +201,7 @@ describe('US-25 choice points', () => {
     userEvent.type(screen.getByLabelText(`Nội dung phương án ${n}`), content);
   const prepare = async (extra = {}) => {
     const api = fakeApi({ ...routes(), ...extra });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene();
     await userEvent.type(screen.getAllByLabelText('Câu hỏi')[0]!, 'Làm gì?');
     return api;
@@ -253,7 +260,7 @@ describe('US-25 choice points', () => {
 describe('US-26 endings', () => {
   it('AC2: an ending without an explanation is not saved', async () => {
     const api = fakeApi(routes());
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene('Kết cục X');
     await userEvent.clear(screen.getAllByLabelText('Giải thích lịch sử')[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Lưu kết cục' }));
@@ -301,7 +308,7 @@ describe('US-28, US-68 checking and publishing', () => {
       ...routes({ endings: [{ ...chapter().endings[0]!, needsCheck: true }] }),
       'PUT /admin/endings/5': ok({ endingId: 5 }),
     });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene('Kết cục X');
     const item = document.getElementById('ending-5')!;
     await userEvent.click(within(item).getByLabelText('Cần kiểm chứng'));
@@ -335,7 +342,7 @@ describe('US-28, US-68 checking and publishing', () => {
       ...routes(),
       'POST /admin/chapters/1/publish': fail(409, 'CHAPTER_NOT_READY', '', { details: [issue] }),
     });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await userEvent.click(await screen.findByRole('button', { name: 'Xuất bản' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Kết cục chưa có nguồn tư liệu.');
     await userEvent.click(screen.getByRole('button', { name: 'Kết cục: Kết cục X' }));
@@ -344,14 +351,14 @@ describe('US-28, US-68 checking and publishing', () => {
 
   it('US-68 AC4: says when the chapter is valid', async () => {
     fakeApi({ ...routes(), 'GET /admin/chapters/1/check': ok({ issues: [] }) });
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await userEvent.click(await screen.findByRole('button', { name: 'Kiểm tra' }));
     expect(await screen.findByText(/Chương hợp lệ/)).toBeVisible();
   });
 
   it('a published chapter can be read but not edited', async () => {
     fakeApi(routes({ status: 'published' }));
-    render(<ChapterEditor chapterId={1} />);
+    showEditor();
     await openScene();
     expect(screen.getByLabelText('Nội dung dòng 1')).toBeDisabled();
     expect(screen.getByLabelText('Tên chương')).toBeDisabled();

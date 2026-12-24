@@ -1,21 +1,18 @@
 'use client';
 
 import { ROLES, type AdminUser, type Role } from '@su-viet/shared';
+import Link from 'next/link';
 import { useState } from 'react';
-import { ErrorNotice, formatDate, LoadFailed, useAction } from './shared';
+import { ErrorNotice, formatDate, LoadFailed, Pager, useAction } from './shared';
 import { Form } from '@/components/site/form';
 import { RequireUser, useSession } from '@/components/site/session';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogActions } from '@/components/ui/dialog';
 import { Field, Input, Select } from '@/components/ui/field';
 import { api } from '@/lib/api';
+import { ROLE_LABEL } from '@/lib/labels';
 import { useLoad } from '@/lib/use-load';
 
-const ROLE_LABEL: Record<Role, string> = {
-  player: 'Người chơi',
-  editor: 'Biên tập viên',
-  admin: 'Quản trị viên',
-};
 interface Page {
   users: AdminUser[];
   total: number;
@@ -69,7 +66,7 @@ function Users() {
       </Form>
       <ErrorNotice error={error} />
       {list.error && <LoadFailed error={list.error} onRetry={list.reload} />}
-      {list.data?.users.length === 0 && <p>Không có tài khoản nào khớp.</p>}
+      {list.data?.users.length === 0 && <p>Không tìm thấy tài khoản nào khớp.</p>}
       {list.data && list.data.users.length > 0 && (
         <div className="overflow-x-auto rounded-lg bg-paper">
           <table className="w-full min-w-3xl text-left">
@@ -121,7 +118,15 @@ function Users() {
                       ))}
                     </Select>
                   </td>
-                  <td>
+                  <td className="space-x-2 whitespace-nowrap">
+                    <Button asChild variant="outline" size="small">
+                      <Link
+                        href={`/quan-tri/nguoi-dung/${user.userId}`}
+                        aria-label={`Xem tiến trình của ${user.email}`}
+                      >
+                        Tiến trình
+                      </Link>
+                    </Button>
                     <Button
                       variant="outline"
                       size="small"
@@ -146,27 +151,7 @@ function Users() {
           </table>
         </div>
       )}
-      {pages > 1 && (
-        <nav aria-label="Trang" className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="small"
-            disabled={query.page === 1}
-            onClick={() => setQuery({ ...query, page: query.page - 1 })}
-          >
-            Trang trước
-          </Button>
-          Trang {query.page}/{pages}
-          <Button
-            variant="outline"
-            size="small"
-            disabled={query.page >= pages}
-            onClick={() => setQuery({ ...query, page: query.page + 1 })}
-          >
-            Trang sau
-          </Button>
-        </nav>
-      )}
+      <Pager page={query.page} pages={pages} onChange={(page) => setQuery({ ...query, page })} />
       <Dialog
         open={change !== undefined}
         title="Xác nhận thay đổi"

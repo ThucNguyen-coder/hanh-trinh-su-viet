@@ -9,12 +9,12 @@ import {
 } from '@su-viet/shared';
 import { AssetSelect, type EditorContext } from './chapter-editor';
 import {
+  DeleteButton,
   ErrorNotice,
   EvidenceFields,
   MoveButtons,
   moved,
   SaveBar,
-  useAction,
   useDraft,
   type Evidence,
 } from './shared';
@@ -47,7 +47,6 @@ function SceneInfo({ scene, assets, sources, reload }: Props) {
     await reload();
     draft.reset();
   });
-  const removal = useAction();
   const form = draft.value;
   return (
     <Form onSubmit={() => void submit({ ...form, assetId: form.assetId || undefined })}>
@@ -65,23 +64,15 @@ function SceneInfo({ scene, assets, sources, reload }: Props) {
       </div>
       <EvidenceFields value={form} sources={sources} onChange={draft.set} />
       {!Object.keys(fields).length && <ErrorNotice error={error} />}
-      <ErrorNotice error={removal.error} />
       <SaveBar dirty={draft.dirty} busy={busy} label="Lưu cảnh">
-        <Button
-          variant="outline"
-          disabled={removal.busy}
-          onClick={() => {
-            if (!window.confirm(`Xóa cảnh “${scene.title}” cùng lời thoại và điểm chọn của nó?`)) {
-              return;
-            }
-            void removal.run(async () => {
-              await api.delete(`/admin/scenes/${scene.sceneId}`);
-              await reload();
-            });
+        <DeleteButton
+          label="Xóa cảnh"
+          question={`Cảnh “${scene.title}” sẽ mất cùng lời thoại và điểm chọn của nó.`}
+          onDelete={async () => {
+            await api.delete(`/admin/scenes/${scene.sceneId}`);
+            await reload();
           }}
-        >
-          Xóa cảnh
-        </Button>
+        />
       </SaveBar>
     </Form>
   );
@@ -334,7 +325,19 @@ function ChoicePoint({ chapter, scene, sources, reload }: Props) {
         Thêm phương án
       </Button>
       {!Object.keys(fields).length && <ErrorNotice error={error} />}
-      <SaveBar dirty={draft.dirty} busy={busy} label="Lưu điểm chọn" />
+      <SaveBar dirty={draft.dirty} busy={busy} label="Lưu điểm chọn">
+        {scene.choicePoint && (
+          <DeleteButton
+            label="Xóa điểm chọn"
+            question="Câu hỏi và mọi phương án của cảnh này sẽ mất."
+            onDelete={async () => {
+              await api.delete(`/admin/scenes/${scene.sceneId}/choice-point`);
+              await reload();
+              draft.reset();
+            }}
+          />
+        )}
+      </SaveBar>
     </Form>
   );
 }

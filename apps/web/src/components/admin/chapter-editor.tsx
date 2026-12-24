@@ -2,6 +2,7 @@
 
 import {
   chapterUpdateSchema,
+  rejectSchema,
   sceneSchema,
   type AdminAsset,
   type AdminChapter,
@@ -10,11 +11,13 @@ import {
   type ContentRef,
 } from '@su-viet/shared';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { EndingEditor } from './ending-editor';
 import { SceneEditor } from './scene-editor';
 import {
   CONTENT_LABEL,
+  DeleteButton,
   ErrorNotice,
   EvidenceFields,
   formatDate,
@@ -28,6 +31,7 @@ import {
   VISIBILITY_LABEL,
 } from './shared';
 import { Form, useSubmit } from '@/components/site/form';
+import { useSession } from '@/components/site/session';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogActions } from '@/components/ui/dialog';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
@@ -71,7 +75,11 @@ export function ChapterEditor({ chapterId }: { chapterId: number }) {
 function Editor(context: EditorContext) {
   const { chapter, readOnly } = context;
   /** The scene or ending whose editor is open, e.g. "scene-12". */
-  const [open, setOpen] = useState<string>();
+  // A feedback item links straight to its scene or ending, e.g. "#scene-12" (US-53).
+  const [open, setOpen] = useState<string | undefined>(() => location.hash.slice(1) || undefined);
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
   const goTo = (ref: ContentRef) => {
     const scene = chapter.scenes.find(
       (s) =>
@@ -105,7 +113,7 @@ function Editor(context: EditorContext) {
       {readOnly && (
         <Notice>
           {chapter.status === 'published'
-            ? 'Chương đang xuất bản nên chỉ xem được. Gỡ xuất bản để sửa.'
+            ? 'Chương đang xuất bản nên chỉ xem được. Quản trị viên gỡ xuất bản thì mới sửa được.'
             : 'Chương đang chờ duyệt nên chỉ xem được.'}
         </Notice>
       )}
@@ -120,6 +128,8 @@ function PublishPanel(props: EditorContext & { onGoTo: (ref: ContentRef) => void
   const { chapter, reload, onGoTo } = props;
   const [issues, setIssues] = useState<ChapterIssue[]>();
   const [confirming, setConfirming] = useState(false);
+  const isAdmin = useSession().user?.role === 'admin';
+  const router = useRouter();
   const { run, busy, error } = useAction();
   const url = `/admin/chapters/${chapter.chapterId}`;
 
@@ -144,25 +154,57 @@ function PublishPanel(props: EditorContext & { onGoTo: (ref: ContentRef) => void
       await reload();
     });
   };
+  const submitForReview = () =>
+    run(async () => {
+      await api.post(`${url}/submit`);
+      await reload();
+    });
+  const { status } = chapter;
+  const lastRejection = chapter.publishLogs[0]?.action === 'reject' && chapter.publishLogs[0];
   const errors = issues?.filter((i) => i.level === 'error') ?? [];
 
   return (
     <section aria-label="Xuất bản" className="grid gap-4 rounded-lg bg-paper p-5">
       <div className="flex flex-wrap gap-3">
-        {chapter.status === 'draft' && (
+        {isAdmin && status !== 'published' && (
           <Button variant="primary" disabled={busy} onClick={() => void publish()}>
-            Xuất bản
+            {status === 'pending' ? 'Duyệt và xuất bản' : 'Xuất bản'}
           </Button>
         )}
-        {chapter.status === 'published' && (
+        {isAdmin && status === 'pending' && <RejectButton url={url} reload={reload} />}
+        {isAdmin && status === 'published' && (
           <Button variant="danger" disabled={busy} onClick={() => setConfirming(true)}>
             Gỡ xuất bản
+          </Button>
+        )}
+        {!isAdmin && status === 'draft' && (
+          <Button variant="primary" disabled={busy} onClick={() => void submitForReview()}>
+            Gửi duyệt
           </Button>
         )}
         <Button variant="outline" disabled={busy} onClick={() => void check()}>
           Kiểm tra
         </Button>
+        {status !== 'published' && (
+          <Button asChild variant="outline">
+            <Link href={`/xem-truoc/${chapter.chapterId}`}>Xem trước</Link>
+          </Button>
+        )}
+        <DeleteButton
+          label="Xóa chương"
+          question={`Chương “${chapter.title}” sẽ mất cùng mọi cảnh, điểm chọn, kết cục và tiến trình của người chơi trong chương này.`}
+          onDelete={async () => {
+            await api.delete(url);
+            router.push('/quan-tri/chuong');
+          }}
+        />
       </div>
+      {status === 'draft' && lastRejection && (
+        <Notice kind="error">
+          <p className="font-semibold">Chương bị trả lại</p>
+          <p>Lý do: {lastRejection.reason}</p>
+        </Notice>
+      )}
       <ErrorNotice error={error} />
       {issues && issues.length === 0 && (
         <Notice kind="success">Chương hợp lệ, xuất bản được.</Notice>
@@ -218,6 +260,45 @@ function PublishPanel(props: EditorContext & { onGoTo: (ref: ContentRef) => void
     </section>
   );
 }
+
+function RejectButton({ url, reload }: { url: string; reload: () => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState('');
+  const { submit, busy, fields, error } = useSubmit(rejectSchema, async (data) => {
+    await api.post(`${url}/reject`, data);
+    setOpen(false);
+    await reload();
+  });
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Trả lại
+      </Button>
+      <Dialog
+        open={open}
+        title="Trả lại chương này?"
+        description="Chương trở về bản nháp để biên tập viên sửa."
+        onClose={() => setOpen(false)}
+      >
+        <Form onSubmit={() => void submit({ reason })}>
+          {!Object.keys(fields).length && <ErrorNotice error={error} />}
+          <Field label="Lý do trả lại" error={fields.reason}>
+            <Textarea value={reason} onChange={(e) => setReason(e.target.value)} />
+          </Field>
+          <DialogActions>
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Hủy
+            </Button>
+            <Button type="submit" disabled={busy}>
+              Trả lại
+            </Button>
+          </DialogActions>
+        </Form>
+      </Dialog>
+    </>
+  );
+}
+
 const LOG_LABEL = {
   publish: 'xuất bản',
   unpublish: 'gỡ xuất bản',

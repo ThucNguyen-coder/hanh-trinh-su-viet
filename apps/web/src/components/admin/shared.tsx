@@ -3,6 +3,7 @@
 import type { AdminSource, ChapterStatus, ContentRef } from '@su-viet/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogActions } from '@/components/ui/dialog';
 import { Notice } from '@/components/ui/notice';
 import { toApiError, type ApiError } from '@/lib/api';
 
@@ -82,7 +83,7 @@ export function useAction() {
       setBusy(false);
     }
   };
-  return { run, busy, error };
+  return { run, busy, error, clear: () => setError(undefined) };
 }
 
 /**
@@ -177,6 +178,83 @@ export function EvidenceFields(props: {
         )}
       </details>
     </fieldset>
+  );
+}
+
+/**
+ * Asks before deleting. A refusal (content still in use, chapter published)
+ * stays in the box together with the list of affected places (US-51).
+ */
+export function DeleteButton(props: {
+  label: string;
+  /** What exactly disappears. */
+  question: ReactNode;
+  onDelete: () => Promise<unknown>;
+  ariaLabel?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const { run, busy, error, clear } = useAction();
+  const start = () => {
+    clear();
+    setOpen(true);
+  };
+  return (
+    <>
+      <Button variant="outline" size="small" aria-label={props.ariaLabel} onClick={start}>
+        {props.label}
+      </Button>
+      <Dialog
+        open={open}
+        title={`${props.label}?`}
+        description={props.question}
+        onClose={() => setOpen(false)}
+      >
+        <ErrorNotice error={error} />
+        <DialogActions>
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            {error ? 'Đóng' : 'Hủy'}
+          </Button>
+          {!error && (
+            <Button
+              variant="danger"
+              disabled={busy}
+              onClick={async () => {
+                if (await run(props.onDelete)) setOpen(false);
+              }}
+            >
+              Xóa
+            </Button>
+          )}
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}
+
+/** Previous and next page, shown only when there is more than one. */
+export function Pager(props: { page: number; pages: number; onChange: (page: number) => void }) {
+  const { page, pages, onChange } = props;
+  if (pages <= 1) return null;
+  return (
+    <nav aria-label="Trang" className="flex items-center gap-3">
+      <Button
+        variant="outline"
+        size="small"
+        disabled={page === 1}
+        onClick={() => onChange(page - 1)}
+      >
+        Trang trước
+      </Button>
+      Trang {page}/{pages}
+      <Button
+        variant="outline"
+        size="small"
+        disabled={page >= pages}
+        onClick={() => onChange(page + 1)}
+      >
+        Trang sau
+      </Button>
+    </nav>
   );
 }
 

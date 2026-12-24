@@ -31,6 +31,7 @@ export function ChapterTable() {
   if (chapters.error) return <LoadFailed error={chapters.error} onRetry={chapters.reload} />;
   if (!chapters.data) return <p>Đang tải danh sách chương…</p>;
   const rows = chapters.data;
+  const pending = rows.filter((chapter) => chapter.status === 'pending');
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -39,6 +40,20 @@ export function ChapterTable() {
       </div>
       {creating && <CreateChapter onCancel={() => setCreating(false)} />}
       <ErrorNotice error={error} />
+      {pending.length > 0 && (
+        <section className="grid gap-2 rounded-lg border-l-4 border-marigold bg-paper p-4">
+          <h2 className="text-lg font-bold">Chờ duyệt ({pending.length})</h2>
+          <ul className="list-disc pl-5">
+            {pending.map((chapter) => (
+              <li key={chapter.chapterId}>
+                <Link href={`/quan-tri/chuong/${chapter.chapterId}`} className="underline">
+                  Xem {chapter.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {rows.length === 0 ? (
         <p>Chưa có chương nào. Bấm Tạo chương để bắt đầu.</p>
       ) : (
