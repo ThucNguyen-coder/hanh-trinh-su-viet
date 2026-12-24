@@ -1,0 +1,251 @@
+{
+  "chapter": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "description": "Quân Nam Hán theo đường biển tiến vào sông Bạch Đằng. Bạn đứng cạnh Ngô Quyền, cùng ông quyết định từng bước để chặn đạo quân ấy.",
+    "era": "Năm 938",
+    "intro": "Thời gian: năm 938.\nĐịa điểm: Ái Châu và vùng cửa sông Bạch Đằng.\nNhân vật chính: Ngô Quyền, nha tướng và con rể của Dương Đình Nghệ, đang trông coi Ái Châu.\n\nTháng ba năm 937, Kiều Công Tiễn giết Tiết độ sứ Dương Đình Nghệ để giành quyền. Năm 938, Ngô Quyền đem quân từ Ái Châu ra đánh Công Tiễn. Công Tiễn sai người mang của cải sang Nam Hán cầu cứu.\n\nBạn vào vai một người lính theo hầu Ngô Quyền. Lời thoại được dựng lại cho trò chơi từ các đoạn sử có dẫn nguồn. Cảnh 3D chỉ minh họa, không phải phục dựng.",
+    "summary": "Năm 938, Ngô Quyền đem quân từ Ái Châu ra đánh Kiều Công Tiễn, kẻ đã giết Dương Đình Nghệ. Công Tiễn cầu cứu Nam Hán. Vua Nam Hán muốn nhân lúc có loạn để chiếm đất, bèn phong con là Hoằng Tháo làm Tĩnh Hải quân Tiết độ sứ, sai đem thủy quân đi trước, còn mình đóng ở Hải Môn làm thanh viện. Bề tôi là Tiêu Ích khuyên nên thận trọng nhưng vua không nghe.\n\nKhi thuyền Nam Hán tiến vào sông Bạch Đằng, Ngô Quyền đã giết Công Tiễn. Ông cho đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm dưới nước ở cửa biển. Lúc triều lên, ông sai thuyền nhẹ ra khiêu chiến rồi giả thua để nhử địch đuổi theo qua bãi cọc. Khi nước rút, cọc nhô lên, quân ta đánh gấp. Thuyền Nam Hán vướng cọc, quân chết đuối quá nửa, Hoằng Tháo tử trận. Vua Nam Hán thu quân về.\n\nNăm 939, Ngô Quyền xưng vương, đặt trăm quan, đóng đô ở Loa Thành.",
+    "sources": ["toan-thu", "thong-giam"]
+  },
+  "sources": {
+    "toan-thu": {
+      "title": "Đại Việt sử ký toàn thư, Ngoại kỷ, quyển 5 (nguyên văn chữ Hán)",
+      "author": "Ngô Sĩ Liên và sử thần triều Lê",
+      "year": "Biên soạn năm 1479",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/大越史記全書/外紀卷之五"
+    },
+    "thong-giam": {
+      "title": "Tư trị thông giám, quyển 281, chú giải của Hồ Tam Tỉnh (nguyên văn chữ Hán)",
+      "author": "Tư Mã Quang",
+      "year": "Hoàn thành năm 1084",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/資治通鑒_(胡三省音注)/卷281"
+    }
+  },
+  "endings": {
+    "noi-ung": {
+      "title": "Giặc ngoài gặp nội ứng",
+      "consequence": "Giả định của trò chơi: thủy quân Nam Hán vào tới nơi khi Kiều Công Tiễn vẫn còn quân trong tay. Hai cánh quân hợp lại, Ngô Quyền phải đánh cùng lúc cả trong lẫn ngoài.",
+      "explanation": "Theo sử cũ, khi Hoằng Tháo tiến vào thì Ngô Quyền đã giết xong Công Tiễn. Chính ông nêu lý do này khi bàn với tướng tá: quân Hoằng Tháo từ xa đến đã mỏi mệt, lại nghe tin Công Tiễn chết, không còn người làm nội ứng, nên đã mất tinh thần trước khi giao chiến.",
+      "sources": ["toan-thu", "thong-giam"]
+    },
+    "the-manh-cua-giac": {
+      "title": "Đánh vào chỗ mạnh của giặc",
+      "consequence": "Giả định của trò chơi: không có gì cản đường, chiến thuyền Nam Hán giữ được đội hình và chủ động chọn nơi giao chiến. Quân ta tổn thất nặng rồi phải lui.",
+      "explanation": "Ngô Quyền nhận định đối phương có lợi thế về thuyền, nếu không phòng bị trước thì chưa biết bên nào thắng. Vì vậy ông cho đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm ở cửa biển để thuyền địch theo triều đi vào trong hàng cọc rồi mới dễ chế ngự.",
+      "sources": ["toan-thu"]
+    },
+    "khong-mac-muu": {
+      "title": "Giặc không vào bãi cọc",
+      "consequence": "Giả định của trò chơi: thấy cửa sông im ắng khác thường, thuyền Nam Hán dừng lại ngoài xa và cho người dò đường. Nước rút, bãi cọc lộ ra khi chưa có chiếc thuyền nào mắc vào.",
+      "explanation": "Sử cũ chép rằng lúc triều lên, Ngô Quyền sai người đem thuyền nhẹ ra khiêu chiến rồi giả thua chạy để nhử. Hoằng Tháo quả nhiên cho quân tiến theo, nhờ vậy đoàn thuyền mới lọt vào trong hàng cọc.",
+      "sources": ["toan-thu", "thong-giam"]
+    },
+    "coc-con-chim": {
+      "title": "Ra quân khi cọc còn chìm",
+      "consequence": "Giả định của trò chơi: nước còn cao, thuyền Nam Hán lướt qua phía trên hàng cọc và xoay trở dễ dàng. Quân ta mất thế bất ngờ mà bãi cọc chưa giúp được gì.",
+      "explanation": "Theo sử cũ, phải đến lúc triều rút, cọc lộ ra, Ngô Quyền mới tiến quân đánh. Nước rút rất gấp, thuyền Nam Hán mắc cọc mà lật, quân lính chết đuối quá nửa.",
+      "sources": ["toan-thu", "thong-giam"]
+    },
+    "bo-lo-thoi-co": {
+      "title": "Bỏ lỡ con nước",
+      "consequence": "Giả định của trò chơi: quân ta đứng nhìn thuyền địch mắc cạn. Khi triều lên trở lại, những chiếc còn nguyên được nước nâng khỏi bãi cọc và rút ra biển.",
+      "explanation": "Sử cũ chép quân ta đánh gấp ngay khi nước rút, ai cũng liều chết chiến đấu, khiến đối phương không kịp sửa sang thuyền bè. Ngô Quyền thừa thắng đuổi đánh, Hoằng Tháo bị bắt và bị giết. Vua Nam Hán thu nhặt quân còn sót rồi rút về.",
+      "sources": ["toan-thu"]
+    }
+  },
+  "scenes": [
+    {
+      "key": "ai-chau",
+      "title": "Tin dữ về Ái Châu",
+      "asset": {
+        "name": "Bạch Đằng, cảnh 1: doanh trại (khối hình tạm)",
+        "path": "/assets/scenes/bach-dang/canh-1.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Ái Châu, năm 938. Doanh trại của Ngô Quyền.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Người đưa tin",
+          "content": "Bẩm tướng quân, Kiều Công Tiễn đã sai người mang của cải sang Nam Hán cầu cứu.",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "speaker": "Người đưa tin",
+          "content": "Vua Nam Hán phong con là Hoằng Tháo làm Tiết độ sứ, sai đem quân sang. Chính vua đóng ở Hải Môn để làm thanh viện.",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Công Tiễn giết chủ tướng Dương Đình Nghệ, nay lại rước quân ngoài vào. Các ngươi thử nói xem, ta nên làm gì trước?",
+          "sources": ["toan-thu"]
+        }
+      ],
+      "question": "Quân Nam Hán đang trên đường tới. Ngô Quyền nên làm gì trước?",
+      "options": [
+        {
+          "content": "Ở lại Ái Châu, chờ quân Nam Hán tới rồi đánh cả hai cùng lúc",
+          "ending": "noi-ung",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Đánh Kiều Công Tiễn ngay, trước khi quân Nam Hán kịp tới",
+          "next": "ban-ke",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Dồn hết quân ra cửa biển chặn Nam Hán, để Công Tiễn lại xử sau",
+          "ending": "noi-ung",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "ban-ke",
+      "title": "Bàn kế bên cửa sông",
+      "asset": {
+        "name": "Bạch Đằng, cảnh 2: bờ sông (khối hình tạm)",
+        "path": "/assets/scenes/bach-dang/canh-2.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Kiều Công Tiễn đã bị giết. Thuyền Nam Hán sắp vào sông Bạch Đằng.",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Hoằng Tháo chỉ là đứa trẻ dại. Quân hắn từ xa tới, mỏi mệt, lại nghe tin Công Tiễn chết, không còn ai làm nội ứng, đã mất vía từ trước rồi.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Quân ta đang khỏe, đánh quân mỏi mệt ắt phá được. Nhưng chúng lợi ở thuyền. Nếu ta không phòng bị trước thì chưa biết ai được ai thua.",
+          "sources": ["toan-thu"]
+        }
+      ],
+      "question": "Đối phương mạnh về thuyền. Nên chuẩn bị thế nào?",
+      "options": [
+        {
+          "content": "Đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm dưới nước ở cửa biển",
+          "next": "trieu-len",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "content": "Dàn hết thuyền ra biển, đón đánh trực diện",
+          "ending": "the-manh-cua-giac",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Rút vào thành cố thủ, để cửa sông trống",
+          "ending": "the-manh-cua-giac",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "trieu-len",
+      "title": "Con nước lớn",
+      "asset": {
+        "name": "Bạch Đằng, cảnh 3: triều lên (khối hình tạm)",
+        "path": "/assets/scenes/bach-dang/canh-3.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Cọc đã đóng xong ở hai bên cửa biển. Triều lên, mặt nước che kín đầu cọc.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Người lính",
+          "content": "Bẩm tướng quân, thấy thuyền Nam Hán ngoài cửa sông rồi!",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Bãi cọc chỉ có ích khi thuyền chúng đã ở bên trong. Phải làm sao cho chúng tự đi vào.",
+          "sources": ["toan-thu"]
+        }
+      ],
+      "question": "Nước đang lên cao. Làm sao để thuyền địch đi vào bãi cọc?",
+      "options": [
+        {
+          "content": "Giấu hết quân, để cửa sông im ắng và chờ",
+          "ending": "khong-mac-muu",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Tung toàn bộ quân ra đánh ngay khi nước còn cao",
+          "ending": "coc-con-chim",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Cho thuyền nhẹ ra khiêu chiến, rồi giả thua để nhử địch đuổi theo",
+          "next": "trieu-rut",
+          "sources": ["toan-thu", "thong-giam"]
+        }
+      ]
+    },
+    {
+      "key": "trieu-rut",
+      "title": "Khi nước rút",
+      "asset": {
+        "name": "Bạch Đằng, cảnh 4: triều rút (khối hình tạm)",
+        "path": "/assets/scenes/bach-dang/canh-4.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Hoằng Tháo cho quân đuổi theo. Cả đoàn chiến thuyền đã lọt vào trong hàng cọc.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Người lính",
+          "content": "Nước bắt đầu rút rồi! Đầu cọc đang nhô lên!",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Tất cả nhìn hiệu lệnh của ta.",
+          "sources": ["toan-thu"]
+        }
+      ],
+      "question": "Nước rút, cọc lộ ra, thuyền địch bắt đầu mắc kẹt. Ra lệnh gì?",
+      "options": [
+        {
+          "content": "Giữ nguyên vị trí, chờ địch tự tan rã",
+          "ending": "bo-lo-thoi-co",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Tiến quân đánh gấp, không để địch kịp sửa thuyền",
+          "next": "end",
+          "sources": ["toan-thu", "thong-giam"]
+        },
+        {
+          "content": "Cho sứ giả ra thương lượng với Hoằng Tháo",
+          "ending": "bo-lo-thoi-co",
+          "sources": ["toan-thu"]
+        }
+      ]
+    }
+  ],
+  "comingSoon": [
+    {
+      "title": "Bạch Đằng năm 1288",
+      "era": "Thời Trần",
+      "description": "Nội dung đang được biên soạn."
+    },
+    {
+      "title": "Khởi nghĩa Lam Sơn",
+      "era": "Thế kỷ 15",
+      "description": "Nội dung đang được biên soạn."
+    }
+  ]
+}

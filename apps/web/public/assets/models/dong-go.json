@@ -1,0 +1,53 @@
+{
+  "parts": [
+    {
+      "shape": "cylinder",
+      "position": [0, 0.2, -0.63],
+      "size": [0.38, 4, 0.38],
+      "color": "#6b5136",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.2, -0.21],
+      "size": [0.38, 4, 0.38],
+      "color": "#6b5136",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.2, 0.21],
+      "size": [0.38, 4, 0.38],
+      "color": "#6b5136",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.2, 0.63],
+      "size": [0.38, 4, 0.38],
+      "color": "#6b5136",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.55, -0.42],
+      "size": [0.38, 4, 0.38],
+      "color": "#7a5f41",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.55, 0],
+      "size": [0.38, 4, 0.38],
+      "color": "#7a5f41",
+      "rotation": [0, 0, 90]
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.55, 0.42],
+      "size": [0.38, 4, 0.38],
+      "color": "#7a5f41",
+      "rotation": [0, 0, 90]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {
+      "shape": "box",
+      "position": [0, 0.85, 0],
+      "size": [2.4, 0.12, 1.4],
+      "color": "#6b4a2c"
+    },
+    {
+      "shape": "box",
+      "position": [0, 0.93, 0],
+      "size": [1.8, 0.03, 1],
+      "color": "#d8c79c"
+    },
+    {
+      "shape": "box",
+      "position": [-1, 0.4, -0.5],
+      "size": [0.12, 0.8, 0.12],
+      "color": "#4e351f"
+    },
+    {
+      "shape": "box",
+      "position": [1, 0.4, -0.5],
+      "size": [0.12, 0.8, 0.12],
+      "color": "#4e351f"
+    },
+    {
+      "shape": "box",
+      "position": [-1, 0.4, 0.5],
+      "size": [0.12, 0.8, 0.12],
+      "color": "#4e351f"
+    },
+    {
+      "shape": "box",
+      "position": [1, 0.4, 0.5],
+      "size": [0.12, 0.8, 0.12],
+      "color": "#4e351f"
+    }
+  ]
+}

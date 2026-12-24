@@ -13,7 +13,8 @@
     "test:db": "vitest run --config vitest.integration.config.ts",
     "db:migrate": "tsc -p tsconfig.build.json && node dist/database/migrations/cli.js up",
     "db:rollback": "tsc -p tsconfig.build.json && node dist/database/migrations/cli.js down",
-    "db:status": "tsc -p tsconfig.build.json && node dist/database/migrations/cli.js status"
+    "db:status": "tsc -p tsconfig.build.json && node dist/database/migrations/cli.js status",
+    "db:seed": "tsc -p tsconfig.build.json && node dist/seed/cli.js"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.15",
