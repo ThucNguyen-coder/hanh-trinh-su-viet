@@ -72,6 +72,11 @@ export const sceneFileSchema = z.object({
     area: z.object({ minX: z.number(), maxX: z.number(), minZ: z.number(), maxZ: z.number() }),
   }),
   objects: z.array(objectSchema).max(300),
+  /** Background sound. Without a file the game makes a soft wave noise itself. */
+  ambientSound: z
+    .string()
+    .regex(/^\/assets\/[A-Za-z0-9/_-]+\.(mp3|ogg)$/)
+    .optional(),
 });
 export type SceneFile = z.infer<typeof sceneFileSchema>;
 export type SceneObject = SceneFile['objects'][number];

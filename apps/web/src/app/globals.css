@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Colours of the river: mist, deep water, silt, wet wood, and the marigold of the flags. */
+@theme {
+  --color-mist: #e6eeec;
+  --color-paper: #fbfdfc;
+  --color-ink: #0e2c2e;
+  --color-river: #17494a;
+  --color-silt: #5d8a8a;
+  --color-line: #bfd0cd;
+  --color-marigold: #f2b632;
+  --color-wood: #6b4a2c;
+  --color-danger: #a3271b;
+  --color-ok: #23633a;
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* The tide goes out once when the home page opens. */
+@keyframes tide-out {
+  from {
+    transform: translateY(-46px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.tide {
+  animation: tide-out 3.2s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tide {
+    animation: none;
+  }
+}

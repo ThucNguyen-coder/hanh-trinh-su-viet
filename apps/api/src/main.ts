@@ -8,7 +8,8 @@ import { loadEnv } from './config/env.js';
 
 async function bootstrap(): Promise<void> {
   // Local development reads apps/api/.env; on the server, real env vars are used.
-  if (existsSync('.env')) process.loadEnvFile('.env');
+  const envFile = process.env.ENV_FILE ?? '.env';
+  if (existsSync(envFile)) process.loadEnvFile(envFile);
   const env = loadEnv();
   const app = await NestFactory.create(AppModule.register(env));
   app.enableShutdownHooks();
