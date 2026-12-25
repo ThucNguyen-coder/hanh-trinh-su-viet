@@ -1,0 +1,28 @@
+{
+  "parts": [
+    {
+      "shape": "cone",
+      "position": [0, 1.6, 0],
+      "size": [4.4, 3.2, 4.4],
+      "color": "#b59a6a"
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 0.1, 0],
+      "size": [4.5, 0.2, 4.5],
+      "color": "#7a6545"
+    },
+    {
+      "shape": "box",
+      "position": [0, 0.8, -2],
+      "size": [1, 1.6, 0.6],
+      "color": "#3a2c1e"
+    },
+    {
+      "shape": "cylinder",
+      "position": [0, 3.3, 0],
+      "size": [0.1, 0.8, 0.1],
+      "color": "#4a3826"
+    }
+  ]
+}

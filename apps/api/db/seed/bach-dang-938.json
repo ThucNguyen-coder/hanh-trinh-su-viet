@@ -1,0 +1,1398 @@
+{
+  "chapter": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "description": "Từ đêm Đại La thất thủ tới con nước Bạch Đằng. Bạn là một trong ba nghìn con nuôi của Dương Đình Nghệ, đi suốt chín năm cùng Ngô Quyền giành lại đất nước.",
+    "era": "Năm 930 đến 939",
+    "intro": "Thời gian: từ năm 930 đến mùa xuân năm 939.\nĐịa điểm: Ái Châu, Đại La, Phiên Ngung, sông Bạch Đằng, Loa Thành.\nNhân vật chính: Ngô Quyền, Dương Đình Nghệ, Kiều Công Tiễn, Hoằng Tháo, và bạn.\n\nMột rừng cọc bịt sắt chìm dưới nước. Một đoàn chiến thuyền đang tới. Để hiểu vì sao có buổi sáng ấy, phải lùi lại tám năm, về đêm Đại La rơi vào tay Nam Hán.\n\nBạn là một người trẻ chạy loạn, được Dương Đình Nghệ nhận làm con nuôi. Bạn, Tường, lão chài và Mây là nhân vật hư cấu. Các sự kiện lớn đều có thật; câu nào dẫn được từ sử sách thì có ghi nguồn, còn lại là lời trò chơi dựng thêm. Nhà cửa, trang phục chỉ để minh họa, không phải phục dựng.",
+    "summary": "Năm 930, quân Nam Hán chiếm Đại La, bắt Tiết độ sứ Khúc Thừa Mỹ (Đại Việt sử ký toàn thư ghi việc này vào năm 923). Dương Đình Nghệ, tướng cũ của họ Khúc, nuôi ba nghìn con nuôi ở Ái Châu. Năm 931 ông vây Đại La, đuổi Lý Tiến, giết viên tướng cứu viện là Trần Bảo, rồi tự xưng Tiết độ sứ.\n\nTháng ba năm 937, nha tướng Kiều Công Tiễn giết Dương Đình Nghệ. Năm 938, Ngô Quyền, con rể ông, đem quân từ Ái Châu ra đánh. Công Tiễn cầu cứu Nam Hán. Vua Nam Hán muốn nhân dịp chiếm đất, sai con là Hoằng Tháo dẫn thủy quân vào sông Bạch Đằng, còn mình đóng ở Hải Môn. Tiêu Ích khuyên thận trọng nhưng vua không nghe.\n\nKhi Hoằng Tháo tới, Công Tiễn đã bị giết. Ngô Quyền cho đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm ở hai bên cửa biển. Triều lên, thuyền nhẹ ra khiêu chiến rồi giả thua để nhử. Triều rút, cọc lộ ra, quân ta đánh gấp. Quân Nam Hán chết đuối quá nửa, Hoằng Tháo bị bắt và bị giết.\n\nMùa xuân năm 939, Ngô Quyền xưng vương, đặt trăm quan, định triều nghi, đóng đô ở Loa Thành.\n\nPhần hư cấu: bạn, Tường, lão chài, Mây, hai thẻ gỗ, chuyến đi Phiên Ngung và các lời thoại không ghi nguồn. Sử không chép quân ta đợi ở đâu trước khi nước rút, cũng không chép có thuyền cháy.",
+    "sources": ["toan-thu", "thong-giam-277", "thong-giam-281", "cuong-muc"]
+  },
+  "sources": {
+    "toan-thu": {
+      "title": "Đại Việt sử ký toàn thư, Ngoại kỷ, quyển 5 (nguyên văn chữ Hán)",
+      "author": "Ngô Sĩ Liên và sử thần triều Lê",
+      "year": "Biên soạn năm 1479",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/大越史記全書/外紀卷之五"
+    },
+    "thong-giam-277": {
+      "title": "Tư trị thông giám, quyển 277, chú giải của Hồ Tam Tỉnh (nguyên văn chữ Hán)",
+      "author": "Tư Mã Quang",
+      "year": "Hoàn thành năm 1084",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/資治通鑒_(胡三省音注)/卷277"
+    },
+    "thong-giam-281": {
+      "title": "Tư trị thông giám, quyển 281, chú giải của Hồ Tam Tỉnh (nguyên văn chữ Hán)",
+      "author": "Tư Mã Quang",
+      "year": "Hoàn thành năm 1084",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/資治通鑒_(胡三省音注)/卷281"
+    },
+    "ngu-dai": {
+      "title": "Tân Ngũ đại sử, quyển 65, Nam Hán thế gia (nguyên văn chữ Hán)",
+      "author": "Âu Dương Tu",
+      "year": "Hoàn thành năm 1053",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/新五代史/卷65"
+    },
+    "cuong-muc": {
+      "title": "Khâm định Việt sử thông giám cương mục, Tiền biên, quyển 5 (nguyên văn chữ Hán)",
+      "author": "Quốc sử quán triều Nguyễn",
+      "year": "Biên soạn 1856–1881",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/欽定越史通鑑綱目/前編/卷之五"
+    },
+    "su-luoc": {
+      "title": "Việt sử lược, quyển thượng (nguyên văn chữ Hán)",
+      "author": "Khuyết danh, thời Trần",
+      "year": "Khoảng thế kỷ 14",
+      "pageOrUrl": "https://zh.wikisource.org/wiki/越史略/卷上"
+    }
+  },
+  "endings": {
+    "non-nong": {
+      "title": "Nóng vội",
+      "consequence": "Giả định của trò chơi: vài trăm người lao vào tường thành Đại La trong đêm. Trời sáng, chẳng còn mấy ai trở về Ái Châu.",
+      "explanation": "Theo sử cũ, Dương Đình Nghệ không đánh ngay. Ông nuôi ba nghìn tráng sĩ làm con nuôi, chuẩn bị kỹ rồi mới đem quân vây Đại La, và thắng.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "yen-phan": {
+      "title": "Yên phận",
+      "consequence": "Giả định của trò chơi: Dương Đình Nghệ nhận chức rồi thôi. Thuế nộp về Phiên Ngung mỗi năm một nặng, còn trai tráng Ái Châu mỗi người một ngả.",
+      "explanation": "Dương Đình Nghệ có nhận tước của Nam Hán, nhưng không dừng ở đó. Sử chép ông nuôi ba nghìn con nuôi để mưu giành lại đất cũ. Vua Nam Hán cũng tự nhận là chỉ có thể ràng buộc lỏng lẻo xứ này.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "cho-vien-binh": {
+      "title": "Đợi cho giặc đông thêm",
+      "consequence": "Giả định của trò chơi: viện binh Nam Hán vào thành trước, hợp với quân Lý Tiến. Ba nghìn người giờ phải đánh một lực lượng gấp nhiều lần.",
+      "explanation": "Dương Đình Nghệ vây Đại La ngay trong năm 931. Viện binh Nam Hán chưa tới nơi thì thành đã bị hạ. Nhờ đi trước một bước, ông đánh được từng cánh quân một.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "giai-tan": {
+      "title": "Ba nghìn người về nhà",
+      "consequence": "Giả định của trò chơi: tráng sĩ trả gươm, ai về làng nấy. Lý Tiến vẫn nghi, và lần này không còn ai đứng ra che chở cho Ái Châu.",
+      "explanation": "Sử chép Lý Tiến đã biết chuyện nuôi quân. Các sách khác nhau ở một điểm: Đại Việt sử ký toàn thư ghi ông ta phi báo vua Nam Hán, Tư trị thông giám ghi ông ta nhận của đút nên không báo. Cả hai đều chép rằng Dương Đình Nghệ cứ thế khởi binh và thắng.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "dong-cua-thanh": {
+      "title": "Tự nhốt mình trong thành",
+      "consequence": "Giả định của trò chơi: quân Trần Bảo nghỉ lại sức, đắp lũy, chặn đường lương. Người đói trước là người ở trong thành.",
+      "explanation": "Sử chép khi Trần Bảo tới vây thành, Dương Đình Nghệ ra thành nghênh chiến. Trần Bảo thua và bị giết.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "bo-thanh": {
+      "title": "Trả lại Đại La",
+      "consequence": "Giả định của trò chơi: Trần Bảo vào thành không tốn một mũi tên. Công sức của ba nghìn người phải làm lại từ đầu.",
+      "explanation": "Dương Đình Nghệ không rút. Ông ra đánh, giết được Trần Bảo, rồi tự xưng Tiết độ sứ và trông coi việc trong châu.",
+      "sources": ["toan-thu"]
+    },
+    "bo-trong-goc": {
+      "title": "Bỏ trống cái gốc",
+      "consequence": "Giả định của trò chơi: mọi tướng giỏi đều dồn về Đại La. Khi Đại La có biến, không còn đạo quân nào ở ngoài để trở lại hỏi tội.",
+      "explanation": "Dương Đình Nghệ cho Ngô Quyền, vừa là nha tướng vừa là con rể, trông coi Ái Châu. Chính nhờ có Ái Châu mà về sau Ngô Quyền dấy được quân đánh Kiều Công Tiễn.",
+      "sources": ["toan-thu"]
+    },
+    "ruoc-giac": {
+      "title": "Rước giặc vào nhà",
+      "consequence": "Giả định của trò chơi: viên quan mới tới mang theo cả lính. Chỉ sau một mùa gặt, Ái Châu lại là đất của Nam Hán.",
+      "explanation": "Nam Hán vừa bị đẩy khỏi Đại La và vẫn muốn lấy lại xứ này. Dương Đình Nghệ giao Ái Châu cho người của mình là Ngô Quyền.",
+      "sources": ["toan-thu", "thong-giam-277"]
+    },
+    "mot-minh-bao-thu": {
+      "title": "Một mình trong mưa",
+      "consequence": "Giả định của trò chơi: bạn tới được sân trong thì gươm đã vây kín bốn phía. Không ai kịp mang tin về Ái Châu.",
+      "explanation": "Kiều Công Tiễn khi ấy đang nắm quân ở Đại La. Người trừ được ông ta là Ngô Quyền, với cả đạo quân Ái Châu, vào năm sau.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "theo-ke-phan": {
+      "title": "Đứng cùng kẻ phản chủ",
+      "consequence": "Giả định của trò chơi: bạn giữ được mạng. Ít lâu sau, bạn khuân lễ vật cho Kiều Công Tiễn đem sang mời quân Nam Hán vào.",
+      "explanation": "Bị Ngô Quyền đánh, Kiều Công Tiễn sai người đem của cải sang cầu cứu Nam Hán, mở đường cho giặc. Ông ta bị Ngô Quyền giết trước khi viện binh tới.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "nho-phan-xu": {
+      "title": "Hỏi nhầm quan tòa",
+      "consequence": "Giả định của trò chơi: vua Nam Hán nhận lời rất nhanh, rồi cho cả một đoàn chiến thuyền sang “phân xử”.",
+      "explanation": "Sử chép rõ vua Nam Hán muốn nhân lúc có loạn mà chiếm lấy đất này. Người thật sự cầu Nam Hán là Kiều Công Tiễn, và đó là cái cớ cho cuộc xâm lược.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "chuyen-da-roi": {
+      "title": "Chuyện đã rồi",
+      "consequence": "Giả định của trò chơi: Ái Châu cúi đầu. Ai cũng hiểu rằng từ nay cứ giết chủ tướng là được làm chủ.",
+      "explanation": "Ngô Quyền không thừa nhận Kiều Công Tiễn. Ông đem quân từ Ái Châu ra đánh. Sử gia Lê Văn Hưu khen ông một lần nổi giận mà yên được dân.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "khiep-so": {
+      "title": "Nỗi sợ đi trước giặc",
+      "consequence": "Giả định của trò chơi: tin đồn lan khắp trại. Chưa thấy cánh buồm nào mà người bỏ trốn đã đông.",
+      "explanation": "Ngô Quyền nhìn ra điều ngược lại: Hoằng Tháo còn dại, quân đi xa thì mỏi mệt, lại không còn nội ứng. Ông tin rằng có chuẩn bị thì thắng được.",
+      "sources": ["toan-thu"]
+    },
+    "tin-sai": {
+      "title": "Một tin sai",
+      "consequence": "Giả định của trò chơi: quân ta chia ra chờ một đạo quân không hề tới. Khi thuyền Hoằng Tháo vào cửa sông, bãi cọc còn dang dở.",
+      "explanation": "Người dẫn thủy quân vào sông Bạch Đằng là Hoằng Tháo. Vua Nam Hán đóng ở Hải Môn để làm thanh viện, tức là đứng phía sau trợ giúp, không vào sông.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "noi-ung": {
+      "title": "Giặc ngoài gặp nội ứng",
+      "consequence": "Giả định của trò chơi: thủy quân Nam Hán vào tới nơi khi Kiều Công Tiễn vẫn còn quân trong tay. Hai cánh quân hợp lại, Ngô Quyền phải đánh cùng lúc cả trong lẫn ngoài.",
+      "explanation": "Theo sử cũ, khi Hoằng Tháo tiến vào thì Ngô Quyền đã giết xong Công Tiễn. Chính ông nêu lý do này khi bàn với tướng tá: quân Hoằng Tháo từ xa đến đã mỏi mệt, lại nghe tin Công Tiễn chết, không còn người làm nội ứng, nên đã mất tinh thần trước khi giao chiến.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "the-manh-cua-giac": {
+      "title": "Đánh vào chỗ mạnh của giặc",
+      "consequence": "Giả định của trò chơi: không có gì cản đường, chiến thuyền Nam Hán giữ được đội hình và chủ động chọn nơi giao chiến. Quân ta tổn thất nặng rồi phải lui.",
+      "explanation": "Ngô Quyền nhận định đối phương có lợi thế về thuyền, nếu không phòng bị trước thì chưa biết bên nào thắng. Vì vậy ông cho đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm ở cửa biển để thuyền địch theo triều đi vào trong hàng cọc rồi mới dễ chế ngự.",
+      "sources": ["toan-thu"]
+    },
+    "lo-coc": {
+      "title": "Rừng cọc lộ liễu",
+      "consequence": "Giả định của trò chơi: từ ngoài xa, Hoằng Tháo đã thấy một hàng cọc tua tủa. Thuyền dừng lại, tìm lối khác.",
+      "explanation": "Cái hay của kế này nằm ở chỗ không thấy. Sử chép cọc được đóng ngầm, triều lên thì chìm dưới nước, triều rút mới lộ ra.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "chan-ngang": {
+      "title": "Đóng cửa nhốt mình",
+      "consequence": "Giả định của trò chơi: thuyền nhẹ của ta không còn lối quay về, còn thuyền giặc thì dừng ngay ngoài hàng rào.",
+      "explanation": "Sử chép cọc được đóng ở hai bên cửa biển. Ngô Quyền muốn thuyền địch theo triều đi lọt vào trong hàng cọc rồi mới chế ngự, chứ không chặn chúng ở bên ngoài.",
+      "sources": ["toan-thu"]
+    },
+    "khong-mac-muu": {
+      "title": "Giặc không vào bãi cọc",
+      "consequence": "Giả định của trò chơi: thấy cửa sông im ắng khác thường, thuyền Nam Hán dừng lại ngoài xa và cho người dò đường. Nước rút, bãi cọc lộ ra khi chưa có chiếc thuyền nào mắc vào.",
+      "explanation": "Sử cũ chép rằng lúc triều lên, Ngô Quyền sai người đem thuyền nhẹ ra khiêu chiến rồi giả thua chạy để nhử. Hoằng Tháo quả nhiên cho quân tiến theo, nhờ vậy đoàn thuyền mới lọt vào trong hàng cọc.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "coc-con-chim": {
+      "title": "Ra quân khi cọc còn chìm",
+      "consequence": "Giả định của trò chơi: nước còn cao, thuyền Nam Hán lướt qua phía trên hàng cọc và xoay trở dễ dàng. Quân ta mất thế bất ngờ mà bãi cọc chưa giúp được gì.",
+      "explanation": "Theo sử cũ, phải đến lúc triều rút, cọc lộ ra, Ngô Quyền mới tiến quân đánh. Nước rút rất gấp, thuyền Nam Hán mắc cọc mà lật, quân lính chết đuối quá nửa.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "danh-toi-cung": {
+      "title": "Can đảm sai lúc",
+      "consequence": "Giả định của trò chơi: thuyền nhẹ đánh rất hăng rồi chìm dần. Chiến thuyền Nam Hán vẫn đậu ngoài bãi cọc.",
+      "explanation": "Nhiệm vụ của thuyền nhẹ không phải là thắng. Sử chép họ khiêu chiến rồi giả thua mà chạy, để Hoằng Tháo đuổi theo vào giữa hàng cọc.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "chay-qua-som": {
+      "title": "Chạy quá nhanh",
+      "consequence": "Giả định của trò chơi: thuyền nhẹ mất hút sau khúc sông. Không thấy ai để đuổi, Hoằng Tháo cho thuyền chậm lại dò đường.",
+      "explanation": "Muốn nhử được giặc thì phải để giặc tưởng sắp bắt được mình. Sử chép quân ta khiêu chiến trước, rồi mới giả thua mà chạy.",
+      "sources": ["toan-thu", "thong-giam-281"]
+    },
+    "lo-phuc-binh": {
+      "title": "Đốm lửa trong bờ lau",
+      "consequence": "Giả định của trò chơi: khói bốc lên từ bờ lau. Thuyền giặc nhận ra có mai phục và quay mũi khi nước vẫn còn cao.",
+      "explanation": "Kế của Ngô Quyền dựa vào hai điều: giặc không biết có cọc, và quân ta chỉ đánh khi nước đã rút. Lộ sớm một chút là mất cả hai.",
+      "sources": ["toan-thu"]
+    },
+    "bo-lo-thoi-co": {
+      "title": "Bỏ lỡ con nước",
+      "consequence": "Giả định của trò chơi: quân ta đứng nhìn thuyền địch mắc cạn. Khi triều lên trở lại, những chiếc còn nguyên được nước nâng khỏi bãi cọc và rút ra biển.",
+      "explanation": "Sử cũ chép quân ta đánh gấp ngay khi nước rút, ai cũng liều chết chiến đấu, khiến đối phương không kịp sửa sang thuyền bè. Ngô Quyền thừa thắng đuổi đánh, Hoằng Tháo bị bắt và bị giết. Vua Nam Hán thu nhặt quân còn sót rồi rút về.",
+      "sources": ["toan-thu"]
+    },
+    "ham-cua": {
+      "title": "Tay đầy của, sông hết giặc",
+      "consequence": "Giả định của trò chơi: trong lúc quân ta mải nhặt nhạnh, thuyền chủ tướng gỡ được khỏi cọc và ra tới biển. Hoằng Tháo sẽ còn trở lại.",
+      "explanation": "Sử chép Ngô Quyền thừa thắng đuổi đánh, bắt được Hoằng Tháo và giết đi. Mất chủ tướng, vua Nam Hán phải thu quân về.",
+      "sources": ["toan-thu"]
+    },
+    "tha-ho": {
+      "title": "Thả hổ về rừng",
+      "consequence": "Giả định của trò chơi: Hoằng Tháo về tới Hải Môn, nơi vua cha đang chờ với đạo quân còn nguyên. Mùa gió sau, buồm lại hiện ngoài cửa biển.",
+      "explanation": "Vua Nam Hán đang đóng quân ở Hải Môn để trợ giúp. Tới khi Hoằng Tháo tử trận, quân chết quá nửa, ông ta mới rút. Lê Văn Hưu viết rằng sau trận ấy người phương Bắc không dám sang nữa.",
+      "sources": ["toan-thu"]
+    },
+    "lai-xin-phong": {
+      "title": "Thắng trận, mất tên",
+      "consequence": "Giả định của trò chơi: sứ giả lên đường sang Phiên Ngung xin một tờ sắc. Người vừa thua trận lại được quyền gật đầu hay lắc đầu.",
+      "explanation": "Năm 939, Ngô Quyền xưng vương chứ không nhận chức Tiết độ sứ của phương Bắc nữa. Lê Văn Hưu đánh giá rằng quốc thống nước Việt nhờ vậy gần như được nối lại.",
+      "sources": ["toan-thu"]
+    },
+    "chia-dat": {
+      "title": "Mỗi người một góc",
+      "consequence": "Giả định của trò chơi: mỗi tướng giữ một vùng, đắp một lũy. Chẳng bao lâu họ quay sang đánh nhau.",
+      "explanation": "Ngô Quyền đặt trăm quan, định triều nghi, đóng đô ở Loa Thành, tức là dựng một triều đình chung. Vài chục năm sau, khi nhà Ngô suy yếu, đất nước rơi vào cảnh nhiều sứ quân chia nhau cát cứ.",
+      "sources": ["toan-thu"]
+    }
+  },
+  "scenes": [
+    {
+      "key": "mat-nuoc",
+      "title": "Hồi 1 · Đêm Ái Châu",
+      "asset": {
+        "name": "Bạch Đằng: Đêm Ái Châu",
+        "path": "/assets/scenes/bach-dang/mat-nuoc.json"
+      },
+      "sources": ["toan-thu", "thong-giam-277"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Ái Châu, vùng Thanh Hóa ngày nay, năm 930. Đã ba đêm liền, người từ Đại La chạy về theo bờ sông. Họ không nói gì. Chỉ có tiếng chân lội bùn và tiếng trẻ con khóc.",
+          "sources": ["thong-giam-277"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Cậu nghe chưa? Quân Nam Hán vào Đại La rồi. Tiết độ sứ Khúc Thừa Mỹ bị bắt, giải về Phiên Ngung.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Khúc Thừa Dụ, rồi Khúc Hạo, rồi Khúc Thừa Mỹ. Ba đời họ Khúc trông coi đất này. Thế là hết sao?",
+          "sources": ["cuong-muc", "toan-thu"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Người ta kể vua Nam Hán ngồi trên lầu Nghĩa Phượng, hỏi ông Thừa Mỹ: “Ông vẫn gọi ta là triều đình ngụy, sao nay lại trói tay đến đây?”",
+          "sources": ["ngu-dai"]
+        },
+        {
+          "speaker": null,
+          "content": "Cửa trại mở. Người bước ra là Dương Đình Nghệ, tướng cũ của Khúc Hạo. Trên tay ông là tờ chiếu Nam Hán vừa gửi tới.",
+          "sources": ["toan-thu", "cuong-muc"]
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Họ ban cho ta một chức quan. Nghe đâu vua Nam Hán bảo bề tôi rằng dân Giao Chỉ ưa làm loạn, chỉ có thể ràng buộc lỏng lẻo mà thôi.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Hai đứa mất cả nhà trên đường chạy giặc phải không? Từ nay ăn cơm nhà ta, mang họ nhà ta.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Ông tháo hai thẻ gỗ nhỏ, đặt vào tay mỗi người một chiếc. Trên thẻ khắc một chữ Dương.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Ta có thóc, có trai tráng Ái Châu, nhưng chưa đủ. Con đã thấy tận mắt quân họ ở Đại La. Nói ta nghe, lúc này nên làm gì?",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Nam Hán vừa chiếm Đại La và ban cho Dương Đình Nghệ một chức quan. Bạn thưa với ông thế nào?",
+      "options": [
+        {
+          "content": "Đánh Đại La ngay đêm nay, dù trong tay mới có vài trăm người",
+          "ending": "non-nong",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Bề ngoài cứ yên lặng, bên trong thu nhận tráng sĩ, chờ ngày lấy lại Đại La",
+          "next": "ba-nghin",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "content": "Nhận chức quan ấy rồi lo giữ yên nhà mình",
+          "ending": "yen-phan",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "ba-nghin",
+      "title": "Hồi 1 · Ba nghìn con nuôi",
+      "asset": {
+        "name": "Bạch Đằng: Ba nghìn con nuôi",
+        "path": "/assets/scenes/bach-dang/ba-nghin.json"
+      },
+      "sources": ["toan-thu", "thong-giam-277"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Năm 931. Dương Đình Nghệ nhận ba nghìn tráng sĩ làm con nuôi, ngày đêm lo việc giành lại Giao Châu.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Ba nghìn anh em! Hồi bé tôi chỉ ước có một thôi. Cậu bảo giỗ Tết thì mổ mấy con lợn cho đủ?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Khẽ thôi. Người đứng cạnh trống kia là ai mà cả sân im phăng phắc thế?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Tường",
+          "content": "Ngô Quyền, người Đường Lâm, cha làm quan châu mục. Người ta bảo mắt ông sáng như chớp, dáng đi thong thả như hổ, sức nhấc nổi cái vạc.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Nhấc vạc thì cả đời dùng được mấy lần? Ba nghìn người bước chung một nhịp mới làm nên chuyện. Hai cậu kia, cầm gươm lên.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Bạn trượt chân, ngã sóng soài. Tường cười to nhất sân. Một bàn tay chìa ra kéo bạn dậy: tay Ngô Quyền.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Rồi người đưa tin phi ngựa vào: Lý Tiến, viên quan Nam Hán ở Đại La, đã biết chuyện nuôi quân. Có sách chép hắn báo gấp về nước, có sách lại chép hắn ăn của đút nên giấu đi.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Báo hay giấu thì hắn cũng biết rồi. Viện binh từ Phiên Ngung sang phải đi rất xa. Còn từ đây ra Đại La thì gần hơn nhiều.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        }
+      ],
+      "question": "Lý Tiến đã biết chuyện nuôi quân. Đi bước nào tiếp theo?",
+      "options": [
+        {
+          "content": "Kéo quân vây Đại La ngay, trước khi viện binh Nam Hán tới",
+          "next": "ha-thanh",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "content": "Đợi viện binh Nam Hán sang rồi đánh một trận cho xong",
+          "ending": "cho-vien-binh",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Cho ba nghìn người giải tán để Lý Tiến khỏi nghi",
+          "ending": "giai-tan",
+          "sources": ["toan-thu", "thong-giam-277"]
+        }
+      ]
+    },
+    {
+      "key": "ha-thanh",
+      "title": "Hồi 1 · Thành Đại La đổi chủ",
+      "asset": {
+        "name": "Bạch Đằng: Thành Đại La đổi chủ",
+        "path": "/assets/scenes/bach-dang/ha-thanh.json"
+      },
+      "sources": ["toan-thu", "thong-giam-277"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Đại La vỡ trước khi viện binh kịp tới. Lý Tiến bỏ thành chạy về nước.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Đại La đấy, cậu ơi! Lần đầu tiên tôi đứng trên mặt thành mà bên dưới là quân mình.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Niềm vui ngắn ngủi. Viện binh Nam Hán do Trần Bảo cầm đầu kéo tới, vây ngược tòa thành ta vừa lấy được. Tư trị thông giám chép tên viên tướng này là Trình Bảo.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Hôm trước mình vây thành. Hôm nay đến lượt mình bị vây.",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Nhìn kỹ đi. Trại chưa dựng xong, người ngựa còn thở dốc. Họ vừa đi hết một chặng đường dài.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Tường",
+          "content": "Nhưng tường thành cao thế này, đóng cửa lại thì họ làm gì được mình?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Các con theo ta từ sân tập Ái Châu ra tới đây. Hôm nay ta muốn nghe các con nói trước.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Quân Trần Bảo vừa kéo tới vây Đại La. Nên làm gì?",
+      "options": [
+        {
+          "content": "Đóng chặt cửa thành, chờ họ chán rồi tự về",
+          "ending": "dong-cua-thanh",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Bỏ thành, rút về Ái Châu cho chắc",
+          "ending": "bo-thanh",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Mở cửa thành, ra đánh ngay khi họ còn mệt",
+          "next": "ai-chau",
+          "sources": ["toan-thu", "thong-giam-277"]
+        }
+      ]
+    },
+    {
+      "key": "ai-chau",
+      "title": "Hồi 2 · Tiệc cưới dưới đèn lồng",
+      "asset": {
+        "name": "Bạch Đằng: Tiệc cưới dưới đèn lồng",
+        "path": "/assets/scenes/bach-dang/ai-chau.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Trần Bảo tử trận. Dương Đình Nghệ tự xưng Tiết độ sứ. Đất này lại do người mình trông coi.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": null,
+          "content": "Ông gả con gái cho Ngô Quyền. Đêm ấy đèn lồng treo kín gian sảnh.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Dương thị",
+          "content": "Chàng nhìn ra cửa suốt từ nãy. Tiệc cưới nhà mình mà chàng canh như canh trại.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Ta quen rồi. Phương Bắc thua một trận, chứ chưa bỏ ý định đâu.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Tường",
+          "content": "Này, nhìn người áo tím kia. Kiều Công Tiễn, người Phong Châu, cũng là nha tướng của Dương công. Cả đêm nay ông ấy cười nhiều nhất.",
+          "sources": ["su-luoc", "toan-thu"]
+        },
+        {
+          "speaker": "Kiều Công Tiễn",
+          "content": "Uống đi, cậu trẻ! Đánh giặc xong thì tới lúc chia phần. Công ai người nấy nhớ, phải không?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Chén rượu ấm mà tay bạn lạnh. Bạn không biết vì sao.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Dương Đình Nghệ",
+          "content": "Ta ở Đại La lo việc cả nước. Nhưng Ái Châu là gốc của ta: lính ở đó, thóc ở đó. Phải có người giữ lấy cái gốc ấy.",
+          "sources": ["toan-thu"]
+        }
+      ],
+      "question": "Dương Đình Nghệ ở lại Đại La. Ái Châu nên giao cho ai?",
+      "options": [
+        {
+          "content": "Giao cho Ngô Quyền, người vừa giỏi vừa được lòng quân",
+          "next": "dem-thang-ba",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Xin Nam Hán cử một viên quan sang trông giúp",
+          "ending": "ruoc-giac",
+          "sources": ["toan-thu", "thong-giam-277"]
+        },
+        {
+          "content": "Gọi hết các tướng về Đại La, Ái Châu để đó tính sau",
+          "ending": "bo-trong-goc",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "dem-thang-ba",
+      "title": "Hồi 2 · Đêm tháng ba",
+      "asset": {
+        "name": "Bạch Đằng: Đêm tháng ba",
+        "path": "/assets/scenes/bach-dang/dem-thang-ba.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Đại La, tháng ba năm 937. Hơn năm năm yên ổn đã trôi qua. Đêm nay mưa như trút nước.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Cậu về ngủ đi, tôi canh thêm một lượt. Đằng nào áo cũng ướt rồi.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Có tiếng gươm chạm nhau trong phủ. Một ngọn đuốc tắt. Rồi ngọn thứ hai.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Phía phòng Dương công!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Kiều Công Tiễn đã giết Dương Đình Nghệ, đoạt lấy chức Tiết độ sứ.",
+          "sources": ["toan-thu", "su-luoc", "thong-giam-281"]
+        },
+        {
+          "speaker": "Kiều Công Tiễn",
+          "content": "Dương công mất rồi. Ai theo ta thì giữ được chức, giữ được đầu. Đóng cửa thành lại!",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Cửa nam còn hé. Tôi giữ được một lúc. Cầm lấy cái này.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Cậu ấy giật đứt sợi dây trên cổ, ấn thẻ gỗ của mình vào tay bạn.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Không. Tường, cùng đi!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Tường",
+          "content": "Hai người cùng chạy thì ai giữ cửa? Đi đi. Ba nghìn anh em, phải có một người còn sống mà kể lại chứ.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Chủ tướng đã bị giết, cửa thành sắp đóng. Bạn làm gì?",
+      "options": [
+        {
+          "content": "Quay vào phủ, một mình tìm giết Kiều Công Tiễn",
+          "ending": "mot-minh-bao-thu",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Cầm thẻ gỗ, chạy về Ái Châu báo tin cho Ngô Quyền",
+          "next": "khan-tang",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Quỳ xuống theo Kiều Công Tiễn cho yên thân",
+          "ending": "theo-ke-phan",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "khan-tang",
+      "title": "Hồi 2 · Khăn tang ở Ái Châu",
+      "asset": {
+        "name": "Bạch Đằng: Khăn tang ở Ái Châu",
+        "path": "/assets/scenes/bach-dang/khan-tang.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Bạn chạy bộ, đi nhờ thuyền, rồi lại chạy bộ. Về tới Ái Châu, thẻ gỗ của Tường đã hằn một vệt đỏ trong lòng bàn tay.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Dương thị",
+          "content": "Cha ta… Cậu nói lại đi. Nói chậm thôi.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Kiều Công Tiễn giết Dương công rồi. Tường giữ cửa cho tôi chạy. Cậu ấy không ra được.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Dương thị",
+          "content": "Ông ta từng ngồi trong tiệc cưới của ta. Chính tay cha ta rót rượu cho ông ta.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Tường. Cậu hay cười, lúc đánh gươm toàn hở sườn trái. Ta nhớ.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Ông đứng rất lâu trước bàn thờ. Không ai dám nói gì. Ngoài sân, quân Ái Châu đã tự xếp thành hàng.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Có người khuyên ta nhờ Nam Hán phân xử cho đúng phép. Có người bảo chuyện đã rồi, thêm một trận là thêm người chết. Cậu từ Đại La về, cậu nói đi.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Ngô Quyền hỏi ý bạn. Nên làm gì?",
+      "options": [
+        {
+          "content": "Nhờ vua Nam Hán đứng ra phân xử",
+          "ending": "nho-phan-xu",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Thừa nhận Kiều Công Tiễn cho khỏi đổ máu",
+          "ending": "chuyen-da-roi",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Tự mình dấy quân Ái Châu, hỏi tội Kiều Công Tiễn",
+          "next": "phien-ngung",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "phien-ngung",
+      "title": "Hồi 3 · Trong cung Nam Hán",
+      "asset": {
+        "name": "Bạch Đằng: Trong cung Nam Hán",
+        "path": "/assets/scenes/bach-dang/phien-ngung.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Kiều Công Tiễn hoảng sợ, sai người đem của cải sang Nam Hán cầu cứu. Bạn trà trộn vào đám phu khuân lễ vật, theo họ tới tận Phiên Ngung, thành phố Quảng Châu ngày nay.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": null,
+          "content": "Bạn quỳ sát chân cột, đầu cúi thấp, tai căng ra nghe.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Lưu Cung",
+          "content": "Giao Chỉ có loạn, trẫm muốn nhân dịp này lấy đất ấy. Phong con ta Hoằng Tháo làm Tĩnh Hải quân Tiết độ sứ, đổi tước Giao Vương, đem quân đi cứu Công Tiễn.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Hoằng Tháo",
+          "content": "Phụ vương cứ đợi tin con. Một dải bờ biển ấy, thuyền con tới nơi là xong.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Tiêu Ích",
+          "content": "Mưa dầm đã mấy tuần, đường biển hiểm trở xa xôi. Ngô Quyền là người kiệt hiệt, không thể coi thường. Đại quân nên thận trọng, dùng nhiều người dẫn đường rồi hãy tiến.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Lưu Cung",
+          "content": "Thuyền đã sẵn. Trẫm sẽ tự đem quân đóng ở trấn Hải Môn làm thanh viện.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": null,
+          "content": "Vua Nam Hán không nghe Tiêu Ích. Lệnh ban ra: Hoằng Tháo dẫn thủy quân vào theo sông Bạch Đằng.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": null,
+          "content": "Đêm ấy bạn trốn xuống bến, xin chân chèo thuê trên một chiếc thuyền buôn xuôi nam. Phải nhớ cho đúng, nói cho gọn.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Về tới nơi, bạn báo với Ngô Quyền điều gì?",
+      "options": [
+        {
+          "content": "Hoằng Tháo dẫn thủy quân vào sông Bạch Đằng. Quân đi xa tất mệt, lời khuyên thận trọng bị gạt đi",
+          "next": "dai-la",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Thuyền giặc đông không kể xiết, tốt nhất là xin hàng sớm",
+          "ending": "khiep-so",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Chính vua Nam Hán cầm quân đánh vào sông Bạch Đằng",
+          "ending": "tin-sai",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "dai-la",
+      "title": "Hồi 3 · Trở lại cửa nam",
+      "asset": {
+        "name": "Bạch Đằng: Trở lại cửa nam",
+        "path": "/assets/scenes/bach-dang/dai-la.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Năm 938, Ngô Quyền đem quân từ Ái Châu ra Đại La đánh Kiều Công Tiễn.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Cửa nam. Tường đã đứng đúng chỗ này.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Cậu đánh vì cậu ấy cũng được. Nhưng phải đánh cho tỉnh, vì sau lưng cậu còn mấy nghìn người khác.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Kiều Công Tiễn",
+          "content": "Ngô Quyền! Thuyền Nam Hán sắp vào tới nơi. Ngươi vây ta, rồi họ sẽ vây ngươi!",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Hắn dọa, mà cũng là nói thật. Hoằng Tháo đang trên đường. Khi giặc tới mà trong thành vẫn còn kẻ mở cửa đón, thì ta bị kẹp ở giữa.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": null,
+          "content": "Gió nồm thổi tới, mang theo mùi biển. Không còn nhiều thời gian.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Kiều Công Tiễn cố thủ trong thành, thuyền Hoằng Tháo đang trên đường. Làm gì trước?",
+      "options": [
+        {
+          "content": "Bỏ Đại La đó, kéo hết quân ra biển đón Hoằng Tháo",
+          "ending": "noi-ung",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Dồn sức hạ Đại La, trừ Kiều Công Tiễn trước khi Hoằng Tháo tới",
+          "next": "ban-ke",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Vây cầm chừng, chờ hai bên cùng tới rồi đánh một thể",
+          "ending": "noi-ung",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "ban-ke",
+      "title": "Hồi 4 · Bàn kế bên cửa sông",
+      "asset": {
+        "name": "Bạch Đằng: Bàn kế bên cửa sông",
+        "path": "/assets/scenes/bach-dang/ban-ke.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Kiều Công Tiễn đã bị giết. Bạn đứng ở cửa nam một lúc, rồi theo quân ra biển. Thuyền Nam Hán sắp vào sông Bạch Đằng.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Hoằng Tháo chỉ là đứa trẻ dại. Quân hắn từ xa tới, mỏi mệt, lại nghe tin Công Tiễn chết, không còn ai làm nội ứng, đã mất vía từ trước rồi.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Quân ta đang khỏe, đánh quân mỏi mệt ắt phá được. Nhưng chúng lợi ở thuyền. Nếu ta không phòng bị trước thì chưa biết ai được ai thua.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Lão chài",
+          "content": "Bẩm, lão thả lưới ở cửa sông này từ hồi tóc còn xanh. Lúc nước lớn thì bãi chìm mất tăm. Lúc nước rút thì rút gấp lắm, thuyền to không kịp trở mũi đâu.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Nước lớn thì che được cả bãi. Nước rút thì gấp. Cụ nói tiếp đi.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Ông nhặt một cành cây, vạch xuống cát: hai bờ, một dòng nước, rồi những nét chấm sít nhau ở cửa sông.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Đối phương mạnh về thuyền. Nên chuẩn bị thế nào?",
+      "options": [
+        {
+          "content": "Đóng cọc lớn vạt nhọn, đầu bịt sắt, ngầm dưới nước ở cửa biển",
+          "next": "rung-coc",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Dàn hết thuyền ra biển, đón đánh trực diện",
+          "ending": "the-manh-cua-giac",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Rút vào thành cố thủ, để cửa sông trống",
+          "ending": "the-manh-cua-giac",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "rung-coc",
+      "title": "Hồi 4 · Rừng cọc trong đêm",
+      "asset": {
+        "name": "Bạch Đằng: Rừng cọc trong đêm",
+        "path": "/assets/scenes/bach-dang/rung-coc.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Gỗ lớn chở ra bãi. Cây nào cũng vạt nhọn, đầu bịt sắt. Nước ròng thì xuống bùn mà đóng, nước lên thì chạy vào bờ thở.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Mây",
+          "content": "Này anh lính Ái Châu! Đóng cọc chứ có phải cắm mạ đâu. Hai người giữ, một người nện, nhịp vào!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Cô là con gái lão chài?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Mây",
+          "content": "Tôi là Mây. Cha tôi thuộc con nước, tôi thuộc bãi bùn. Anh mà bước thêm bước nữa là lún tới cổ đấy.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Lần đầu tiên kể từ đêm tháng ba, bạn bật cười.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Mây",
+          "content": "Anh đeo tới hai cái thẻ. Của ai thế?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Một cái của tôi. Một cái của người đã giữ cửa cho tôi chạy.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Lão chài",
+          "content": "Nước quay đầu rồi! Cọc cao thấp ra sao, chừa lối nào, phải quyết ngay kẻo ngập.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Nên đóng cọc thế nào?",
+      "options": [
+        {
+          "content": "Đóng cao hơn hẳn mặt nước, cho giặc nhìn thấy mà sợ",
+          "ending": "lo-coc",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Đóng ở hai bên cửa biển, khi triều lên thì đầu cọc chìm hết",
+          "next": "trieu-len",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Rào kín cả lòng sông, không chừa lối nào",
+          "ending": "chan-ngang",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "trieu-len",
+      "title": "Hồi 5 · Triều lên",
+      "asset": {
+        "name": "Bạch Đằng: Triều lên",
+        "path": "/assets/scenes/bach-dang/trieu-len.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Bình minh. Triều dâng đầy. Bãi cọc biến mất dưới làn nước đục, như chưa từng có.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Mây",
+          "content": "Đầy rồi đấy. Nước đứng một lúc thôi, rồi sẽ quay ra.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Nơi chân trời hiện lên một cánh buồm. Rồi mười. Rồi không đếm nổi nữa.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Nếu họ dừng ngoài xa thì sao? Cọc đợi được, chứ nước đâu có đợi.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Vì thế phải có người ra mời họ vào. Thuyền nhẹ ra khiêu chiến, rồi giả thua mà chạy.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Số còn lại nằm im trong bờ, thấy bạn mình bị đuổi cũng không được nhúc nhích. Việc nào cũng khó. Cậu chọn đi.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Hoằng Tháo sắp tới cửa sông. Bạn làm gì?",
+      "options": [
+        {
+          "content": "Xuống thuyền nhẹ, ra khiêu chiến để nhử giặc vào",
+          "next": "thuyen-nhe",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Ở lại với cánh quân mai phục, chờ nước rút",
+          "next": "phuc-binh",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Can Ngô Quyền đừng nhử, cứ nằm im chờ giặc tự vào",
+          "ending": "khong-mac-muu",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Xin đem hết quân ra đánh ngay lúc nước còn cao",
+          "ending": "coc-con-chim",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "thuyen-nhe",
+      "title": "Hồi 5 · Những chiếc thuyền nhẹ",
+      "asset": {
+        "name": "Bạch Đằng: Những chiếc thuyền nhẹ",
+        "path": "/assets/scenes/bach-dang/thuyen-nhe.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Thuyền của bạn nhỏ tới mức đứng lên là chòng chành. Trước mặt, chiến thuyền Nam Hán cao như một bức tường.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Mây",
+          "content": "Đừng nhìn thuyền họ. Nhìn mặt nước ấy. Tôi chèo, anh lo cầm gươm.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Hoằng Tháo",
+          "content": "Chỉ có thế thôi sao? Chèo gấp, bắt hết cho ta!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Tên bay rát mặt. Hai thuyền xáp vào nhau, gươm chạm gươm. Một chiếc thuyền nhẹ bên cạnh lật úp.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Mây",
+          "content": "Họ hăng máu rồi! Chạy nhanh quá thì họ ngờ, chậm quá thì mình chết. Giờ sao?",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Thuyền giặc đã xáp tới. Bạn làm gì?",
+      "options": [
+        {
+          "content": "Đánh tới cùng, không lùi một sải nước",
+          "ending": "danh-toi-cung",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Vừa đánh vừa lùi, giả thua để họ đuổi theo",
+          "next": "trieu-rut",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Quay mũi chạy thật nhanh, bỏ xa thuyền giặc",
+          "ending": "chay-qua-som",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "phuc-binh",
+      "title": "Hồi 5 · Trong bờ lau",
+      "asset": {
+        "name": "Bạch Đằng: Trong bờ lau",
+        "path": "/assets/scenes/bach-dang/phuc-binh.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Sử không chép quân ta đợi ở đâu. Trò chơi hình dung họ giấu thuyền trong bờ lau, sát hai bên cửa sông.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Lão chài",
+          "content": "Nước đứng rồi. Đứng một lúc là quay.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Thuyền nhẹ chạy vụt qua trước mặt. Sát phía sau là đoàn thuyền Nam Hán, buồm kín cả mặt sông.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Tường",
+          "content": "Phải có một người còn sống mà kể lại chứ.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Bạn giật mình. Chỉ là gió thổi qua lau. Trên thuyền nhẹ, có người vừa ngã xuống nước. Người lính bên cạnh bạn đã chống tay định đứng dậy.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Khoan. Giữ cửa là đứng yên đúng chỗ của mình, cho tới đúng lúc.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Thuyền giặc đang ở ngay trước mặt, nước chưa rút. Bạn làm gì?",
+      "options": [
+        {
+          "content": "Xông ra ngay để cứu những chiếc thuyền nhẹ",
+          "ending": "coc-con-chim",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Đốt lửa báo cho anh em trên thuyền nhẹ biết mình ở đây",
+          "ending": "lo-phuc-binh",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Nằm im, chờ tới khi đầu cọc nhô lên khỏi mặt nước",
+          "next": "trieu-rut",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "trieu-rut",
+      "title": "Hồi 5 · Triều rút",
+      "asset": {
+        "name": "Bạch Đằng: Triều rút",
+        "path": "/assets/scenes/bach-dang/trieu-rut.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Nước quay đầu. Triều rút rất gấp.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": null,
+          "content": "Dưới làn nước đục, một đầu cọc bịt sắt nhô lên. Rồi cả một hàng. Rồi cả một rừng.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Hoằng Tháo",
+          "content": "Có cọc! Quay thuyền! Quay thuyền lại!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Không quay được nữa. Thuyền sau xô vào thuyền trước. Ván sàn vỡ toác, cột buồm nghiêng dần.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Lão chài",
+          "content": "Con nước này lão đợi mấy chục năm rồi, giờ mới thấy nó đánh giặc.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Ngô Quyền giơ gươm lên. Cả dòng sông như nín thở, chờ một tiếng trống.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Thuyền giặc đang mắc cọc. Làm gì lúc này?",
+      "options": [
+        {
+          "content": "Nổi trống, tiến quân đánh gấp",
+          "next": "truy-kich",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "content": "Đứng xem cho giặc tự chìm hết",
+          "ending": "bo-lo-thoi-co",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Đợi triều lên lần nữa cho dễ đi thuyền",
+          "ending": "bo-lo-thoi-co",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "truy-kich",
+      "title": "Hồi 5 · Lá cờ chủ tướng",
+      "asset": {
+        "name": "Bạch Đằng: Lá cờ chủ tướng",
+        "path": "/assets/scenes/bach-dang/truy-kich.json"
+      },
+      "sources": ["toan-thu", "thong-giam-281"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Quân ta liều chết mà đánh. Thuyền giặc vướng cọc lật nghiêng, quân lính chết đuối quá nửa.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Mây",
+          "content": "Kia! Chiếc treo cờ lớn đang gỡ ra khỏi cọc!",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Trên mũi thuyền là một người mặc giáp vàng, mũ trụ lệch sang một bên. Hoằng Tháo.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Hoằng Tháo",
+          "content": "Ra biển! Phụ vương đang ở Hải Môn, ra tới biển là sống!",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Hắn sợ. Trông hắn sợ hệt như mình đêm tháng ba ấy.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Ta biết. Nhưng để đạo quân này về trọn vẹn, sang năm họ lại tới, và lại có người phải giữ cửa cho người khác chạy.",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Hoằng Tháo tìm đường ra biển. Quân ta nên làm gì?",
+      "options": [
+        {
+          "content": "Dừng lại thu gươm giáo, của cải trên các thuyền đã mắc cọc",
+          "ending": "ham-cua",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Mở lối cho Hoằng Tháo về, coi như đã thắng",
+          "ending": "tha-ho",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Thừa thắng đuổi theo thuyền chủ tướng",
+          "next": "loa-thanh",
+          "sources": ["toan-thu", "thong-giam-281"]
+        }
+      ]
+    },
+    {
+      "key": "loa-thanh",
+      "title": "Hồi kết · Mùa xuân Loa Thành",
+      "asset": {
+        "name": "Bạch Đằng: Mùa xuân Loa Thành",
+        "path": "/assets/scenes/bach-dang/loa-thanh.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Hoằng Tháo bị bắt và bị giết. Vua Nam Hán khóc lớn, thu nhặt quân còn sót rồi rút về.",
+          "sources": ["toan-thu", "thong-giam-281"]
+        },
+        {
+          "speaker": null,
+          "content": "Mùa xuân năm 939, tại Loa Thành, tòa thành cũ của An Dương Vương. Cờ xanh, cờ đỏ dựng dọc thềm điện.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Dương thị",
+          "content": "Cha ta chỉ mong có một điều: người mình trông coi lấy đất mình.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Từ họ Khúc tới Dương công, ta vẫn mang danh Tiết độ sứ, tức là một chức quan của phương Bắc. Nhiều người khuyên cứ theo lệ ấy cho yên.",
+          "sources": ["cuong-muc", "toan-thu"]
+        },
+        {
+          "speaker": null,
+          "content": "Mọi ánh mắt dồn về phía ông. Rồi ông quay sang bạn, như lần đầu ở sân tập Ái Châu.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Ngô Quyền",
+          "content": "Cậu đi từ đêm mất nước tới hôm nay. Theo cậu, giờ nên thế nào?",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Giặc đã lui. Nên định việc nước thế nào?",
+      "options": [
+        {
+          "content": "Xin Nam Hán phong chức Tiết độ sứ như trước",
+          "ending": "lai-xin-phong",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Xưng vương, đặt trăm quan, định triều nghi, đóng đô ở Loa Thành",
+          "next": "ben-song",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Chia đất cho các tướng, ai giữ phần nấy",
+          "ending": "chia-dat",
+          "sources": ["toan-thu"]
+        }
+      ]
+    },
+    {
+      "key": "ben-song",
+      "title": "Hồi kết · Bến sông ngày yên",
+      "asset": {
+        "name": "Bạch Đằng: Bến sông ngày yên",
+        "path": "/assets/scenes/bach-dang/ben-song.json"
+      },
+      "sources": ["toan-thu"],
+      "lines": [
+        {
+          "speaker": null,
+          "content": "Bạn trở lại bến Bạch Đằng khi lau đã trổ bông.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Lão chài",
+          "content": "Cọc còn cả đấy, chìm dưới bùn. Đêm nào thả lưới, cha con lão cũng phải lái tránh.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Mây",
+          "content": "Anh còn giữ hai cái thẻ không?",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": "Bạn",
+          "content": "Còn. Một cái tôi treo ở đây. Cậu ấy thích chỗ nào nhìn được thật xa.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Thẻ gỗ xoay trong gió, chữ Dương lúc ẩn lúc hiện.",
+          "sources": [],
+          "fiction": true
+        },
+        {
+          "speaker": null,
+          "content": "Về sau, sử gia Lê Văn Hưu viết về Ngô Quyền: có thể nói là một lần nổi giận mà yên được dân, mưu đã giỏi mà đánh cũng giỏi.",
+          "sources": ["toan-thu"]
+        },
+        {
+          "speaker": "Mây",
+          "content": "Bạn anh dặn phải có người kể lại. Anh định kể thế nào?",
+          "sources": [],
+          "fiction": true
+        }
+      ],
+      "question": "Bạn sẽ kể câu chuyện này thế nào? (Cách nào cũng đúng.)",
+      "options": [
+        {
+          "content": "Kể về con nước: biết chờ đúng lúc thì yếu cũng thắng được mạnh",
+          "next": "end",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Kể về ba nghìn người: không ai thắng một mình",
+          "next": "end",
+          "sources": ["toan-thu"]
+        },
+        {
+          "content": "Kể về thẻ gỗ: có người ở lại để người khác được đi tiếp",
+          "next": "end",
+          "sources": ["toan-thu"]
+        }
+      ]
+    }
+  ],
+  "comingSoon": [
+    {
+      "title": "Bạch Đằng năm 1288",
+      "era": "Thời Trần",
+      "description": "Nội dung đang được biên soạn."
+    },
+    {
+      "title": "Khởi nghĩa Lam Sơn",
+      "era": "Thế kỷ 15",
+      "description": "Nội dung đang được biên soạn."
+    }
+  ]
+}

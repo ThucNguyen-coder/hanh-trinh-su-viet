@@ -1,0 +1,322 @@
+Mã US,Mã UC,Tôi là,Tôi muốn,Để,Điều kiện chấp nhận,Ưu tiên,Acceptance Criteria (Given-When-Then)
+US-01,UC-01,khách (chưa đăng nhập),xem trang giới thiệu và danh sách chương,biết game dạy gì và có những chương nào trước khi đăng ký,"1. Trang chủ mở được mà không cần đăng nhập.
+2. Có phần mô tả ngắn về game.
+3. Chương Bạch Đằng hiển thị ở trạng thái mở, các chương khác hiển thị khóa với nhãn sắp ra mắt.
+4. Bấm vào chương đang khóa thì không vào được game.
+5. Nút đăng ký và đăng nhập luôn nhìn thấy.",B,"AC1 (Happy): Given khách chưa đăng nhập; When mở trang chủ; Then thấy mô tả game, chương Bạch Đằng ở trạng thái mở, các chương khác khóa với nhãn sắp ra mắt.
+AC2 (Error): Given khách ở danh sách chương; When bấm vào chương đang khóa; Then không vào được game và thấy thông báo chương sắp ra mắt."
+US-02,"UC-02, UC-64",khách (chưa đăng nhập),"đăng ký tài khoản bằng email và mật khẩu, đồng ý điều khoản khi đăng ký",lưu được tiến trình chơi của mình và biết dữ liệu của mình được dùng thế nào,"1. Form gồm tên hiển thị, email, mật khẩu và nhập lại mật khẩu.
+2. Email phải đúng định dạng và chưa được dùng; nếu trùng thì báo lỗi rõ ràng.
+3. Mật khẩu tối thiểu 8 ký tự và hai ô mật khẩu phải khớp.
+4. Mật khẩu được lưu dạng băm, không lưu nguyên văn.
+5. Đăng ký thành công thì tài khoản có vai trò Người chơi.
+6. (N) Có ô đồng ý bắt buộc kèm liên kết điều khoản và chính sách quyền riêng tư; không đánh dấu thì không đăng ký được.
+7. (N) Chính sách nêu rõ dữ liệu được thu thập (email, tên hiển thị, tiến trình, lựa chọn) và mục đích; thời điểm đồng ý được lưu.",B,"AC1 (Happy): Given khách ở màn hình Đăng ký; When nhập tên, email hợp lệ chưa dùng, mật khẩu từ 8 ký tự, nhập lại khớp và bấm Đăng ký; Then tài khoản được tạo với vai trò Người chơi, mật khẩu lưu dạng băm.
+AC2 (Error): Given khách ở màn hình Đăng ký; When nhập email đã dùng, email sai định dạng, mật khẩu dưới 8 ký tự hoặc hai mật khẩu không khớp; Then báo lỗi ngay tại ô sai và không tạo tài khoản.
+AC3 (Happy, N): Given khách đã đánh dấu đồng ý; When đăng ký hợp lệ; Then tạo tài khoản và lưu thời điểm đồng ý.
+AC4 (Error, N): Given chưa đánh dấu đồng ý; When bấm Đăng ký; Then báo cần đồng ý và không tạo tài khoản."
+US-03,"UC-03, UC-22, UC-42, UC-55","khách có tài khoản (người chơi, biên tập viên, quản trị viên)",đăng nhập và vào đúng nơi mình được phép,chơi tiếp tiến trình đã lưu hoặc quản trị nội dung một cách an toàn,"1. Đúng email và mật khẩu thì vào được danh sách chương.
+2. Sai thì báo chung Email hoặc mật khẩu không đúng, không cho biết ô nào sai.
+3. Tài khoản bị khóa thì không đăng nhập được và có thông báo.
+4. Phiên hết hạn thì yêu cầu đăng nhập lại.
+5. Biên tập viên và Quản trị viên vào được trang quản trị; Người chơi bị từ chối; chưa đăng nhập thì chuyển về trang đăng nhập.
+6. Mở đường dẫn chương khi chưa đăng nhập thì chuyển tới đăng nhập, xong vào đúng chương đó; chương không tồn tại hoặc chưa mở thì báo rõ.
+7. (N) Sai quá 5 lần liên tiếp (đề xuất) thì tạm khóa đăng nhập 15 phút (đề xuất), không lộ tài khoản có tồn tại hay không; đăng nhập đúng thì bộ đếm đặt lại.
+8. Tài khoản chưa xác thực email thì không đăng nhập được, có thông báo và nút gửi lại email xác thực.",B,"AC1 (Happy): Given người dùng có tài khoản đã xác thực email; When nhập đúng email, mật khẩu và bấm Đăng nhập; Then vào danh sách chương cùng tiến trình đã lưu.
+AC2 (Error): Given ở màn hình Đăng nhập; When nhập sai email hoặc mật khẩu; Then báo chung ""Email hoặc mật khẩu không đúng"" và ở lại màn hình.
+AC3 (Error): Given tài khoản đã bị khóa; When đăng nhập đúng mật khẩu; Then bị từ chối và thấy thông báo tài khoản bị khóa.
+AC4 (Happy): Given tài khoản Biên tập viên hoặc Quản trị viên; When đăng nhập và mở trang quản trị; Then vào được.
+AC5 (Error): Given tài khoản Người chơi hoặc chưa đăng nhập; When mở đường dẫn quản trị; Then bị từ chối hoặc chuyển về trang đăng nhập.
+AC6 (Happy): Given khách mở đường dẫn một chương đang mở; When đăng nhập thành công; Then vào đúng chương đó.
+AC7 (Error): Given đường dẫn tới chương không tồn tại hoặc chưa mở; When đăng nhập xong; Then báo rõ và về danh sách chương.
+AC8 (Error, N): Given đã sai 5 lần liên tiếp; When thử tiếp trong 15 phút (đề xuất); Then bị từ chối và báo cần chờ.
+AC9 (Error): Given tài khoản chưa xác thực email; When đăng nhập đúng mật khẩu; Then bị từ chối, báo cần xác thực và có nút gửi lại email."
+US-04,UC-04,khách (chưa đăng nhập),đặt lại mật khẩu khi quên,vào lại được tài khoản của mình,"1. Nhập email đã đăng ký thì nhận được liên kết đặt lại mật khẩu.
+2. Email chưa đăng ký vẫn hiện cùng thông báo chung, không lộ email nào đã có tài khoản.
+3. Liên kết chỉ dùng được một lần và có thời hạn.
+4. Mật khẩu mới theo cùng quy tắc tối thiểu 8 ký tự.",N,"AC1 (Happy): Given email đã đăng ký; When yêu cầu đặt lại, mở liên kết trong email và nhập mật khẩu mới từ 8 ký tự; Then mật khẩu được đổi và đăng nhập được bằng mật khẩu mới.
+AC2 (Error): Given liên kết đã dùng hoặc hết hạn; When mở liên kết; Then báo liên kết không còn hiệu lực và cho yêu cầu lại.
+AC3 (Error): Given email chưa đăng ký; When yêu cầu đặt lại; Then hiện cùng thông báo chung như email đã đăng ký."
+US-05,UC-05,khách (chưa đăng nhập),chơi thử mà không cần tài khoản,trải nghiệm game trước khi quyết định đăng ký,"1. Trang chủ có nút Chơi thử.
+2. Phần chơi thử gồm ít nhất một điểm chọn; phạm vi cụ thể do nhóm quy định.
+3. Tiến trình chơi thử không lưu lên máy chủ.
+4. Cuối phần chơi thử có lời mời đăng ký.",N,"AC1 (Happy): Given khách ở trang chủ; When bấm Chơi thử; Then chơi được phần thử có ít nhất một điểm chọn và cuối phần thấy lời mời đăng ký.
+AC2 (Error): Given khách đang chơi thử; When đóng hoặc tải lại trang; Then phần thử bắt đầu lại từ đầu và không có tiến trình nào lưu trên máy chủ."
+US-06,UC-06,người chơi (học sinh đã đăng nhập),đăng xuất khỏi tài khoản,không để người khác dùng tài khoản của mình trên máy chung,"1. Có nút đăng xuất ở mọi trang khi đã đăng nhập.
+2. Sau khi đăng xuất, phiên bị hủy; bấm nút Quay lại của trình duyệt cũng không xem được trang cần đăng nhập.
+3. Tiến trình đã lưu không bị mất.",B,"AC1 (Happy): Given người chơi đã đăng nhập; When bấm Đăng xuất; Then phiên bị hủy, về trang chủ, tiến trình đã lưu còn nguyên.
+AC2 (Error): Given đã đăng xuất; When bấm Quay lại của trình duyệt hoặc mở lại trang cần đăng nhập; Then không thấy dữ liệu và được chuyển tới trang đăng nhập."
+US-07,UC-07,người chơi (học sinh đã đăng nhập),"xem, sửa hồ sơ và đổi mật khẩu",cập nhật thông tin cá nhân và giữ tài khoản an toàn,"1. Xem được tên hiển thị và email.
+2. Sửa tên hiển thị và lưu thì thấy thay đổi ngay.
+3. Đổi mật khẩu phải nhập đúng mật khẩu cũ.
+4. Mật khẩu mới tối thiểu 8 ký tự; sai quy tắc hoặc sai mật khẩu cũ thì báo lỗi và mật khẩu không đổi.",N,"AC1 (Happy): Given người chơi ở trang hồ sơ; When sửa tên hiển thị hoặc nhập đúng mật khẩu cũ cùng mật khẩu mới hợp lệ rồi lưu; Then thay đổi có hiệu lực và có thông báo thành công.
+AC2 (Error): Given người chơi đang đổi mật khẩu; When nhập sai mật khẩu cũ hoặc mật khẩu mới dưới 8 ký tự; Then báo lỗi và mật khẩu giữ nguyên."
+US-08,UC-08,người chơi (học sinh đã đăng nhập),xem trạng thái của từng chương,biết mình đã chơi tới đâu và nên chơi chương nào,"1. Mỗi chương hiển thị một trong ba trạng thái: chưa chơi, đang chơi, hoàn thành.
+2. Chương đang chơi có nút Tiếp tục.
+3. Trạng thái khớp dữ liệu đã lưu; tải lại trang không làm đổi.
+4. Chương chưa mở hiển thị rõ là khóa.",B,"AC1 (Happy): Given người chơi đã đăng nhập; When mở danh sách chương; Then mỗi chương hiện đúng trạng thái chưa chơi, đang chơi hoặc hoàn thành; chương đang chơi có nút Tiếp tục.
+AC2 (Error): Given máy chủ không trả được tiến trình; When mở danh sách chương; Then báo không tải được, có nút Thử lại và không hiện trạng thái sai."
+US-09,UC-09,người chơi (học sinh đã đăng nhập),bắt đầu một chương mới,học từ cảnh đầu tiên của chương,"1. Bấm Bắt đầu ở chương đang mở thì vào cảnh đầu tiên.
+2. Hệ thống tạo tiến trình cho người chơi ở chương đó.
+3. Màn hình tải hiện tiến độ cho tới khi cảnh sẵn sàng.
+4. Trạng thái chương chuyển sang đang chơi.",B,"AC1 (Happy): Given chương đang mở và người chơi chưa chơi; When bấm Bắt đầu; Then hiện tiến độ tải, vào cảnh đầu tiên, trạng thái chương chuyển sang đang chơi.
+AC2 (Error): Given người chơi bấm Bắt đầu; When tải dữ liệu chương thất bại; Then báo lỗi, cho thử lại và không đổi trạng thái chương."
+US-10,"UC-10, UC-56",người chơi (học sinh đã đăng nhập),tiếp tục từ điểm đã lưu,không phải chơi lại phần đã qua,"1. Chương đang chơi có nút Tiếp tục.
+2. Bấm Tiếp tục thì vào đúng cảnh và điểm chọn đã lưu gần nhất.
+3. Đăng nhập trên thiết bị khác vẫn tiếp tục được cùng điểm lưu.
+4. Nếu dữ liệu lưu bị lỗi thì báo lỗi và cho phép chơi lại từ đầu.
+5. (N) Nếu chương đã cập nhật và điểm lưu trỏ tới nội dung bị xóa thì đưa về điểm chọn hợp lệ gần nhất và thông báo.",B,"AC1 (Happy): Given chương đang chơi có điểm lưu; When bấm Tiếp tục, kể cả trên thiết bị khác; Then vào đúng cảnh và điểm chọn đã lưu gần nhất.
+AC2 (Error): Given dữ liệu điểm lưu bị hỏng; When bấm Tiếp tục; Then báo lỗi và cho chơi lại từ đầu, không bị màn hình trắng.
+AC3 (Error, N): Given điểm lưu trỏ tới nội dung đã xóa; When bấm Tiếp tục; Then đưa về điểm chọn hợp lệ gần nhất và báo chương đã cập nhật."
+US-11,UC-11,người chơi (học sinh đã đăng nhập),chơi lại chương từ đầu,ôn lại hoặc thử các nhánh khác của câu chuyện,"1. Chương đang chơi hoặc đã hoàn thành có nút Chơi lại.
+2. Trước khi chơi lại có hộp xác nhận nói rõ tiến trình hiện tại sẽ được đặt lại.
+3. Sau khi xác nhận thì vào lại cảnh đầu tiên.
+4. Lịch sử các lựa chọn cũ vẫn được giữ để thống kê.",B,"AC1 (Happy): Given chương đang chơi hoặc đã hoàn thành; When bấm Chơi lại và xác nhận; Then tiến trình đặt lại về cảnh đầu, lịch sử lựa chọn cũ vẫn giữ.
+AC2 (Error): Given hộp xác nhận đang mở; When bấm Hủy; Then tiến trình không thay đổi."
+US-12,"UC-12, UC-44",người chơi (học sinh đã đăng nhập),"xem cảnh 3D, điều khiển trong cảnh và xem lại hướng dẫn điều khiển",quan sát tình huống lịch sử như đang có mặt ở đó,"1. Cảnh hiển thị đủ môi trường, nhân vật và ánh sáng theo thiết kế.
+2. Các thao tác điều khiển (camera, di chuyển, tương tác) hoạt động theo thiết kế gameplay đã chốt.
+3. Có hướng dẫn điều khiển ngắn ở lần chơi đầu tiên.
+4. Chạy ổn định ở mức khung hình tối thiểu nhóm đặt ra (đề xuất 30 FPS) trên cấu hình tối thiểu nhóm chọn.
+5. (N) Menu tạm dừng có mục Hướng dẫn liệt kê các thao tác; mở ra không làm mất vị trí đang chơi.",B,"AC1 (Happy): Given người chơi vào một cảnh đã tải xong; When dùng các thao tác điều khiển theo thiết kế; Then camera và nhân vật phản hồi đúng, khung hình đạt tối thiểu 30 FPS (đề xuất) trên cấu hình tối thiểu.
+AC2 (Error): Given một tài nguyên của cảnh tải lỗi; When cảnh được dựng; Then báo lỗi và cho tải lại, không để game treo.
+AC3 (Happy, N): Given người chơi đang chơi; When mở Hướng dẫn từ menu tạm dừng rồi đóng; Then thấy danh sách thao tác và trở lại đúng vị trí.
+AC4 (Error, N): Given đang mở hướng dẫn; When bấm phím điều khiển; Then nhân vật trong cảnh không di chuyển."
+US-13,"UC-13, UC-45",người chơi (học sinh đã đăng nhập),"đọc lời thoại, chú thích trong cảnh và bỏ qua đoạn đã xem",hiểu bối cảnh trước khi lựa chọn mà không phải đọc lại khi chơi lại,"1. Lời thoại và chú thích hiện đúng thời điểm trong cảnh.
+2. Chữ đủ rõ để đọc trên nền cảnh 3D.
+3. Sang câu kế tiếp bằng một thao tác rõ ràng, không tự biến mất khi chưa đọc xong.
+4. Tiếng Việt có dấu hiển thị đúng.
+5. (N) Đoạn đã xem ở lần chơi trước có nút Bỏ qua; bỏ qua xong vẫn tới đúng điểm chọn.",B,"AC1 (Happy): Given cảnh có lời thoại; When cảnh chạy và người chơi bấm sang câu kế; Then các câu hiện theo thứ tự, tiếng Việt đúng dấu, không tự biến mất khi chưa bấm.
+AC2 (Error): Given đang ở câu thoại cuối; When bấm chuyển câu liên tục; Then chỉ tới điểm chọn một lần, không bỏ qua điểm chọn.
+AC3 (Happy, N): Given đoạn thoại đã xem ở lần chơi trước; When bấm Bỏ qua; Then tới đúng điểm chọn kế tiếp.
+AC4 (Error, N): Given đoạn thoại chưa từng xem; When cảnh chạy; Then không có nút Bỏ qua."
+US-14,UC-14,người chơi (học sinh đã đăng nhập),chọn một phương án ở điểm chọn,quyết định cách xử lý tình huống và thấy hệ quả của quyết định,"1. Điểm chọn hiển thị đầy đủ các phương án với nội dung rõ ràng.
+2. Mỗi lần chỉ chọn được một phương án; bấm lặp lại không tạo thêm lựa chọn.
+3. Chọn đúng thì câu chuyện sang cảnh kế tiếp.
+4. Chọn sai thì chuyển tới kết cục tương ứng.
+5. Lựa chọn được ghi lại.",B,"AC1 (Happy): Given người chơi ở điểm chọn; When chọn phương án đúng; Then lựa chọn được ghi và câu chuyện sang cảnh kế tiếp.
+AC2 (Happy): Given người chơi ở điểm chọn; When chọn phương án sai; Then lựa chọn được ghi và chuyển tới kết cục tương ứng.
+AC3 (Error): Given đã bấm một phương án; When bấm lặp lại hoặc bấm phương án khác trong lúc xử lý; Then chỉ lựa chọn đầu tiên được ghi."
+US-15,UC-15,người chơi (học sinh đã đăng nhập),"xem kết cục khi chọn sai, kèm giải thích",hiểu điều thật sự đã xảy ra và vì sao lựa chọn của mình không đúng,"1. Mỗi phương án sai dẫn tới đúng kết cục đã gắn cho nó.
+2. Kết cục thể hiện hệ quả của lựa chọn.
+3. Có phần giải thích điều đã xảy ra trong lịch sử.
+4. Có nút Thử lại.
+5. Nội dung đang ở trạng thái cần kiểm chứng không xuất hiện ở bản người chơi.",B,"AC1 (Happy): Given người chơi chọn phương án sai; When kết cục hiện ra; Then thấy hệ quả, phần giải thích điều đã xảy ra trong lịch sử và nút Thử lại.
+AC2 (Error): Given dữ liệu kết cục không tải được; When chuyển tới kết cục; Then báo lỗi và cho quay lại điểm chọn."
+US-16,UC-16,người chơi (học sinh đã đăng nhập),xem nguồn tư liệu của phần giải thích,kiểm tra độ tin cậy và đọc thêm nếu muốn,"1. Mỗi kết cục có ít nhất một nguồn.
+2. Nguồn hiển thị tên tài liệu và thông tin trích dẫn (tác giả, năm, trang hoặc đường dẫn).
+3. Đường dẫn bên ngoài mở ở tab mới, không làm thoát khỏi game.",B,"AC1 (Happy): Given người chơi đang xem kết cục; When bấm xem nguồn; Then thấy tên tài liệu và thông tin trích dẫn; đường dẫn ngoài mở ở tab mới.
+AC2 (Error): Given đường dẫn nguồn bên ngoài không truy cập được; When người chơi mở nó; Then game vẫn chạy ở tab cũ và thông tin trích dẫn vẫn đọc được."
+US-17,UC-17,người chơi (học sinh đã đăng nhập),thử lại ngay tại điểm chọn vừa sai,chọn lại mà không phải chơi lại từ đầu,"1. Bấm Thử lại thì quay về đúng điểm chọn vừa sai, cảnh dựng lại như trước khi chọn.
+2. Chọn lại được tất cả các phương án.
+3. Số lần thử lại không bị giới hạn.
+4. Số lần thử lại được ghi để dùng ở phần tổng kết.",B,"AC1 (Happy): Given người chơi ở màn kết cục; When bấm Thử lại; Then quay về đúng điểm chọn, chọn được mọi phương án, số lần thử lại được ghi.
+AC2 (Error): Given mất kết nối lúc bấm Thử lại; When không ghi được lượt thử; Then vẫn quay về điểm chọn và ghi bù khi có mạng."
+US-18,UC-18,người chơi (học sinh đã đăng nhập),hoàn thành chương và xem tổng kết,biết mình đã học được gì từ chương này,"1. Qua điểm chọn cuối thì chương chuyển sang trạng thái hoàn thành.
+2. Màn tổng kết hiển thị số lần chọn sai và các kết cục đã gặp.
+3. Có phần tóm tắt diễn biến thật của chương.
+4. Có nút về danh sách chương và nút chơi lại.",B,"AC1 (Happy): Given người chơi ở điểm chọn cuối; When chọn đúng; Then chương chuyển sang hoàn thành, hiện số lần sai, kết cục đã gặp, tóm tắt diễn biến thật, nút về danh sách và chơi lại.
+AC2 (Error): Given lưu trạng thái hoàn thành thất bại; When màn tổng kết hiện ra; Then báo chưa lưu được và tự thử lại, không mất kết quả."
+US-19,UC-19,người chơi (học sinh đã đăng nhập),xem lại các kết cục mình đã mở,ôn lại những điều đã học,"1. Có màn hình liệt kê các kết cục đã gặp của từng chương.
+2. Kết cục chưa gặp hiển thị dạng khóa, không lộ nội dung.
+3. Mở một kết cục đã gặp thì xem lại được phần giải thích và nguồn.",N,"AC1 (Happy): Given người chơi đã gặp một số kết cục; When mở bộ sưu tập; Then xem lại được giải thích và nguồn của các kết cục đã gặp.
+AC2 (Error): Given có kết cục chưa gặp; When bấm vào ô khóa; Then không lộ nội dung."
+US-20,"UC-20, UC-67",người chơi (học sinh đã đăng nhập),"tạm dừng, thoát hoặc tải lại trang giữa chừng rồi chơi tiếp",không mất tiến trình khi có việc bận hoặc thao tác nhầm,"1. Có nút tạm dừng với lựa chọn tiếp tục hoặc thoát.
+2. Thoát thì quay về danh sách chương.
+3. Lần sau bấm Tiếp tục thì vào lại điểm lưu gần nhất.
+4. Đóng tab đột ngột vẫn giữ điểm lưu của điểm chọn gần nhất.
+5. (N) Tải lại trang giữa cảnh thì vào lại điểm lưu gần nhất, không tạo lựa chọn trùng.
+6. (N) Bấm Quay lại của trình duyệt khi đang chơi thì hỏi xác nhận trước khi rời game.",B,"AC1 (Happy): Given người chơi đang chơi; When bấm tạm dừng rồi Thoát, sau đó bấm Tiếp tục; Then vào lại điểm lưu gần nhất.
+AC2 (Error): Given người chơi đang chơi; When tab bị đóng đột ngột; Then lần sau vẫn còn điểm lưu của điểm chọn gần nhất.
+AC3 (Happy, N): Given người chơi đang ở giữa cảnh; When tải lại trang; Then vào lại điểm lưu gần nhất, không tạo lựa chọn trùng.
+AC4 (Error, N): Given người chơi đang chơi; When bấm Quay lại rồi chọn ở lại trong hộp xác nhận; Then tiếp tục chơi, không mất vị trí."
+US-21,"UC-21, UC-65",người chơi (học sinh đã đăng nhập),"chỉnh âm thanh, chất lượng đồ họa và được gợi ý giảm đồ họa khi máy yếu",chơi mượt trên máy yếu và thoải mái hơn khi nghe,"1. Chỉnh được âm lượng, có nút tắt tiếng.
+2. Chọn được mức chất lượng đồ họa (ví dụ thấp, trung bình, cao).
+3. Thay đổi có hiệu lực ngay hoặc sau khi tải lại cảnh, và có thông báo nếu cần tải lại.
+4. Cài đặt được nhớ cho lần chơi sau.
+5. (N) Khung hình thấp hơn ngưỡng nhóm đặt trong một thời gian liên tục thì gợi ý giảm đồ họa; từ chối thì không hỏi lại trong lần chơi đó.",N,"AC1 (Happy): Given người chơi mở Cài đặt; When đổi âm lượng hoặc mức đồ họa; Then áp dụng ngay (hoặc báo cần tải lại cảnh) và được nhớ cho lần sau.
+AC2 (Error): Given không lưu được cài đặt; When người chơi đổi cài đặt; Then vẫn áp dụng cho phiên hiện tại và báo chưa lưu.
+AC3 (Happy): Given khung hình thấp kéo dài; When người chơi đồng ý gợi ý; Then giảm đồ họa ngay và lưu cài đặt.
+AC4 (Error): Given người chơi từ chối gợi ý; When khung hình vẫn thấp; Then không hỏi lại trong lần chơi đó."
+US-23,UC-23,biên tập viên,"tạo và sửa chương (tên, mô tả, thời kỳ)",thêm chương mới hoặc chỉnh chương hiện có mà không cần sửa code,"1. Tạo được chương với tên, mô tả và thời kỳ.
+2. Chương mới mặc định ở trạng thái nháp và không hiển thị cho người chơi.
+3. Sửa xong bấm lưu thì dữ liệu được cập nhật.
+4. Thiếu trường bắt buộc thì báo lỗi và không lưu.",B,"AC1 (Happy): Given biên tập viên ở trang quản trị; When tạo hoặc sửa chương đủ tên, mô tả, thời kỳ và lưu; Then dữ liệu được lưu; chương mới ở trạng thái nháp.
+AC2 (Error): Given đang soạn chương; When bỏ trống trường bắt buộc và lưu; Then báo lỗi tại trường thiếu và không lưu."
+US-24,UC-24,biên tập viên,"thêm, sửa, sắp xếp cảnh và gắn tài nguyên 3D cho cảnh",dựng được chuỗi cảnh của câu chuyện,"1. Thêm được cảnh vào chương và chọn tài nguyên 3D từ danh sách có sẵn.
+2. Đặt được cảnh bắt đầu và thứ tự các cảnh.
+3. Xóa cảnh đang được điểm chọn trỏ tới thì hệ thống cảnh báo.
+4. Lưu thành công thì cảnh dùng được trong game.",B,"AC1 (Happy): Given chương đã có; When thêm cảnh, chọn tài nguyên 3D, đặt thứ tự, cảnh bắt đầu và lưu; Then cảnh dùng được trong game.
+AC2 (Error): Given cảnh đang được điểm chọn trỏ tới; When bấm xóa cảnh; Then cảnh báo và liệt kê chỗ bị ảnh hưởng."
+US-25,UC-25,biên tập viên,"tạo điểm chọn, các phương án, đánh dấu đúng hoặc sai và nơi mỗi phương án dẫn tới",thiết kế các nhánh của câu chuyện,"1. Mỗi điểm chọn gắn với một cảnh và có ít nhất hai phương án.
+2. Mỗi phương án được đánh dấu đúng hoặc sai.
+3. Phương án đúng dẫn tới cảnh kế tiếp; phương án sai dẫn tới một kết cục.
+4. Mỗi điểm chọn có ít nhất một phương án đúng.",B,"AC1 (Happy): Given chương có cảnh; When tạo điểm chọn có ít nhất hai phương án, đánh dấu đúng/sai và gắn đích; Then lưu thành công.
+AC2 (Error): Given đang tạo điểm chọn; When có dưới hai phương án, không có phương án đúng hoặc phương án thiếu đích; Then báo lỗi và không lưu."
+US-26,UC-26,biên tập viên,soạn kết cục sai và nội dung giải thích,người chơi hiểu điều thật sự đã xảy ra,"1. Mỗi kết cục có tiêu đề, nội dung hệ quả và phần giải thích.
+2. Một kết cục gắn được với một hoặc nhiều phương án sai.
+3. Không lưu được kết cục thiếu phần giải thích.",B,"AC1 (Happy): Given biên tập viên soạn kết cục; When nhập tiêu đề, hệ quả, giải thích và gắn vào phương án sai; Then lưu thành công.
+AC2 (Error): Given đang soạn kết cục; When bỏ trống phần giải thích và lưu; Then báo lỗi và không lưu."
+US-27,UC-27,biên tập viên,"quản lý nguồn tư liệu và gắn nguồn vào cảnh, kết cục",mỗi thông tin lịch sử đều truy được nguồn,"1. Thêm được nguồn với tên tài liệu và thông tin trích dẫn (tác giả, năm, trang hoặc đường dẫn).
+2. Một nguồn gắn được vào nhiều nội dung, một nội dung có nhiều nguồn.
+3. Nguồn đã gắn hiển thị ra phía người chơi.
+4. Xóa nguồn đang được dùng thì hệ thống cảnh báo.",B,"AC1 (Happy): Given biên tập viên ở trang nguồn; When thêm nguồn đủ thông tin và gắn vào cảnh hoặc kết cục; Then nguồn hiển thị ở phía người chơi.
+AC2 (Error): Given nguồn đang được dùng; When bấm xóa; Then cảnh báo và liệt kê nội dung đang dùng nguồn đó."
+US-28,UC-28,biên tập viên,đánh dấu cần kiểm chứng cho nội dung chưa có nguồn,không để thông tin chưa chắc chắn đi vào bản xuất bản,"1. Có cờ cần kiểm chứng ở cảnh, phương án và kết cục.
+2. Nội dung đang có cờ không xuất bản được, hệ thống chặn hoặc cảnh báo rõ.
+3. Lọc được danh sách nội dung đang có cờ.
+4. Gỡ cờ được sau khi đã gắn nguồn.",B,"AC1 (Happy): Given nội dung chưa có nguồn; When đánh dấu cần kiểm chứng, sau đó gắn nguồn và gỡ cờ; Then nội dung được xuất bản bình thường; danh sách lọc theo cờ cập nhật đúng.
+AC2 (Error): Given chương còn nội dung mang cờ; When bấm xuất bản; Then bị chặn và liệt kê các nội dung đó."
+US-29,"UC-29, UC-34",biên tập viên và quản trị viên,"gửi duyệt, duyệt hoặc từ chối nội dung trước khi xuất bản",chỉ nội dung đã được kiểm tra mới đến tay người chơi,"1. Biên tập viên chuyển được từ nháp sang chờ duyệt nhưng không tự xuất bản.
+2. Nội dung chờ duyệt không hiển thị cho người chơi.
+3. Quản trị viên thấy danh sách chờ duyệt; duyệt thì xuất bản, từ chối thì trả về nháp kèm lý do.
+4. Điều kiện xuất bản và gỡ xuất bản theo US-68.
+5. Mỗi lần đổi trạng thái được ghi thời gian và người thực hiện.",N,"AC1 (Happy): Given nội dung ở trạng thái nháp; When biên tập viên gửi duyệt; Then chuyển sang chờ duyệt, ghi người và thời gian, người chơi chưa thấy.
+AC2 (Error): Given người dùng là biên tập viên; When cố chuyển thẳng sang xuất bản; Then bị từ chối, trạng thái không đổi.
+AC3 (Happy): Given có nội dung chờ duyệt hợp lệ; When quản trị viên duyệt; Then nội dung được xuất bản và người chơi thấy.
+AC4 (Error): Given nội dung không đạt điều kiện xuất bản ở US-68; When bấm duyệt; Then bị chặn và nêu lý do.
+AC5 (Happy): Given nội dung chờ duyệt; When từ chối kèm lý do; Then trở về nháp và biên tập viên thấy lý do."
+US-30,UC-30,biên tập viên,xem trước chương như người chơi,kiểm tra chương trước khi xuất bản,"1. Chương nháp có nút Xem trước.
+2. Xem trước chạy đúng như bản người chơi, đủ cảnh, điểm chọn và kết cục.
+3. Chơi trong chế độ xem trước không ghi vào tiến trình của người chơi thật.",N,"AC1 (Happy): Given chương nháp hợp lệ; When bấm Xem trước; Then chơi được như người chơi và không ghi vào tiến trình thật.
+AC2 (Error): Given chương nháp chưa có cảnh bắt đầu; When bấm Xem trước; Then báo lý do không xem được."
+US-32,UC-32,quản trị viên,"xem danh sách người dùng, khóa hoặc mở khóa tài khoản",ngăn tài khoản vi phạm và quản lý người dùng,"1. Danh sách hiển thị tên, email, vai trò và trạng thái, có tìm kiếm.
+2. Tài khoản bị khóa thì không đăng nhập được.
+3. Mở khóa thì đăng nhập lại bình thường.
+4. Quản trị viên không tự khóa chính mình.
+5. Không xem được mật khẩu của người dùng.",B,"AC1 (Happy): Given quản trị viên ở danh sách người dùng; When tìm một tài khoản và khóa hoặc mở khóa; Then trạng thái đổi ngay; tài khoản bị khóa không đăng nhập được.
+AC2 (Error): Given quản trị viên; When cố khóa chính mình; Then bị từ chối kèm thông báo."
+US-33,UC-33,quản trị viên,đổi vai trò của người dùng,giao đúng quyền cho đúng người,"1. Đổi được giữa các vai trò Người chơi, Biên tập viên và Quản trị viên.
+2. Quyền mới có hiệu lực ngay sau khi đổi.
+3. Luôn còn ít nhất một quản trị viên; không hạ quyền được người cuối cùng.
+4. Vai trò khác gọi chức năng này thì bị từ chối.",B,"AC1 (Happy): Given quản trị viên chọn một người dùng; When đổi vai trò và lưu; Then quyền mới có hiệu lực ngay.
+AC2 (Error): Given chỉ còn một quản trị viên; When hạ quyền người đó; Then bị từ chối.
+AC3 (Error): Given người không phải quản trị viên; When gọi chức năng đổi vai trò; Then bị từ chối."
+US-35,UC-35,quản trị viên,xem thống kê người chơi,biết người chơi đang vướng ở đâu để cải thiện nội dung,"1. Hiển thị số người chơi và tỉ lệ hoàn thành của từng chương.
+2. Hiển thị tỉ lệ chọn sai theo từng điểm chọn.
+3. Số liệu khớp với các lựa chọn đã ghi trong cơ sở dữ liệu.
+4. Chỉ quản trị viên xem được.",N,"AC1 (Happy): Given đã có dữ liệu lựa chọn; When quản trị viên mở thống kê; Then thấy số người chơi, tỉ lệ hoàn thành, tỉ lệ chọn sai theo điểm chọn, khớp cơ sở dữ liệu.
+AC2 (Error): Given chương chưa có ai chơi; When mở thống kê; Then hiện ""chưa có dữ liệu"", không lỗi chia cho 0."
+US-36,UC-36,hệ thống,xác thực và kiểm tra quyền với mọi chức năng cần đăng nhập,"chỉ đúng người, đúng quyền mới dùng được chức năng","1. Chức năng công khai không cần đăng nhập: trang chủ, giới thiệu, đăng ký, đăng nhập, đặt lại mật khẩu, xác thực email, chơi thử.
+2. Các chức năng còn lại: thiếu phiên, phiên sai hoặc hết hạn thì trả lỗi chưa xác thực.
+3. Đúng phiên nhưng không đủ quyền thì trả lỗi không có quyền.
+4. Người chơi chỉ đọc và ghi được tiến trình của chính mình.",B,"AC1 (Happy): Given yêu cầu có phiên hợp lệ và đủ quyền; When gọi API; Then được xử lý.
+AC2 (Happy): Given khách chưa đăng nhập; When dùng chức năng công khai; Then được xử lý.
+AC3 (Error): Given thiếu phiên, phiên sai hoặc hết hạn; When gọi API cần đăng nhập; Then trả lỗi chưa xác thực (401).
+AC4 (Error): Given phiên hợp lệ nhưng không đủ quyền hoặc truy cập tiến trình người khác; When gọi API; Then trả lỗi không có quyền (403)."
+US-37,"UC-37, UC-58",hệ thống,tự lưu tiến trình tại mỗi điểm chọn và giữ tiến trình nhất quán,người chơi không mất hoặc bị ghi đè sai tiến trình,"1. Khi người chơi tới một điểm chọn, vị trí đó được ghi làm điểm lưu.
+2. Lưu lỗi thì báo cho người chơi và thử lại, không làm hỏng điểm lưu cũ.
+3. Điểm lưu dùng được cho cả Tiếp tục và Thử lại.
+4. (N) Mỗi người chỉ có một bản tiến trình cho một chương; nhiều tab hoặc thiết bị thì giữ điểm lưu mới nhất.
+5. (N) Tab có dữ liệu cũ khi lưu được báo tiến trình đã thay đổi và tải lại.",B,"AC1 (Happy): Given người chơi đang chơi; When tới một điểm chọn; Then vị trí đó được lưu làm điểm lưu.
+AC2 (Error): Given lưu thất bại; When tới điểm chọn; Then báo người chơi, thử lại, điểm lưu cũ còn nguyên.
+AC3 (Happy, N): Given người chơi mở hai tab cùng chương; When cả hai lần lượt lưu dữ liệu hợp lệ; Then chỉ có một bản tiến trình, giữ điểm lưu mới nhất.
+AC4 (Error, N): Given một tab giữ dữ liệu cũ; When tab đó lưu; Then không ghi đè, báo tiến trình đã thay đổi và tải lại."
+US-38,UC-38,hệ thống,ghi lại mỗi lựa chọn của người chơi,có dữ liệu cho phần tổng kết và thống kê,"1. Mỗi lựa chọn ghi lại người chơi, điểm chọn, phương án, đúng hay sai và thời điểm.
+2. Bấm nhanh nhiều lần chỉ tạo một bản ghi.
+3. Các lần thử lại cũng được ghi.",B,"AC1 (Happy): Given người chơi ở điểm chọn; When chọn một phương án (kể cả lần thử lại); Then ghi người chơi, điểm chọn, phương án, đúng/sai, thời điểm.
+AC2 (Error): Given bấm nhanh nhiều lần hoặc yêu cầu gửi lặp; When máy chủ nhận; Then chỉ có một bản ghi."
+US-39,UC-39,hệ thống,gửi dữ liệu chương theo từng phần và tự chấm lựa chọn của người chơi,"người chơi không xem trước được đáp án, và thêm chương mới không phải sửa code","1. Khi vào một cảnh, client chỉ nhận cảnh, câu hỏi và nội dung các phương án, không kèm đúng/sai hay kết cục.
+2. Người chơi chọn xong, máy chủ chấm rồi mới trả cảnh tiếp theo hoặc kết cục kèm giải thích.
+3. Người chơi chỉ nhận chương đã xuất bản; chương nháp chỉ dành cho Biên tập viên và Quản trị viên.
+4. Chương không tồn tại thì trả lỗi rõ ràng.",B,"AC1 (Happy): Given chương đã xuất bản; When client xin dữ liệu một cảnh; Then chỉ nhận cảnh, câu hỏi và các phương án, không kèm đúng/sai hay kết cục.
+AC2 (Happy): Given người chơi ở điểm chọn; When gửi một phương án; Then máy chủ chấm và chỉ trả kết quả của phương án đó (cảnh tiếp theo hoặc kết cục kèm giải thích).
+AC3 (Error): Given chương không tồn tại hoặc còn nháp; When người chơi xin dữ liệu; Then trả lỗi không tìm thấy, không lộ nội dung."
+US-40,UC-40,hệ thống,tải trước tài nguyên 3D và hiện tiến độ tải,việc chuyển cảnh không bị đứng hình,"1. Hiển thị thanh hoặc phần trăm tiến độ khi tải.
+2. Tài nguyên 3D có thể cần ở cảnh tiếp theo được tải trước, không kèm thông tin phương án nào đúng.
+3. Tải lỗi thì báo và cho phép thử tải lại.
+4. Tài nguyên đã tải được dùng lại, không tải lại mỗi lần Thử lại.",B,"AC1 (Happy): Given người chơi đang ở một cảnh; When chuyển sang cảnh kế; Then tài nguyên đã tải trước được dùng lại, có hiện tiến độ nếu còn tải.
+AC2 (Happy): Given client đang tải trước; When nhận danh sách tài nguyên; Then danh sách không cho biết phương án nào đúng hay kết cục của từng phương án.
+AC3 (Error): Given mạng lỗi khi tải; When tải tài nguyên thất bại; Then báo lỗi và có nút tải lại."
+US-41,"UC-41, UC-59",hệ thống,ghi lại lỗi phát sinh và hiển thị trang lỗi thân thiện,"người dùng biết chuyện gì xảy ra và nhóm tìm, sửa được lỗi","1. Lỗi API và lỗi tải tài nguyên được ghi kèm thời gian và nội dung lỗi.
+2. Log không chứa mật khẩu hay thông tin nhạy cảm.
+3. Quản trị viên hoặc nhóm phát triển xem được log.
+4. Đường dẫn không tồn tại thì hiện trang không tìm thấy kèm nút về trang chủ.
+5. Lỗi máy chủ hiện thông báo chung, không lộ chi tiết kỹ thuật.",N,"AC1 (Happy): Given xảy ra lỗi API hoặc lỗi tải tài nguyên; When hệ thống ghi log; Then log có thời gian, nội dung lỗi và không chứa mật khẩu.
+AC2 (Error): Given việc ghi log thất bại; When đang xử lý yêu cầu; Then chức năng chính vẫn chạy bình thường.
+AC3 (Happy): Given người dùng mở đường dẫn không tồn tại; When trang tải; Then hiện trang không tìm thấy có nút về trang chủ.
+AC4 (Error): Given máy chủ gặp lỗi; When xử lý yêu cầu; Then hiện thông báo chung, không lộ chi tiết kỹ thuật, lỗi được ghi log."
+US-43,UC-43,người chơi (học sinh đã đăng nhập),xem phần giới thiệu bối cảnh của chương trước khi bắt đầu,"nắm được thời điểm, nhân vật chính và tình hình trước khi vào cảnh đầu","1. Mỗi chương có màn giới thiệu bối cảnh (thời gian, địa điểm, nhân vật chính).
+2. Nội dung giới thiệu thuộc dữ liệu chương đã được duyệt và có nguồn.
+3. Bỏ qua được màn giới thiệu để vào thẳng cảnh đầu.",N,"AC1 (Happy): Given người chơi bắt đầu chương; When màn giới thiệu hiện ra; Then thấy thời gian, địa điểm, nhân vật chính và bỏ qua được.
+AC2 (Error): Given chương không có phần giới thiệu; When bắt đầu; Then vào thẳng cảnh đầu, không hiện màn trống."
+US-46,UC-46,người chơi (học sinh đã đăng nhập),gửi phản hồi khi thấy nội dung sai hoặc có lỗi,giúp nhóm sửa nội dung lịch sử và lỗi kỹ thuật,"1. Ở cảnh và ở màn kết cục có nút Báo lỗi.
+2. Form có loại phản hồi (sai nội dung lịch sử, lỗi hiển thị, lỗi khác), mô tả và tự gắn vị trí (chương, cảnh hoặc kết cục).
+3. Gửi thành công thì có thông báo xác nhận.
+4. Phản hồi để trống thì không gửi được.",N,"AC1 (Happy): Given người chơi ở cảnh hoặc kết cục; When chọn loại, nhập mô tả và gửi; Then phản hồi được lưu kèm vị trí và có thông báo xác nhận.
+AC2 (Error): Given form phản hồi; When để trống mô tả và gửi; Then báo lỗi và không gửi."
+US-47,UC-47,người chơi (học sinh đã đăng nhập),xóa tài khoản và dữ liệu của mình,tự kiểm soát thông tin cá nhân của mình,"1. Mục xóa tài khoản nằm trong hồ sơ, yêu cầu nhập mật khẩu để xác nhận.
+2. Hộp xác nhận nêu rõ tiến trình sẽ mất và không khôi phục được.
+3. Sau khi xóa, tài khoản không đăng nhập được và thông tin cá nhân bị xóa.
+4. Số liệu thống kê chỉ còn ở dạng ẩn danh.",N,"AC1 (Happy): Given người chơi ở hồ sơ; When chọn xóa tài khoản, nhập đúng mật khẩu và xác nhận; Then thông tin cá nhân bị xóa và không đăng nhập lại được.
+AC2 (Error): Given hộp xác nhận xóa; When nhập sai mật khẩu; Then báo lỗi và tài khoản giữ nguyên."
+US-48,UC-48,người chơi (học sinh đã đăng nhập),được báo rõ khi thiết bị hoặc trình duyệt không hỗ trợ chạy 3D,biết nguyên nhân và cách xử lý thay vì thấy màn hình trắng,"1. Khi vào game, hệ thống kiểm tra khả năng chạy 3D (WebGL).
+2. Nếu không hỗ trợ thì hiện thông báo nêu lý do và gợi ý (đổi hoặc cập nhật trình duyệt, bật tăng tốc phần cứng).
+3. Không để lại màn hình trắng hoặc bị treo.
+4. Danh sách trình duyệt được hỗ trợ ghi ở trang giới thiệu.",B,"AC1 (Happy): Given trình duyệt hỗ trợ WebGL; When vào game; Then cảnh 3D được dựng.
+AC2 (Error): Given trình duyệt không hỗ trợ hoặc tắt tăng tốc phần cứng; When vào game; Then hiện lý do và cách xử lý, không để màn hình trắng."
+US-49,UC-49,người chơi (học sinh đã đăng nhập),được báo khi mất kết nối mạng lúc đang chơi và chơi tiếp khi có mạng lại,không mất công sức khi mạng chập chờn,"1. Mất mạng thì hiện thông báo rõ ràng, game không bị treo.
+2. Thao tác cần gửi lên máy chủ (lưu tiến trình, ghi lựa chọn) được thử lại khi có mạng.
+3. Nếu chưa lưu được thì báo cho người chơi biết phần nào chưa lưu.
+4. Có mạng lại thì chơi tiếp được từ điểm lưu gần nhất.",N,"AC1 (Happy): Given người chơi đang chơi và mạng vừa có lại; When hệ thống gửi lại dữ liệu chờ; Then tiến trình và lựa chọn được lưu, chơi tiếp được.
+AC2 (Error): Given mạng bị mất; When người chơi thực hiện lựa chọn; Then báo mất kết nối, nêu phần chưa lưu, game không treo."
+US-50,UC-50,người chơi (học sinh đã đăng nhập),đăng nhập lại khi phiên hết hạn giữa lúc đang chơi,tiếp tục chơi mà không bị mất vị trí,"1. Phiên hết hạn thì hiện thông báo và mời đăng nhập lại, không bị đẩy ra đột ngột.
+2. Đăng nhập lại xong quay về đúng chương và điểm lưu gần nhất.
+3. Lựa chọn vừa thực hiện trước khi hết hạn không bị mất hay ghi trùng.",N,"AC1 (Happy): Given phiên đã hết hạn giữa lúc chơi; When người chơi đăng nhập lại; Then về đúng chương và điểm lưu gần nhất, lựa chọn vừa rồi không mất hay trùng.
+AC2 (Error): Given hộp đăng nhập lại; When nhập sai mật khẩu; Then báo lỗi và vẫn giữ vị trí chơi."
+US-51,UC-51,biên tập viên,"xóa chương, cảnh, điểm chọn hoặc kết cục không còn cần",dọn nội dung thừa và sửa sai,"1. Có hộp xác nhận trước khi xóa.
+2. Xóa nội dung đang được nội dung khác trỏ tới thì cảnh báo và liệt kê chỗ bị ảnh hưởng.
+3. Chương đã xuất bản không xóa thẳng được, phải gỡ xuất bản trước.
+4. Xóa xong thì nội dung không còn xuất hiện ở bản người chơi.",N,"AC1 (Happy): Given nội dung không được nơi nào trỏ tới; When bấm xóa và xác nhận; Then nội dung bị xóa và không còn ở bản người chơi.
+AC2 (Error): Given chương đang xuất bản hoặc nội dung đang được trỏ tới; When bấm xóa; Then cảnh báo, chương xuất bản bị chặn cho tới khi gỡ xuất bản."
+US-52,UC-52,biên tập viên,"quản lý tài nguyên 3D (tải lên, xem danh sách, đổi tên)",gắn đúng tài nguyên vào từng cảnh,"1. Tải lên được tệp 3D đúng định dạng nhóm quy định.
+2. Tệp sai định dạng hoặc quá dung lượng quy định thì bị từ chối kèm lý do.
+3. Danh sách hiển thị tên, loại và dung lượng của tài nguyên.
+4. Xóa tài nguyên đang được cảnh dùng thì hệ thống cảnh báo.",N,"AC1 (Happy): Given biên tập viên ở trang tài nguyên; When tải lên tệp 3D đúng định dạng và dung lượng; Then tệp xuất hiện trong danh sách với tên, loại, dung lượng.
+AC2 (Error): Given chọn tệp sai định dạng hoặc quá dung lượng; When tải lên; Then bị từ chối kèm lý do."
+US-53,UC-53,biên tập viên,xem và xử lý phản hồi của người chơi,sửa kịp thời nội dung sai và lỗi,"1. Danh sách phản hồi hiển thị loại, vị trí, nội dung, thời gian và trạng thái.
+2. Từ một phản hồi mở thẳng được tới cảnh hoặc kết cục liên quan.
+3. Đánh dấu được trạng thái: mới, đang xử lý, đã xử lý.
+4. Lọc được theo loại và trạng thái.",N,"AC1 (Happy): Given có phản hồi mới; When biên tập viên mở, đi tới vị trí liên quan và đổi trạng thái; Then trạng thái được lưu và lọc được.
+AC2 (Error): Given nội dung của phản hồi đã bị xóa; When bấm mở vị trí; Then báo nội dung không còn, phản hồi vẫn xem được."
+US-54,UC-54,quản trị viên,xem tiến trình của một người chơi cụ thể,hỗ trợ khi người chơi báo mất tiến trình hoặc gặp lỗi,"1. Tìm được người dùng theo email hoặc tên.
+2. Hiển thị trạng thái từng chương, điểm lưu hiện tại và các lựa chọn gần đây.
+3. Chỉ xem, không sửa được tiến trình.
+4. Không hiển thị mật khẩu.",N,"AC1 (Happy): Given quản trị viên tìm người dùng theo email hoặc tên; When mở chi tiết; Then thấy trạng thái chương, điểm lưu, lựa chọn gần đây, chỉ xem.
+AC2 (Error): Given không có người dùng khớp; When tìm; Then hiện ""không tìm thấy""."
+US-60,UC-60,biên tập viên,soạn lời thoại và chú thích cho từng cảnh,người chơi hiểu bối cảnh trước khi đưa ra lựa chọn,"1. Thêm, sửa, xóa và sắp xếp được các dòng lời thoại và chú thích trong một cảnh.
+2. Mỗi dòng có người nói (hoặc ghi rõ là chú thích) và nội dung.
+3. Tiếng Việt có dấu được lưu và hiển thị đúng trong game.
+4. Dòng có thông tin lịch sử phải gắn nguồn hoặc đánh dấu cần kiểm chứng.",B,"AC1 (Happy): Given biên tập viên mở một cảnh; When thêm, sửa, xóa, sắp xếp lời thoại rồi lưu; Then game hiển thị đúng thứ tự và đúng dấu tiếng Việt.
+AC2 (Error): Given đang thêm dòng thoại; When để trống nội dung và lưu; Then báo lỗi và không lưu."
+US-61,UC-61,biên tập viên,soạn phần giới thiệu bối cảnh và tóm tắt diễn biến thật của chương,người chơi biết bối cảnh trước khi chơi và hiểu diễn biến thật sau khi hoàn thành,"1. Mỗi chương có trường tóm tắt diễn biến thật; chương thiếu trường này thì không xuất bản được.
+2. Có trường giới thiệu bối cảnh (tùy chọn) dùng cho màn giới thiệu.
+3. Cả hai trường gắn được nguồn và đánh dấu cần kiểm chứng.
+4. Nội dung hiển thị đúng ở màn giới thiệu và màn tổng kết.",B,"AC1 (Happy): Given biên tập viên sửa chương; When nhập giới thiệu bối cảnh, tóm tắt diễn biến thật, gắn nguồn và lưu; Then hiển thị đúng ở màn giới thiệu và tổng kết.
+AC2 (Error): Given chương thiếu tóm tắt diễn biến thật; When bấm xuất bản; Then bị chặn và báo trường còn thiếu."
+US-62,UC-62,biên tập viên,"đặt thứ tự và trạng thái hiển thị của chương (mở, sắp ra mắt, ẩn)",danh sách chương của người chơi hiển thị đúng và cho thấy hướng phát triển,"1. Sắp xếp được thứ tự các chương.
+2. Chọn được trạng thái hiển thị: mở chơi, sắp ra mắt (khóa) hoặc ẩn.
+3. Chương sắp ra mắt hiển thị tên và thời kỳ nhưng không vào chơi được và không lộ nội dung cảnh.
+4. Chương ẩn không xuất hiện với người chơi.",B,"AC1 (Happy): Given có nhiều chương; When sắp xếp thứ tự, đặt trạng thái mở, sắp ra mắt hoặc ẩn và lưu; Then danh sách người chơi hiển thị đúng theo đó.
+AC2 (Error): Given chương chưa xuất bản; When đặt trạng thái mở chơi; Then bị từ chối và yêu cầu xuất bản trước."
+US-63,UC-63,khách (chưa đăng nhập),xem trang giới thiệu nhóm và danh mục nguồn tư liệu chung,biết ai làm ra game và nội dung dựa trên những tài liệu nào,"1. Có trang liệt kê thành viên nhóm và mục tiêu dự án.
+2. Có danh mục các nguồn tư liệu đang dùng trong các chương đã xuất bản.
+3. Danh mục cập nhật theo nguồn của các chương đã xuất bản.
+4. Mở được mà không cần đăng nhập.",N,"AC1 (Happy): Given khách chưa đăng nhập; When mở trang giới thiệu; Then thấy thành viên, mục tiêu và danh mục nguồn của các chương đã xuất bản.
+AC2 (Error): Given chưa có chương nào xuất bản; When mở danh mục nguồn; Then hiện ""chưa có nguồn"", không lỗi."
+US-66,UC-66,khách (chưa đăng nhập),xác thực email sau khi đăng ký,chắc chắn email là của mình và dùng được chức năng đặt lại mật khẩu,"1. Đăng ký xong thì nhận email chứa liên kết xác thực.
+2. Bấm liên kết hợp lệ thì tài khoản được đánh dấu đã xác thực.
+3. Liên kết có thời hạn và dùng được một lần; hết hạn thì có nút gửi lại.
+4. Tài khoản chưa xác thực không đăng nhập được (xem US-03).",B,"AC1 (Happy): Given khách vừa đăng ký; When bấm liên kết còn hạn trong email; Then tài khoản được đánh dấu đã xác thực và đăng nhập được.
+AC2 (Error): Given liên kết hết hạn hoặc đã dùng; When bấm; Then báo không hợp lệ và có nút gửi lại."
+US-68,"UC-68, UC-31, UC-57",biên tập viên,"kiểm tra, xuất bản và gỡ xuất bản một chương",chương hoàn chỉnh mới đến tay người chơi và chương lỗi có thể rút lại,"1. Chương nháp có nút Xuất bản; chương đã xuất bản có nút Gỡ xuất bản.
+2. Chỉ xuất bản được khi chương có cảnh bắt đầu, có tóm tắt diễn biến thật, mỗi điểm chọn có ít nhất hai phương án và một phương án đúng, mỗi kết cục có ít nhất một nguồn, và không còn cờ cần kiểm chứng.
+3. Chương đã xuất bản hiển thị cho người chơi; gỡ xuất bản thì người mới không còn thấy.
+4. Mỗi lần xuất bản hoặc gỡ được ghi thời gian và người thực hiện.
+5. Khi quy trình duyệt (US-29) được làm thì Biên tập viên chỉ gửi duyệt, Quản trị viên xuất bản.
+6. (N) Nút Kiểm tra liệt kê phương án không có đích, đích không tồn tại và cảnh không đi tới được, kèm vị trí.
+7. (N) Người đang chơi chương bị gỡ được thông báo, đưa về danh sách chương, tiến trình giữ nguyên.",B,"AC1 (Happy): Given chương đạt đủ điều kiện xuất bản; When bấm Xuất bản; Then chương hiện cho người chơi, ghi người và thời gian.
+AC2 (Error): Given chương thiếu cảnh bắt đầu, tóm tắt diễn biến thật, phương án đúng, đủ hai phương án, nguồn của kết cục, hoặc còn cờ; When bấm Xuất bản; Then bị chặn và liệt kê lỗi.
+AC3 (Happy): Given chương đã xuất bản; When bấm Gỡ xuất bản; Then người mới không còn thấy chương.
+AC4 (Happy, N): Given chương có cốt truyện đầy đủ; When chạy kiểm tra; Then báo chương hợp lệ.
+AC5 (Error, N): Given chương có phương án không có đích, đích không tồn tại hoặc cảnh không đi tới được; When chạy kiểm tra; Then liệt kê từng lỗi kèm vị trí.
+AC6 (Error, N): Given người chơi đang chơi; When chương bị gỡ và người chơi gửi thao tác tiếp theo; Then thấy thông báo tạm không khả dụng, về danh sách chương, tiến trình còn nguyên."

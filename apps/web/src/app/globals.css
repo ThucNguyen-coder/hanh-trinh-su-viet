@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* Colours of the river: mist, deep water, silt, wet wood, and the marigold of the flags. */
+@theme {
+  --color-mist: #e6eeec;
+  --color-paper: #fbfdfc;
+  --color-ink: #0e2c2e;
+  --color-river: #17494a;
+  --color-silt: #5d8a8a;
+  --color-line: #bfd0cd;
+  --color-marigold: #f2b632;
+  --color-wood: #6b4a2c;
+  --color-danger: #a3271b;
+  --color-ok: #23633a;
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Game: a new line fades in, the speaker steps up, the scene title comes and goes. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes step-up {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes title-card {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 1;
+  }
+}
+.enter-line {
+  animation: fade-in 0.35s ease-out;
+}
+.enter-portrait {
+  animation: step-up 0.35s ease-out;
+  mask-image: linear-gradient(to bottom, black 78%, transparent);
+}
+.scene-title {
+  animation: title-card 4.2s ease-in-out both;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.75);
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter-line,
+  .enter-portrait {
+    animation: none;
+  }
+}

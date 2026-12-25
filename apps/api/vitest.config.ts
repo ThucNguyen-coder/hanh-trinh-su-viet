@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['src/**/*.spec.ts', 'test/**/*.test.ts'],
+    // Integration tests need a real SQL Server: run them with `npm run test:db`.
+    exclude: ['test/integration/**', '**/node_modules/**'],
     environment: 'node',
   },
   plugins: [swc.vite({ module: { type: 'es6' } })],

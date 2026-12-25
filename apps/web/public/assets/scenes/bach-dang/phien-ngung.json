@@ -1,0 +1,302 @@
+{
+  "skyImage": "/assets/skies/hoang-hon",
+  "skyTurn": 237,
+  "sunDirection": [-0.249, -0.276, -0.929],
+  "sky": "#d8936c",
+  "skyTint": "#ffcdb0",
+  "ambient": 0.9,
+  "sun": 5.6,
+  "sunColor": "#ffad74",
+  "faceLight": 1.4,
+  "exposure": 1.25,
+  "fog": {
+    "color": "#b3958c",
+    "start": 25,
+    "end": 270
+  },
+  "mood": "tense",
+  "noise": "wind",
+  "ground": {
+    "color": "#3a2c22",
+    "size": 120,
+    "z": 10,
+    "y": -0.06,
+    "surface": "stoneFloor",
+    "tile": 4
+  },
+  "player": {
+    "model": "/assets/models/nhan-vat/nghia-binh.glb",
+    "start": [-2.7, 0.02, 1.5],
+    "facing": 180,
+    "area": {
+      "minX": -3.7,
+      "maxX": 3.7,
+      "minZ": -1.6,
+      "maxZ": 7.5
+    },
+    "clip": "kneel"
+  },
+  "objects": [
+    {
+      "model": "/assets/models/canh-vat/cung-dien.glb",
+      "position": [0, 0, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/ngai.glb",
+      "position": [0, 0.62, -6.7],
+      "label": "ngai vua Nam Hán"
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [-3, 3.7, -7.2]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [3, 3.7, -7.2]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [-3, 3.7, -3.4]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [3, 3.7, -3.4]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [-3, 3.7, 0.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [3, 3.7, 0.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [-3, 3.7, 4.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/den-long.glb",
+      "position": [3, 3.7, 4.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/lo-lua.json",
+      "position": [-3.1, 0.2, -3.8]
+    },
+    {
+      "model": "/assets/models/canh-vat/lo-lua.json",
+      "position": [3.1, 0.2, -3.8]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [-4, 0.02, -2.9]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [3.2, 0.02, -2.9]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-5.7, 0, -3],
+      "rotation": [0, 70, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-5.7, 0, 1],
+      "rotation": [0, 90, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [5.7, 0, -3],
+      "rotation": [0, -70, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [5.7, 0, 1],
+      "rotation": [0, -90, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-5.7, 0, 5],
+      "rotation": [0, 90, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [5.7, 0, 5],
+      "rotation": [0, -90, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/thung-hang.glb",
+      "position": [-0.6, 0.02, 3.6],
+      "rotation": [0, 20, 0],
+      "label": "của cải Kiều Công Tiễn gửi sang"
+    },
+    {
+      "model": "/assets/models/canh-vat/trong-dong.glb",
+      "position": [2.4, 0.02, 4.2]
+    },
+    {
+      "model": "/assets/models/doan-quan/nghia-binh-kneel.glb",
+      "position": [-2.9, 0, 3.4],
+      "rotation": [0, 180, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/nghia-binh-kneel.glb",
+      "position": [-1.9, 0, 5],
+      "rotation": [0, 180, 0]
+    },
+    {
+      "model": "/assets/models/doan-quan/nghia-binh-kneel.glb",
+      "position": [1.4, 0, 5.6],
+      "rotation": [0, 180, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/dien-ngoai.glb",
+      "position": [0, 0, 44],
+      "rotation": [0, 180, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/dien-ngoai.glb",
+      "position": [-30, 0, 34],
+      "rotation": [0, 130, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/dien-ngoai.glb",
+      "position": [30, 0, 34],
+      "rotation": [0, 230, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [-95, -3, 170],
+      "rotation": [0, 20, 0],
+      "scale": 1.25
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [-20, -4, 230],
+      "rotation": [0, 110, 0],
+      "scale": 1.4
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [60, -3, 180],
+      "rotation": [0, 200, 0],
+      "scale": 1.1
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [120, -4, 165],
+      "rotation": [0, 300, 0],
+      "scale": 1.3
+    }
+  ],
+  "actors": [
+    {
+      "id": "cung",
+      "model": "/assets/models/nhan-vat/luu-cung.glb",
+      "speaker": "Lưu Cung",
+      "position": [0, 0.62, -6.35],
+      "facing": 0,
+      "clip": "sit",
+      "label": "Lưu Cung, vua Nam Hán"
+    },
+    {
+      "id": "ich",
+      "model": "/assets/models/nhan-vat/tieu-ich.glb",
+      "speaker": "Tiêu Ích",
+      "position": [2, 0.02, -1.5],
+      "facing": -156,
+      "label": "Tiêu Ích"
+    },
+    {
+      "id": "thao",
+      "model": "/assets/models/nhan-vat/hoang-thao.glb",
+      "speaker": "Hoằng Tháo",
+      "position": [-1.5, 0.02, -1.4],
+      "facing": 155,
+      "label": "Hoằng Tháo"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "from": [0.3, 2.8, 8.4],
+      "look": [0, 1.5, -6],
+      "drift": [0, -0.4, -1.6],
+      "fov": 42
+    },
+    {
+      "line": 1,
+      "from": [-3.4, 1.15, -0.6],
+      "look": [-2.6, 0.9, 1.6],
+      "drift": [0.1, 0, 0.15],
+      "fov": 38
+    },
+    {
+      "line": 2,
+      "from": [1.1, 1.75, -2.2],
+      "look": [-0.1, 1.55, -6.6],
+      "drift": [-0.1, 0, -0.4],
+      "fov": 25
+    },
+    {
+      "line": 5,
+      "from": [-1.2, 1.7, -2],
+      "look": [0.1, 1.55, -6.6],
+      "drift": [0.1, 0, -0.4],
+      "fov": 24
+    },
+    {
+      "line": 6,
+      "from": [3.4, 2, 2.6],
+      "look": [-1, 1.3, -4],
+      "drift": [-0.7, 0, -0.2],
+      "fov": 42
+    },
+    {
+      "from": [-3.4, 1.4, 4.4],
+      "look": [0.6, 1.4, -4],
+      "drift": [0.2, 0, -0.5],
+      "fov": 42
+    },
+    {
+      "line": "choice",
+      "from": [-1.5, 1.35, 3.6],
+      "look": [-2.9, 1, 0.8],
+      "drift": [0, 0, -0.2],
+      "fov": 40
+    }
+  ],
+  "cues": [
+    {
+      "line": 3,
+      "actor": "thao",
+      "clip": "talk"
+    },
+    {
+      "line": 4,
+      "actor": "thao",
+      "clip": "idle"
+    },
+    {
+      "line": 4,
+      "actor": "ich",
+      "clip": "talk"
+    },
+    {
+      "line": 5,
+      "actor": "ich",
+      "clip": "bow"
+    },
+    {
+      "line": 6,
+      "actor": "thao",
+      "clip": "bow"
+    }
+  ],
+  "effects": [],
+  "portraits": {
+    "Lưu Cung": "/assets/chan-dung/luu-cung.webp",
+    "Hoằng Tháo": "/assets/chan-dung/hoang-thao.webp",
+    "Tiêu Ích": "/assets/chan-dung/tieu-ich.webp"
+  }
+}

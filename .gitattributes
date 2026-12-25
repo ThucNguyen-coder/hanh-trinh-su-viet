@@ -1,2 +1,5 @@
 # Keep LF in the repo and working copy on every OS (Prettier and .editorconfig expect LF)
 * text=auto eol=lf
+*.glb binary
+*.webp binary
+*.hdr binary

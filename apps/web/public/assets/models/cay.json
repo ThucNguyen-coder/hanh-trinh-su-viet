@@ -1,0 +1,22 @@
+{
+  "parts": [
+    {
+      "shape": "cylinder",
+      "position": [0, 1.1, 0],
+      "size": [0.35, 2.2, 0.35],
+      "color": "#5b4028"
+    },
+    {
+      "shape": "sphere",
+      "position": [0, 3, 0],
+      "size": [2.8, 2.4, 2.8],
+      "color": "#3f6b3a"
+    },
+    {
+      "shape": "sphere",
+      "position": [0.8, 2.5, 0.4],
+      "size": [1.8, 1.5, 1.8],
+      "color": "#4b7a42"
+    }
+  ]
+}

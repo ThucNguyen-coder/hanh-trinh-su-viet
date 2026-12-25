@@ -1,0 +1,480 @@
+{
+  "skyImage": "/assets/skies/binh-minh",
+  "skyTurn": 181,
+  "sunDirection": [-0.551, -0.276, -0.787],
+  "sky": "#e8c9a8",
+  "skyTint": "#fff2e6",
+  "ambient": 1.7,
+  "sun": 5.5,
+  "sunColor": "#ffd0a0",
+  "faceLight": 1.4,
+  "exposure": 1.25,
+  "fog": {
+    "color": "#cfc3ba",
+    "start": 25,
+    "end": 280
+  },
+  "mood": "tense",
+  "noise": "wind",
+  "ground": {
+    "color": "#8b7a5a",
+    "size": 260,
+    "z": 40,
+    "surface": "grass",
+    "tile": 5,
+    "relief": 1.6
+  },
+  "player": {
+    "model": "/assets/models/nhan-vat/nghia-binh.glb",
+    "start": [0, 5.23, 0],
+    "facing": 0,
+    "area": {
+      "minX": -4.8,
+      "maxX": 4.8,
+      "minZ": -0.75,
+      "maxZ": 0.7
+    }
+  },
+  "objects": [
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [-24, 0, 0],
+      "repeat": {
+        "count": 5,
+        "step": [12, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cong-thanh.glb",
+      "position": [18.2, 0, 0.2]
+    },
+    {
+      "model": "/assets/models/canh-vat/tuong-thanh.glb",
+      "position": [31, 0, 0],
+      "repeat": {
+        "count": 2,
+        "step": [12, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/co-do.glb",
+      "position": [-3.6, 5.2, 0.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-do.glb",
+      "position": [6, 5.2, 0.6]
+    },
+    {
+      "model": "/assets/models/canh-vat/gia-vu-khi.glb",
+      "position": [-5.6, 5.23, -0.5],
+      "label": "giá giáo trên mặt thành"
+    },
+    {
+      "model": "/assets/models/canh-vat/lo-lua.json",
+      "position": [4.6, 5.23, -0.7]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-viet-idle.glb",
+      "position": [-10, 5.23, 0.3],
+      "rotation": [0, 10, 0],
+      "repeat": {
+        "count": 3,
+        "step": [-3.6, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-viet-idle.glb",
+      "position": [9.5, 5.23, 0.4]
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-22, 0, 48],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 12,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-21.34, 0, 50.53],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 12,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-22, 0, 53.06],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 12,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [-21.34, 0, 55.59],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 12,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [10, 0, 52],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 9,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [10.66, 0, 54.53],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 9,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [10, 0, 57.06],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 9,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-idle.glb",
+      "position": [10.66, 0, 59.59],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 9,
+        "step": [2.2, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [-4, 0, 66],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 8,
+        "step": [2.4, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [-3.2800000000000002, 0, 68.76],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 8,
+        "step": [2.4, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [-4, 0, 71.52],
+      "rotation": [0, 180, 0],
+      "repeat": {
+        "count": 8,
+        "step": [2.4, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [30, 0, 70],
+      "rotation": [0, 200, 0],
+      "repeat": {
+        "count": 6,
+        "step": [2.6, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [30.78, 0, 72.99],
+      "rotation": [0, 200, 0],
+      "repeat": {
+        "count": 6,
+        "step": [2.6, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [30, 0, 75.98],
+      "rotation": [0, 200, 0],
+      "repeat": {
+        "count": 6,
+        "step": [2.6, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/doan-quan/linh-han-walk.glb",
+      "position": [30.78, 0, 78.97],
+      "rotation": [0, 200, 0],
+      "repeat": {
+        "count": 6,
+        "step": [2.6, 0, 0]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [-26, 0, 66],
+      "rotation": [0, 160, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [-14, 0, 72],
+      "rotation": [0, 190, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [6, 0, 82],
+      "rotation": [0, 170, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [24, 0, 76],
+      "rotation": [0, 200, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/leu.glb",
+      "position": [-40, 0, 78],
+      "rotation": [0, 200, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [-12, 0, 44]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [8, 0, 46]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [24, 0, 48]
+    },
+    {
+      "model": "/assets/models/canh-vat/co-tim.glb",
+      "position": [-30, 0, 60]
+    },
+    {
+      "model": "/assets/models/canh-vat/xe-bo.glb",
+      "position": [-6, 0, 58],
+      "rotation": [0, 200, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/xe-bo.glb",
+      "position": [16, 0, 62],
+      "rotation": [0, 160, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/thung-hang.glb",
+      "position": [-20, 0, 58]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [-16, 0, -16],
+      "rotation": [0, 20, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [2, 0, -20],
+      "rotation": [0, -30, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/nha-san.glb",
+      "position": [18, 0, -15],
+      "rotation": [0, 10, 0]
+    },
+    {
+      "model": "/assets/models/canh-vat/dien-ngoai.glb",
+      "position": [-2, 0, -46]
+    },
+    {
+      "model": "/assets/models/canh-vat/cay-lon.glb",
+      "position": [0, 0, 108],
+      "scatter": {
+        "count": 16,
+        "area": {
+          "minX": -80,
+          "maxX": 80,
+          "minZ": -14,
+          "maxZ": 0
+        },
+        "seed": 5,
+        "size": [0.8, 1.3]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cay-nho.glb",
+      "position": [0, 0, 108],
+      "scatter": {
+        "count": 16,
+        "area": {
+          "minX": -80,
+          "maxX": 80,
+          "minZ": -10,
+          "maxZ": 4
+        },
+        "seed": 10,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/cau.glb",
+      "position": [0, 0, 108],
+      "scatter": {
+        "count": 9,
+        "area": {
+          "minX": -80,
+          "maxX": 80,
+          "minZ": -8,
+          "maxZ": 5
+        },
+        "seed": 14,
+        "size": [0.8, 1.2]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/bui-cay.glb",
+      "position": [0, 0, 108],
+      "scatter": {
+        "count": 40,
+        "area": {
+          "minX": -80,
+          "maxX": 80,
+          "minZ": -6,
+          "maxZ": 6
+        },
+        "seed": 18,
+        "size": [0.6, 1.3]
+      }
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [-95, -3, 190],
+      "rotation": [0, 20, 0],
+      "scale": 1.25
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [-20, -4, 250],
+      "rotation": [0, 110, 0],
+      "scale": 1.4
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-1.glb",
+      "position": [60, -3, 200],
+      "rotation": [0, 200, 0],
+      "scale": 1.1
+    },
+    {
+      "model": "/assets/models/canh-vat/nui-2.glb",
+      "position": [120, -4, 185],
+      "rotation": [0, 300, 0],
+      "scale": 1.3
+    }
+  ],
+  "actors": [
+    {
+      "id": "tuong",
+      "model": "/assets/models/nhan-vat/tuong.glb",
+      "speaker": "Tường",
+      "position": [1.25, 5.23, 0.45],
+      "facing": -106
+    },
+    {
+      "id": "quyen",
+      "model": "/assets/models/nhan-vat/ngo-quyen.glb",
+      "speaker": "Ngô Quyền",
+      "position": [-1.5, 5.23, 0.55],
+      "facing": 103
+    },
+    {
+      "id": "nghe",
+      "model": "/assets/models/nhan-vat/duong-dinh-nghe.glb",
+      "speaker": "Dương Đình Nghệ",
+      "position": [2.9, 5.23, -0.45],
+      "facing": -81
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "from": [-13, 8.6, -5.5],
+      "look": [6, 4.6, 14],
+      "drift": [2.2, 0.3, 0.6],
+      "fov": 42
+    },
+    {
+      "line": 2,
+      "from": [3.2, 7.2, -2.4],
+      "look": [-4, 1.5, 40],
+      "drift": [-0.6, 0, 0.8],
+      "fov": 42
+    },
+    {
+      "from": [-4.4, 6.9, -0.6],
+      "look": [3, 6.2, 1.6],
+      "drift": [0.5, 0, 0.1],
+      "fov": 42
+    },
+    {
+      "line": "choice",
+      "from": [-3.4, 6.9, -0.7],
+      "look": [3.4, 5.9, 3],
+      "drift": [0.4, 0, 0.1],
+      "fov": 42
+    }
+  ],
+  "cues": [
+    {
+      "line": 1,
+      "actor": "tuong",
+      "facing": 230
+    },
+    {
+      "line": 2,
+      "actor": "player",
+      "facing": 0
+    },
+    {
+      "line": 2,
+      "actor": "tuong",
+      "facing": 10
+    },
+    {
+      "line": 4,
+      "actor": "quyen",
+      "facing": 100
+    },
+    {
+      "line": 5,
+      "actor": "tuong",
+      "facing": 250
+    },
+    {
+      "line": 6,
+      "actor": "player",
+      "facing": 95
+    }
+  ],
+  "effects": [
+    {
+      "type": "mist",
+      "color": "#f0d6bd",
+      "strength": 1.2
+    }
+  ],
+  "portraits": {
+    "Tường": "/assets/chan-dung/tuong.webp",
+    "Bạn": "/assets/chan-dung/nghia-binh.webp",
+    "Ngô Quyền": "/assets/chan-dung/ngo-quyen.webp",
+    "Dương Đình Nghệ": "/assets/chan-dung/duong-dinh-nghe.webp"
+  }
+}
