@@ -74,3 +74,14 @@ Prompt chính (nguyên văn, kèm một ảnh Ngô Quyền làm mẫu phong các
 
 AI đã làm: script Blender sinh nhân vật, thuyền, nhà, cây; viết lại phần dựng cảnh (ánh sáng, nước, lửa, góc máy, chuyển động); cốt truyện 17 cảnh từ năm 930 đến 939; khung thoại có chân dung; nhạc và tiếng động tự sinh; lệnh nạp lại chương `--replace`. Ảnh mẫu chỉ dùng để tham khảo phong cách, không nằm trong dự án.
 Người kiểm tra và chỉnh sửa: (điền sau khi review)
+
+## Bảng đối chiếu sử liệu (25/12/2026)
+
+Công cụ: Claude Code
+
+Prompt chính (nguyên văn):
+
+> mình merge rồi, lập bảng đối chiếu sử đi
+
+AI đã làm: `docs/doi-chieu-su.xlsx` gồm 24 sự kiện kèm nguyên văn chữ Hán lấy từ Wikisource, 131 mục có nguồn trong game và danh sách điểm cần xem. Cột tạm dịch là của AI, chưa đối chiếu với bản dịch đã xuất bản. Sửa một câu gắn nhầm nguồn trong tệp seed.
+Người kiểm tra và chỉnh sửa: (điền sau khi review)
