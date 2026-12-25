@@ -6,17 +6,27 @@ Cập nhật: 24/12/2026, nhánh `feat/align-with-srs`. Bản cũ nằm ở nhá
 
 - 54/54 user story đã có code và test: 35 story B, 19 story N.
 - "Đã test" ở đây là test tự động đạt trên máy cá nhân. Chưa có người dùng thật chơi thử, chưa chạy trên máy chủ Khoa.
-- Mô hình 3D và âm thanh đang là đồ tạm (khối hình, tiếng sóng sinh bằng code). Nội dung sử chưa được người trong nhóm duyệt.
+- Chương Bạch Đằng dài 17 cảnh, 28 kết cục sai, 119 lời thoại, kể từ năm 930 đến năm 939. Có một chỗ rẽ hai nhánh (thuyền nhẹ hoặc phục binh).
+- Nhân vật, thuyền, nhà cửa đã là mô hình 3D thật, dựng bằng `tools/blender`. Âm thanh và nhạc do trình duyệt tự tạo, chưa có giọng đọc.
+- Nội dung sử chưa được người duyệt.
 
 Kết quả lần chạy cuối:
 
 | Bộ kiểm tra | Kết quả |
 | --- | --- |
 | Test đơn vị (shared, api, web) | 14 + 40 + 116, đạt hết |
-| Test tích hợp API với SQL Server thật | 134, đạt hết |
+| Test tích hợp API với SQL Server thật | 138, đạt hết |
 | Test trình duyệt Playwright | 25 đạt: 20 trên Chrome, 5 bài chính trên Edge |
 | Typecheck, lint, định dạng, build | Không lỗi |
 | `npm audit` | 0 lỗ hổng |
+
+### 1a. Quy tắc nguồn cho lời thoại
+
+Thức duyệt ngày 25/12/2026: lời thoại hư cấu được khai báo `"fiction": true` trong tệp seed thay vì phải có nguồn. Hiện có 73 câu như vậy. `seed.test.ts` chỉ cho phép nhãn này ở lời thoại, không kèm nguồn, không chứa con số nào. Cảnh, lựa chọn, kết cục, giới thiệu, tóm tắt vẫn bắt buộc có nguồn hoặc cờ "cần kiểm chứng". Test không tự biết một câu có nhắc sự kiện thật hay không, nên thêm câu hư cấu mới thì người viết phải tự rà.
+
+### 1b. Tốc độ khung hình
+
+Đo ở 1920×1080, mức đồ họa vừa, card tích hợp AMD Radeon: 17 cảnh đạt từ 36 đến 61 FPS. Thấp nhất là "phuc-binh" (36) và "ba-nghin" (38).
 
 ## 2. Story đã xong
 
@@ -96,17 +106,21 @@ US-13 và US-43 không có bài trình duyệt riêng, nhưng mọi bài chơi t
 | Máy chủ Windows của Khoa, HTTPS | Chưa có | Xin quyền truy cập, triển khai thử |
 | Kết nối SQL Server qua TCP | Named pipe, vì TCP đang tắt trên máy này | Bật TCP bằng quyền quản trị, hoặc kiểm tra trên máy chủ Khoa |
 | Tài khoản CSDL chỉ có quyền EXECUTE | Trên máy cá nhân, API dùng chung tài khoản với migration | Chạy `create-runtime-user.sql` trên máy chủ |
-| 30 FPS trên máy cấu hình thấp | Máy phát triển đo được 58 đến 144 FPS | Đo trên máy yếu của nhóm |
+| 30 FPS trên máy cấu hình thấp | Đã đo trên card tích hợp AMD (mục 1b) | Đo thêm trên máy yếu hơn |
+| Tải chương qua mạng | Chạy trên cùng một máy. Cả chương nặng khoảng 41 MB, tải hết trước khi vào cảnh đầu | Đo qua mạng của Khoa |
+| Âm thanh | Chỉ kiểm tra là không báo lỗi, chưa ai nghe thử | Nghe thử, chỉnh âm lượng |
 | Nhiều người chơi cùng lúc | Chưa thử tải | Thử khi đã có máy chủ |
 
 ## 4. Việc cần con người làm
+
+Từ 24/12/2026 Thức làm tất cả các phần. Cột thứ hai là phân công gốc.
 
 | Việc | Ai nên làm |
 | --- | --- |
 | Duyệt sử liệu và bản dịch. Nội dung viết theo *Đại Việt sử ký toàn thư* và *Tư trị thông giám*, đọc từ bản chữ Hán trên Wikisource. Cần đối chiếu với bản dịch tiếng Việt có xuất bản và ghi số trang | Trung |
 | Đọc lại các kết cục sai. Phần hệ quả là giả định của trò chơi và đã ghi rõ như vậy | Trung |
 | Đọc lại trang Điều khoản và quyền riêng tư (`/dieu-khoan`) | Trung, cả nhóm |
-| Thay khối hình bằng mô hình `.glb`, thêm âm thanh (mục 6) | Hữu |
+| Xem kỹ 17 cảnh, ghi lại chỗ nhân vật hoặc góc nhìn chưa ưng | Hữu |
 | Đo FPS trên máy yếu, chỉnh góc nhìn và ánh sáng | Hữu |
 | Chuẩn bị SMTP, CSDL và máy chủ Khoa; lịch sao lưu CSDL và thư mục `UPLOAD_DIR` | Thức |
 | Xem lại code từng phần để giải thích được khi bảo vệ | Cả nhóm |
@@ -130,6 +144,7 @@ Cần Node.js 24, SQL Server (bản Express được), Chrome hoặc Edge.
    npm run db:migrate -w @su-viet/api
    npm run db:seed -w @su-viet/api
    ```
+   Đã nạp chương bản cũ thì thêm `-- --replace` vào lệnh cuối: chương cũ được đổi tên thành "(bản cũ)" và ẩn đi, tiến trình của người chơi không mất.
 5. Mở hai cửa sổ lệnh:
    ```
    npm run start:dev -w @su-viet/api
@@ -149,11 +164,12 @@ npm run test:e2e -w @su-viet/web
 
 Không chạy hai lệnh cuối cùng lúc: cả hai đều dựng lại CSDL `su_viet_test`.
 
-## 6. Thay đồ tạm mà không sửa code
+## 6. Đổi hình, tiếng mà không sửa code
 
-- **Mô hình:** đặt tệp `.glb` vào `apps/web/public/assets/models/`, rồi thay nội dung tệp `.json` cùng thư mục (ví dụ `thuyen-nhe.json`) thành `{ "glb": "/assets/models/thuyen-nhe.glb", "scale": 1, "rotationY": 0 }`. Mọi cảnh dùng mô hình đó đổi theo.
+- **Bố cục một cảnh:** sửa tệp trong `apps/web/public/assets/scenes/bach-dang/` (vị trí người, vật, góc máy, trời, nước, lửa, nhạc). Định dạng ở `packages/shared/src/scene-file.ts`.
+- **Mô hình:** xem [tools/blender/README.md](../tools/blender/README.md), hoặc trỏ `"model"` trong tệp cảnh tới một tệp `.glb` khác.
 - **Cả cảnh:** tải tệp lên ở trang Quản trị, mục Tài nguyên 3D, rồi chọn trong phần soạn cảnh.
-- **Âm thanh:** đặt tệp vào `apps/web/public/assets/`, rồi thêm `"ambientSound"` vào tệp cảnh trong `assets/scenes/bach-dang/`. Chưa có thì game tự phát tiếng sóng.
+- **Âm thanh:** đặt tệp vào `apps/web/public/assets/`, rồi thêm `"ambientSound"` vào tệp cảnh. Không có thì game tự tạo tiếng theo `noise` và `mood`.
 
 ## 7. Lưu ý khi triển khai
 

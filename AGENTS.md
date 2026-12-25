@@ -29,7 +29,7 @@ Bảng dữ liệu, API, đường dẫn màn hình và lộ trình trong SRS l�
 - Máy chủ chấm lựa chọn. Không gửi đáp án đúng/sai hay kết cục xuống trước khi người chơi chọn.
 - Không đưa mật khẩu, khóa bí mật vào mã nguồn; dùng `.env` và không commit file này.
 - Script CSDL: thêm file mới theo số thứ tự, không sửa file đã chạy.
-- Sự kiện lịch sử phải có nguồn thật; chưa có nguồn thì đánh dấu "cần kiểm chứng". Không tự bịa sử liệu.
+- Sự kiện lịch sử phải có nguồn thật; chưa có nguồn thì đánh dấu "cần kiểm chứng". Không tự bịa sử liệu. Lời thoại hư cấu không nhắc sự kiện thật thì ghi `"fiction": true` trong tệp seed.
 
 ## Cách làm việc
 - Làm từng user story, ưu tiên B trước N. Nêu kế hoạch ngắn trước khi sửa nhiều file.
