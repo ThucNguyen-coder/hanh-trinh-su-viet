@@ -85,3 +85,5 @@ Prompt chính (nguyên văn):
 
 AI đã làm: `docs/doi-chieu-su.xlsx` gồm 24 sự kiện kèm nguyên văn chữ Hán lấy từ Wikisource, 131 mục có nguồn trong game và danh sách điểm cần xem. Cột tạm dịch là của AI, chưa đối chiếu với bản dịch đã xuất bản. Sửa một câu gắn nhầm nguồn trong tệp seed.
 Người kiểm tra và chỉnh sửa: (điền sau khi review)
+
+Prompt tiếp theo: "sửa rồi nạp lại trên máy mình". AI đã sửa ba chỗ: nói rõ các sách chép khác nhau về cái chết của Hoằng Tháo, gắn nguồn Toàn thư quyển 1 cho Loa Thành, bỏ chi tiết suy ra về Kiều Công Tiễn.
