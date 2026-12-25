@@ -117,7 +117,7 @@ Từ 24/12/2026 Thức làm tất cả các phần. Cột thứ hai là phân c�
 
 | Việc | Ai nên làm |
 | --- | --- |
-| Duyệt sử liệu và bản dịch. Nội dung viết theo *Đại Việt sử ký toàn thư* và *Tư trị thông giám*, đọc từ bản chữ Hán trên Wikisource. Cần đối chiếu với bản dịch tiếng Việt có xuất bản và ghi số trang vào `docs/doi-chieu-su.xlsx` (24 sự kiện, 131 mục có nguồn) | Thức |
+| Duyệt sử liệu và bản dịch. Nội dung viết theo *Đại Việt sử ký toàn thư* và *Tư trị thông giám*, đọc từ bản chữ Hán trên Wikisource. Cần đối chiếu với bản dịch tiếng Việt có xuất bản và ghi số trang vào `docs/doi-chieu-su.xlsx` (24 sự kiện, 131 mục có nguồn). AI đã dò 23 sự kiện theo bản dịch điện tử và ghi số tờ mộc bản; còn thiếu bản dịch cho S03 và chưa so với sách in | Thức |
 | Đọc lại các kết cục sai. Phần hệ quả là giả định của trò chơi và đã ghi rõ như vậy | Trung |
 | Đọc lại trang Điều khoản và quyền riêng tư (`/dieu-khoan`) | Trung, cả nhóm |
 | Xem kỹ 17 cảnh, ghi lại chỗ nhân vật hoặc góc nhìn chưa ưng | Hữu |

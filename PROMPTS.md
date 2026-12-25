@@ -87,3 +87,5 @@ AI đã làm: `docs/doi-chieu-su.xlsx` gồm 24 sự kiện kèm nguyên văn ch
 Người kiểm tra và chỉnh sửa: (điền sau khi review)
 
 Prompt tiếp theo: "sửa rồi nạp lại trên máy mình". AI đã sửa ba chỗ: nói rõ các sách chép khác nhau về cái chết của Hoằng Tháo, gắn nguồn Toàn thư quyển 1 cho Loa Thành, bỏ chi tiết suy ra về Kiều Công Tiễn.
+
+Prompt tiếp theo: "điền số trang điền như thế nào", "bạn làm giúp mình được không". AI đã dò 23/24 sự kiện với bản dịch Toàn thư (1993) và Cương mục (1998) qua bản điện tử trên Internet Archive, ghi số tờ mộc bản. Chưa so với sách in.
