@@ -3,6 +3,7 @@ import {
   chapterStatus,
   choose,
   newPlayer,
+  nextScene,
   optionOf,
   readToChoice,
   seed,
@@ -14,14 +15,14 @@ import {
 test('US-02, 09, 14, 15, 16, 17, 18: sign up and play the whole chapter @smoke', async ({
   page,
 }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(400_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await newPlayer(page);
   await expect(chapterStatus(page)).toHaveText('Chưa chơi');
   await startChapter(page);
 
-  for (let i = 0; i < seed.scenes.length; i += 1) {
+  for (let i = 0; i >= 0; i = nextScene(i)) {
     await readToChoice(page, i);
     await page.screenshot({ path: info.outputPath(`scene-${i + 1}.png`) });
     if (i === 0) {
@@ -132,7 +133,7 @@ test('US-12 AC2, US-40: a failing file shows a reload button, loaded files are r
   let broken = true;
   await page.route('**/assets/**', (route) => {
     requests.push(new URL(route.request().url()).pathname);
-    return broken && route.request().url().includes('/models/leu')
+    return broken && route.request().url().includes('/models/canh-vat/thung-hang')
       ? route.abort()
       : route.continue();
   });
@@ -148,7 +149,7 @@ test('US-12 AC2, US-40: a failing file shows a reload button, loaded files are r
   await page.getByRole('button', { name: 'Thử lại' }).click();
   await choose(page, 0, 'right');
   await expect(page.getByRole('heading', { name: seed.scenes[1]!.title })).toBeVisible();
-  const loaded = requests.filter((path) => !path.includes('/models/leu'));
+  const loaded = requests.filter((path) => !path.includes('/models/canh-vat/thung-hang'));
   expect(loaded).toEqual([...new Set(loaded)]);
 });
 

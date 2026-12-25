@@ -9,10 +9,18 @@ export const STAFF = { editor: 'bientap@suviet.test', admin: 'quantri@suviet.tes
 interface SeedOption {
   content: string;
   ending?: string;
+  /** Key of the next scene, or "end". */
+  next?: string;
 }
 interface Seed {
   chapter: { title: string };
-  scenes: { title: string; lines: unknown[]; question: string; options: SeedOption[] }[];
+  scenes: {
+    key: string;
+    title: string;
+    lines: unknown[];
+    question: string;
+    options: SeedOption[];
+  }[];
   endings: { key: string; title: string }[] | Record<string, { title: string }>;
 }
 export const seed = JSON.parse(
@@ -20,6 +28,12 @@ export const seed = JSON.parse(
 ) as Seed;
 export const optionOf = (scene: number, kind: 'right' | 'wrong') =>
   seed.scenes[scene]!.options.find((o) => (kind === 'wrong') === (o.ending !== undefined))!.content;
+
+/** Index of the scene after this one when the first right option is chosen; -1 at the end. */
+export const nextScene = (scene: number) => {
+  const { next } = seed.scenes[scene]!.options.find((o) => o.next)!;
+  return seed.scenes.findIndex((s) => s.key === next);
+};
 
 /** The link in the newest email sent to this address. */
 export async function mailLink(email: string, path: string): Promise<string> {

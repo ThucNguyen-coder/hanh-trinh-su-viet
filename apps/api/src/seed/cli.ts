@@ -22,6 +22,7 @@ const SAMPLE_ACCOUNTS: { role: Role; email: string; displayName: string }[] = [
  * `npm run db:seed`: accounts, then the Bạch Đằng chapter.
  * Local: three sample accounts sharing SEED_PASSWORD.
  * Production: only the first admin, from SEED_ADMIN_EMAIL and SEED_PASSWORD.
+ * `npm run db:seed -- --replace` hides the chapter of an earlier seed and loads the new one.
  */
 async function main(): Promise<void> {
   const envFile = process.env.ENV_FILE ?? '.env';
@@ -61,11 +62,12 @@ async function main(): Promise<void> {
     const result = await seedChapter(app.get(ContentService), seed, {
       publicDir,
       publishAs: adminId,
+      replace: process.argv.includes('--replace'),
     });
     console.log(
       result.created
         ? `Chapter ${result.chapterId} created and published.`
-        : `Chapter ${result.chapterId} already exists; left unchanged.`,
+        : `Chapter ${result.chapterId} already exists; left unchanged (use --replace for the new version).`,
     );
   } finally {
     await app.close();

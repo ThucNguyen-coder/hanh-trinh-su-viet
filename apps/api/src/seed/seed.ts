@@ -38,7 +38,14 @@ export interface ChapterSeed {
     title: string;
     asset: { name: string; path: string };
     sources: string[];
-    lines: { speaker: string | null; content: string; sources: string[]; needsCheck?: boolean }[];
+    lines: {
+      speaker: string | null;
+      content: string;
+      sources: string[];
+      needsCheck?: boolean;
+      /** Invented for the story: states nothing that a history book would have to prove. */
+      fiction?: boolean;
+    }[];
     question: string;
     options: {
       content: string;
@@ -63,19 +70,44 @@ export function readSeed(file: string): ChapterSeed {
   return JSON.parse(readFileSync(file, 'utf8')) as ChapterSeed;
 }
 
+async function retireChapter(
+  content: ContentService,
+  chapterId: number,
+  titles: string[],
+  userId: number,
+): Promise<void> {
+  const old = await content.getChapter(chapterId);
+  let title = `${old.title} (bản cũ)`;
+  for (let n = 2; titles.includes(title); n += 1) title = `${old.title} (bản cũ ${n})`;
+  // A published chapter cannot be edited, not even its name.
+  if (old.status === 'published') await content.unpublish(chapterId, userId);
+  await content.updateChapter(chapterId, chapterUpdateSchema.parse({ ...old, title }));
+  await content.setVisibility(chapterId, 'hidden');
+}
+
 /**
  * Loads a chapter through the same service, rules and procedures as the editors'
  * screens. Does nothing when a chapter with that title already exists, so edits
- * made in the admin area are never overwritten.
+ * made in the admin area are never overwritten. With `replace` the existing chapter
+ * is kept under another name and hidden, together with the progress of its players.
  */
 export async function seedChapter(
   content: ContentService,
   seed: ChapterSeed,
-  options: { publicDir: string; publishAs: number | null },
+  options: { publicDir: string; publishAs: number | null; replace?: boolean },
 ): Promise<{ chapterId: number; created: boolean }> {
   const existing = await content.listChapters();
   const found = existing.find((c) => c.title === seed.chapter.title);
-  if (found) return { chapterId: found.chapterId, created: false };
+  if (found && !options.replace) return { chapterId: found.chapterId, created: false };
+  if (found) {
+    if (options.publishAs === null) throw new Error('Replacing a chapter needs a user');
+    await retireChapter(
+      content,
+      found.chapterId,
+      existing.map((c) => c.title),
+      options.publishAs,
+    );
+  }
 
   const sourceIds: Record<string, number> = {};
   const known = await content.listSources();
@@ -138,8 +170,17 @@ export async function seedChapter(
   }
 
   for (const soon of seed.comingSoon ?? []) {
+    if (existing.some((c) => c.title === soon.title)) continue;
     const created = await content.createChapter(chapterCreateSchema.parse(soon));
     await content.setVisibility(created.chapterId, 'soon');
+  }
+  if (found) {
+    // The new version takes the place of the old one in the list.
+    const ids = (await content.listChapters())
+      .map((c) => c.chapterId)
+      .filter((id) => id !== chapterId);
+    ids.splice(ids.indexOf(found.chapterId), 0, chapterId);
+    await content.setChapterOrder(ids);
   }
   // Publishing runs every check of US-68: flagged or unsourced content stops here.
   if (options.publishAs !== null) await content.publish(chapterId, options.publishAs);
